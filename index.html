@@ -21,14 +21,14 @@ header{background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inse
 .dots{width:44px;height:44px;background:transparent;color:#fff;border:1px solid #ffffff80;border-radius:10px;display:grid;place-items:center;cursor:pointer}
 .panel{position:absolute;right:0;top:50px;z-index:5;width:244px;background:var(--card);color:var(--ink);border-radius:12px;box-shadow:0 8px 28px #0004;overflow:hidden}
 .panel[hidden]{display:none}
-.lang{display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+.lang{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--line)}
 .seg{display:flex;padding:2px;background:var(--brand);border-radius:10px}
 .seg button{min-width:56px;min-height:44px;border:0;border-radius:8px;background:var(--card);color:var(--brand);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--brand);color:#fff}
 .item{display:block;width:100%;min-height:52px;border:0;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;text-align:left;padding:0 18px;cursor:pointer}
 .item[hidden]{display:none}
 .item:hover,.item:focus-visible{background:var(--paper)}
-.lang + .item{border-top:1px solid var(--line)}
+
 :focus-visible{outline:3px solid #a9b93a;outline-offset:-3px}
 main{max-width:960px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
 h1{font-size:24px;margin:4px 0 14px}
@@ -52,7 +52,19 @@ form{display:grid;gap:8px;margin-top:10px}
 input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;width:100%}
 .empty{color:var(--muted)}
 .note{background:var(--accent-tint);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.note.good{background:#e6f0ea}
 .signin{max-width:380px;margin:40px auto;text-align:center;display:grid;gap:14px;justify-items:center}
+.headline b{display:block;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.edit{margin-bottom:12px}
+.edit h2{margin:0 0 4px;font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.edit label{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+.edit textarea{min-height:64px;margin-top:4px}
+.edit input{margin-top:4px;max-width:220px;display:block}
+.state{font-size:14px;color:var(--muted)}
+.state.on{color:var(--brand);font-weight:600}
+.row{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.row .btn{background:var(--brand)}
+.row .btn.plain{background:var(--card);color:var(--brand);border:1px solid var(--brand)}
 dialog{margin:auto;border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px}
 dialog::backdrop{background:#0008}
 .fbtop{display:flex;align-items:center;justify-content:space-between}
@@ -84,6 +96,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;border:1px solid var(--line);
     <button class="dots" id="dots" type="button" aria-expanded="false" aria-controls="panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
     <div class="panel" id="panel" hidden>
       <div class="lang"><span id="langLabel"></span><div class="seg" role="group" aria-labelledby="langLabel"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div></div>
+      <button class="item" id="adm" type="button" hidden></button>
       <button class="item" id="fb" type="button"></button>
       <button class="item" id="out" type="button"></button>
     </div>
@@ -94,23 +107,28 @@ textarea{width:100%;min-height:84px;margin-top:8px;border:1px solid var(--line);
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v2
+// CT App v3
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
 const DEPTS = [
   ['Lean','Lean'],['Sales','Ventas'],['Ops','Operaciones'],['Purchasing','Compras'],
   ['Logistics','Logística'],['Facility maintenance','Mantenimiento']];
+const MAIN = [['All','Main page (CT)','Página principal (CT)']];
 const T = {
-  en:{menu:'Menu',lang:'Language',fb:'Give feedback',out:'Log out',close:'Close',q1:'The app is easy to use.',q2:'The app helps me do my work.',q3:'What should we improve? (optional)',
+  en:{menu:'Menu',lang:'Language',admin:'Admin',heads:'Headlines',headsInfo:'One headline per page. It shows through the end date (Pacific time). No end date = it stays until you change it.',
+    text:'Headline',until:'Show until (optional)',clear:'Clear',saved:'Saved.',cleared:'Cleared.',on:'Showing now',onUntil:'Showing until',ended:'Ended on',off:'No headline',by:'Last change:',home:'Main page',
+    ADMINS_ONLY:'Only admins can change headlines.',BAD_HEADLINE:'Use up to 200 characters and a valid date.',PAST:'The end date is in the past. Choose today or later.',CHANGED:'Someone else just changed this headline. This is the new one.',fb:'Give feedback',out:'Log out',close:'Close',q1:'The app is easy to use.',q2:'The app helps me do my work.',q3:'What should we improve? (optional)',
     low:'Strongly disagree',high:'Strongly agree',photo:'Add photo or screenshot',hint:'You can also paste or drop a screenshot here.',named:'We see your name with your answer.',send:'Send',sending:'Sending…',thanks:'Thank you!',
     EMPTY:'Choose a number, write something or add a photo.',MAX3:'Maximum 3 photos.',BADPIC:'This image could not be read.',FULL:'Too many answers this month. Tell your manager directly.',removePic:'Remove photo',signin:'Sign in with your Google account.',hi:'Hello',headline:'CT headline',noHeadline:'No headline yet.',
     fund:'Fundamentals',fundEmpty:'Coming soon.',mine:'My shortcuts',onlyYou:'Only you see these.',add:'Add my shortcut',name:'Name',url:'Link (https://…)',save:'Save',
     depts:'Departments',short:'Shortcuts',none:'No shortcuts yet.',back:'All departments',loading:'Loading…',all:'For everyone',remove:'Remove',
     NOT_ALLOWED:'This Google account is not allowed to use the app. Ask your manager to add it.',BAD_LINK:'Enter a name and a link that starts with https://',
     TOO_MANY:'You have reached 30 shortcuts.',ERR:'No connection. Try again.'},
-  es:{menu:'Menú',lang:'Idioma',fb:'Enviar comentarios',out:'Cerrar sesión',close:'Cerrar',q1:'La app es fácil de usar.',q2:'La app me ayuda a hacer mi trabajo.',q3:'¿Qué deberíamos mejorar? (opcional)',
+  es:{menu:'Menú',lang:'Idioma',admin:'Administración',heads:'Titulares',headsInfo:'Un titular por página. Se muestra hasta el final de la fecha indicada (hora del Pacífico). Sin fecha, se queda hasta que lo cambies.',
+    text:'Titular',until:'Mostrar hasta (opcional)',clear:'Borrar',saved:'Guardado.',cleared:'Borrado.',on:'Visible ahora',onUntil:'Visible hasta el',ended:'Terminó el',off:'Sin titular',by:'Último cambio:',home:'Página principal',
+    ADMINS_ONLY:'Solo los administradores pueden cambiar los titulares.',BAD_HEADLINE:'Usa hasta 200 caracteres y una fecha válida.',PAST:'La fecha final ya pasó. Elige hoy o una fecha posterior.',CHANGED:'Otra persona acaba de cambiar este titular. Este es el nuevo.',fb:'Enviar comentarios',out:'Cerrar sesión',close:'Cerrar',q1:'La app es fácil de usar.',q2:'La app me ayuda a hacer mi trabajo.',q3:'¿Qué deberíamos mejorar? (opcional)',
     low:'Muy en desacuerdo',high:'Muy de acuerdo',photo:'Añadir foto o captura de pantalla',hint:'También puedes pegar o soltar aquí una captura de pantalla.',named:'Vemos tu nombre con tu respuesta.',send:'Enviar',sending:'Enviando…',thanks:'¡Gracias!',
     EMPTY:'Elige un número, escribe algo o añade una foto.',MAX3:'Máximo 3 fotos.',BADPIC:'No se pudo leer esta imagen.',FULL:'Demasiadas respuestas este mes. Díselo directamente a tu gerente.',removePic:'Quitar foto',signin:'Entra con tu cuenta de Google.',hi:'Hola',headline:'Titular de CT',noHeadline:'Todavía no hay titular.',
     fund:'Fundamentos',fundEmpty:'Próximamente.',mine:'Mis accesos',onlyYou:'Solo tú los ves.',add:'Añadir un acceso',name:'Nombre',url:'Enlace (https://…)',save:'Guardar',
@@ -147,7 +165,7 @@ async function api(body){
   return res.json();
 }
 
-function signOut(){ token = null; data = null; store.set('token',null); render(); }
+function signOut(){ token = null; data = null; drafts = {}; store.set('token',null); render(); }
 
 async function call(body){
   message = '';
@@ -164,8 +182,14 @@ async function call(body){
 async function load(){
   render();
   const r = await call({action:'load'});
-  if (r) { data = r; render(); }
+  if (r) { data = r; loadedAt = Date.now(); render(); }
 }
+// A tab left open gets fresh headlines and shortcuts when you come back to it.
+let loadedAt = 0;
+document.addEventListener('visibilitychange',async () => {
+  if (document.hidden || !data || Date.now() - loadedAt < 300000 || adding || box.open || location.hash === '#admin') return;
+  try { const r = await api({action:'load'}); if (r.ok && !adding && !box.open && location.hash !== '#admin') { data = r; loadedAt = Date.now(); render(); } } catch (e) {}
+});
 
 function signInView(){
   const box = el('div',{id:'gbtn'});
@@ -204,6 +228,8 @@ function render(){
   document.documentElement.lang = lang;
   $('dots').setAttribute('aria-label',t('menu'));
   $('langLabel').textContent = t('lang');
+  $('adm').textContent = t('admin');
+  $('adm').hidden = !(data && data.role === 'admin') || (!!API_URL && !token);
   $('fb').textContent = t('fb');
   $('out').textContent = t('out');
   // Signed out: only the language is useful. (Demo mode shows everything.)
@@ -214,18 +240,21 @@ function render(){
 
   const dept = DEPTS.find(d => '#'+encodeURIComponent(d[0]) === location.hash);
   const label = d => d[lang === 'es' ? 1 : 0];
-  const view = dept ? [
+  const head = place => data.headlines[place];
+  const view = location.hash === '#admin' && data.role === 'admin' ? adminView() : dept ? [
     el('a',{class:'tile',href:'#'},'← '+t('back')),
-    el('h2',{},t('short')), el('h1',{},label(dept)), tiles(inPlace(dept[0]))
+    el('h1',{style:'margin-top:20px'},label(dept)),
+    head(dept[0]) && el('div',{class:'card headline'},el('b',{},head(dept[0]))),
+    el('h2',{},t('short')), tiles(inPlace(dept[0]))
   ] : [
     el('h1',{},t('hi')+(data.name ? ', '+data.name : '')),
-    el('div',{class:'card headline'},el('small',{},t('headline')),el('span',{class:'empty'},t('noHeadline'))),
+    el('div',{class:'card headline'},el('small',{},t('headline')),head('All') ? el('b',{},head('All')) : el('span',{class:'empty'},t('noHeadline'))),
     el('h2',{},t('fund')), el('div',{class:'card empty'},t('fundEmpty')),
     el('h2',{},t('depts')), el('div',{class:'grid'},DEPTS.map(d => el('a',{class:'tile dept',href:'#'+encodeURIComponent(d[0])},label(d),el('span',{},'›')))),
     myLinks(),
     el('h2',{},t('all')), tiles(inPlace('All'))
   ];
-  $app.replaceChildren(...[message && el('p',{class:'note'},message), view].flat(2).filter(Boolean));
+  $app.replaceChildren(...[message && el('p',{class:'note'},message), view].flat(3).filter(Boolean));
 }
 
 function menu(open){ $('panel').hidden = !open; $('dots').setAttribute('aria-expanded',open); }
@@ -234,6 +263,44 @@ document.addEventListener('click',e => { if (!e.target.closest('.menu')) menu(fa
 document.addEventListener('keydown',e => { if (e.key === 'Escape' && !$('panel').hidden) { menu(false); $('dots').focus(); } });
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click',() => { lang = b.dataset.lang; store.set('lang',lang); message=''; render(); }));
 $('out').addEventListener('click',() => { menu(false); signOut(); });
+
+/* ---------- admin: headlines ---------- */
+let drafts = {};
+const niceDay = d => new Date(d+'T12:00:00Z').toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
+
+function headCard(place,label){
+  const was = data.admin[place] || {text:'',until:''};
+  const draft = drafts[place] || {text:was.text,until:was.until};
+  const keep = () => { drafts[place] = {text:text.value,until:until.value}; info(''); };
+  const text = el('textarea',{maxlength:'200',oninput:() => keep()}); text.value = draft.text;
+  const until = el('input',{type:'date',min:data.today || '',oninput:() => keep()}); until.value = draft.until;
+  const msg = el('p',{class:'note',role:'status',hidden:'',style:'margin:12px 0 0'});
+  const info = (m,good) => { msg.textContent = m; msg.hidden = !m; msg.classList.toggle('good',!!good); };
+  const state = !was.text ? t('off') : !was.live ? t('ended')+' '+niceDay(was.until) : was.until ? t('onUntil')+' '+niceDay(was.until) : t('on');
+  const save = async (newText,newUntil,done) => {
+    buttons.forEach(b => b.disabled = true);
+    let r = null;
+    try { r = await api({action:'setHeadline',where:place,text:newText,until:newUntil,wasText:was.text,wasUntil:was.until}); } catch (e) {}
+    if (r && r.error === 'SESSION_EXPIRED') return signOut();
+    if (!r || !r.ok) { buttons.forEach(b => b.disabled = false); return info(t(r ? r.error : 'ERR')); }
+    data.admin = r.admin; data.headlines = r.headlines; delete drafts[place];
+    const next = headCard(place,label);
+    card.replaceWith(next.card); next.info(t(r.changed ? 'CHANGED' : done),!r.changed);
+  };
+  const buttons = [el('button',{class:'btn',type:'submit'},t('save')),
+    was.text && el('button',{class:'btn plain',type:'button',onclick:() => save('','','cleared')},t('clear'))].filter(Boolean);
+  const card = el('form',{class:'card edit',style:'display:block;margin-top:0',onsubmit:e => {
+    e.preventDefault(); save(text.value.replace(/\s+/g,' ').trim(),until.value,text.value.trim() ? 'saved' : 'cleared');
+  }},el('h2',{},label),el('p',{class:'state'+(was.live ? ' on' : '')},state),
+    el('label',{},t('text'),text),el('label',{},t('until'),until),el('div',{class:'row'},buttons),msg,
+    was.at && el('p',{class:'hint',style:'display:block;margin-top:10px'},t('by')+' '+was.by+', '+was.at));
+  return {card,info};
+}
+function adminView(){
+  return [el('a',{class:'tile',href:'#'},'← '+t('home')),el('h1',{style:'margin-top:20px'},t('heads')),el('p',{class:'empty',style:'margin-bottom:14px'},t('headsInfo')),
+    [...MAIN,...DEPTS.map(d => [d[0],...d])].map(d => headCard(d[0],d[lang === 'es' ? 2 : 1]).card)];
+}
+$('adm').addEventListener('click',() => { menu(false); location.hash = 'admin'; });
 
 /* ---------- feedback ---------- */
 const box = $('fbox'), file = $('fbfile');
