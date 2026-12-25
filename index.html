@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>CT App</title>
+<meta name="theme-color" content="#1f5c43">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light;--paper:#f5f4f0;--card:#fff;--ink:#14261d;--muted:#5d6679;--line:#e2e0d8;--brand:#1f5c43;--accent:#c2532f;--accent-tint:#fbeee8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.bar{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.logo{color:#fff;text-decoration:none;font-weight:800;font-size:20px;margin-right:auto;min-height:44px;display:flex;align-items:center;gap:8px}
+.logo img{height:52px;width:auto;display:block}
+.pill{background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:22px;min-height:44px;min-width:44px;padding:0 14px;font:inherit;cursor:pointer}
+main{max-width:960px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+h1{font-size:24px;margin:4px 0 14px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.headline{border-left:6px solid var(--accent)}
+.headline small{display:block;color:var(--muted)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{display:flex;align-items:center;gap:10px;min-height:60px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.tile:hover,.tile:focus-visible{border-color:var(--brand)}
+.tile span{margin-left:auto;color:var(--muted);font-weight:400}
+.dept{background:var(--brand);border-color:var(--brand);color:#fff}
+.dept span{color:#fff}
+.mine{display:flex;gap:6px}.mine .tile{flex:1;min-width:0}
+.x{width:44px;border:1px solid var(--line);background:var(--card);border-radius:14px;color:var(--muted);font-size:20px;cursor:pointer}
+.btn{min-height:48px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-family:inherit;font-size:16px;font-weight:600;padding:0 18px;cursor:pointer}
+.btn:disabled{opacity:.6}
+.ghost{background:var(--card);color:var(--brand);border:1px dashed var(--brand);margin-top:10px;width:100%}
+form{display:grid;gap:8px;margin-top:10px}
+input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;width:100%}
+.empty{color:var(--muted)}
+.note{background:var(--accent-tint);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.signin{max-width:380px;margin:40px auto;text-align:center;display:grid;gap:14px;justify-items:center}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#"><img src="logo.svg" alt="Cascade Tropicals"></a>
+  <button class="pill" id="lang" type="button"></button>
+  <button class="pill" id="out" type="button" hidden></button>
+</div></header>
+<main id="app"></main>
+<script>
+'use strict';
+// CT App v1
+const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
+const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
+
+const DEPTS = [
+  ['Lean','Lean'],['Sales','Ventas'],['Ops','Operaciones'],['Purchasing','Compras'],
+  ['Logistics','Logística'],['Facility maintenance','Mantenimiento']];
+const T = {
+  en:{other:'ES',out:'Sign out',signin:'Sign in with your Google account.',hi:'Hello',headline:'CT headline',noHeadline:'No headline yet.',
+    fund:'Fundamentals',fundEmpty:'Coming soon.',mine:'My shortcuts',onlyYou:'Only you see these.',add:'Add my shortcut',name:'Name',url:'Link (https://…)',save:'Save',
+    depts:'Departments',short:'Shortcuts',none:'No shortcuts yet.',back:'All departments',loading:'Loading…',all:'For everyone',remove:'Remove',
+    NOT_ALLOWED:'This Google account is not allowed to use the app. Ask your manager to add it.',BAD_LINK:'Enter a name and a link that starts with https://',
+    TOO_MANY:'You have reached 30 shortcuts.',ERR:'No connection. Try again.'},
+  es:{other:'EN',out:'Salir',signin:'Entra con tu cuenta de Google.',hi:'Hola',headline:'Titular de CT',noHeadline:'Todavía no hay titular.',
+    fund:'Fundamentos',fundEmpty:'Próximamente.',mine:'Mis accesos',onlyYou:'Solo tú los ves.',add:'Añadir un acceso',name:'Nombre',url:'Enlace (https://…)',save:'Guardar',
+    depts:'Departamentos',short:'Accesos',none:'Todavía no hay accesos.',back:'Todos los departamentos',loading:'Cargando…',all:'Para todos',remove:'Quitar',
+    NOT_ALLOWED:'Esta cuenta de Google no tiene permiso para usar la app. Pide a tu gerente que la añada.',BAD_LINK:'Escribe un nombre y un enlace que empiece con https://',
+    TOO_MANY:'Llegaste a 30 accesos.',ERR:'Sin conexión. Inténtalo de nuevo.'}
+};
+
+const store = {
+  get(k){try{return localStorage.getItem('cthome.'+k)}catch(e){return null}},
+  set(k,v){try{v==null?localStorage.removeItem('cthome.'+k):localStorage.setItem('cthome.'+k,v)}catch(e){}}
+};
+let lang = store.get('lang') || 'en';
+let token = store.get('token');
+let data = null, message = '', adding = false;
+const $app = document.getElementById('app');
+const t = k => T[lang][k] || T[lang].ERR;
+
+// All text goes in as text nodes, never as HTML.
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})) k.startsWith('on') ? n.addEventListener(k.slice(2),v) : n.setAttribute(k,v);
+  n.append(...kids.flat().filter(x => x !== null && x !== undefined && x !== false));
+  return n;
+}
+const tile = s => el('a',{class:'tile',href:/^https:\/\//i.test(s.url)?s.url:'#',target:'_blank',rel:'noopener'},s.name,el('span',{'aria-hidden':'true'},'↗'));
+const tiles = list => list.length ? el('div',{class:'grid'},list.map(tile)) : el('p',{class:'empty'},t('none'));
+const inPlace = w => data.shortcuts.filter(s => s.where === w);
+
+
+async function api(body){
+  const res = await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,token})});
+  return res.json();
+}
+
+function signOut(){ token = null; data = null; store.set('token',null); render(); }
+
+async function call(body){
+  message = '';
+  try {
+    const r = await api(body);
+    if (r.ok) return r;
+    if (r.error === 'SESSION_EXPIRED') { signOut(); return null; }
+    message = t(r.error);
+  } catch (e) { message = t('ERR'); }
+  render();
+  return null;
+}
+
+async function load(){
+  render();
+  const r = await call({action:'load'});
+  if (r) { data = r; render(); }
+}
+
+function signInView(){
+  const box = el('div',{id:'gbtn'});
+  $app.replaceChildren(el('div',{class:'card signin'},el('h1',{},'CT App'),el('p',{},t('signin')),box,message && el('p',{class:'note'},message)));
+  const draw = () => {
+    if (!window.google) return setTimeout(draw,200);
+    google.accounts.id.initialize({client_id:CLIENT_ID,callback:async r => {
+      const res = await call({action:'login',credential:r.credential});
+      if (res) { token = res.token; store.set('token',token); load(); }
+    }});
+    google.accounts.id.renderButton(box,{theme:'outline',size:'large',locale:lang});
+  };
+  draw();
+}
+
+function myLinks(){
+  const list = el('div',{class:'grid'},data.links.map(l => el('div',{class:'mine'},tile(l),
+    el('button',{class:'x',type:'button','aria-label':t('remove')+' '+l.name,onclick:async () => {
+      const r = await call({action:'removeLink',id:l.id});
+      if (r) { data.links = r.links; render(); }
+    }},'×'))));
+  const name = el('input',{placeholder:t('name'),maxlength:'40',required:''});
+  const url = el('input',{placeholder:t('url'),type:'url',maxlength:'500',required:''});
+  const save = el('button',{class:'btn',type:'submit'},t('save'));
+  const form = el('form',{onsubmit:async e => {
+    e.preventDefault();
+    save.disabled = true;
+    const r = await call({action:'addLink',name:name.value,url:url.value});
+    if (r) { data.links = r.links; adding = false; render(); }
+  }},name,url,save);
+  const open = el('button',{class:'btn ghost',type:'button',onclick:() => { adding = true; render(); }},'+ '+t('add'));
+  return [el('h2',{},t('mine')),el('p',{class:'empty'},t('onlyYou')),list,adding ? form : open];
+}
+
+function render(){
+  document.documentElement.lang = lang;
+  document.getElementById('lang').textContent = t('other');
+  const out = document.getElementById('out');
+  out.textContent = t('out');
+  out.hidden = !API_URL || !token;
+  if (API_URL && !token) return signInView();
+  if (!data) return $app.replaceChildren(el('p',{class:message?'note':'empty'},message || t('loading')));
+
+  const dept = DEPTS.find(d => '#'+encodeURIComponent(d[0]) === location.hash);
+  const label = d => d[lang === 'es' ? 1 : 0];
+  const view = dept ? [
+    el('a',{class:'tile',href:'#'},'← '+t('back')),
+    el('h2',{},t('short')), el('h1',{},label(dept)), tiles(inPlace(dept[0]))
+  ] : [
+    el('h1',{},t('hi')+(data.name ? ', '+data.name : '')),
+    el('div',{class:'card headline'},el('small',{},t('headline')),el('span',{class:'empty'},t('noHeadline'))),
+    el('h2',{},t('fund')), el('div',{class:'card empty'},t('fundEmpty')),
+    el('h2',{},t('depts')), el('div',{class:'grid'},DEPTS.map(d => el('a',{class:'tile dept',href:'#'+encodeURIComponent(d[0])},label(d),el('span',{},'›')))),
+    myLinks(),
+    el('h2',{},t('all')), tiles(inPlace('All'))
+  ];
+  $app.replaceChildren(...[message && el('p',{class:'note'},message), view].flat(2).filter(Boolean));
+}
+
+document.getElementById('lang').addEventListener('click',() => { lang = lang === 'en' ? 'es' : 'en'; store.set('lang',lang); message=''; render(); });
+document.getElementById('out').addEventListener('click',signOut);
+addEventListener('hashchange',() => { message=''; adding=false; render(); scrollTo(0,0); });
+if (API_URL) { const g = document.createElement('script'); g.src = 'https://accounts.google.com/gsi/client'; document.head.append(g); }
+!API_URL || token ? load() : render();
+</script>
+</body>
+</html>
