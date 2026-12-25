@@ -17,7 +17,19 @@ header{background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inse
 .bar{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:8px}
 .logo{color:#fff;text-decoration:none;font-weight:800;font-size:20px;margin-right:auto;min-height:44px;display:flex;align-items:center;gap:8px}
 .logo img{height:52px;width:auto;display:block}
-.pill{background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:22px;min-height:44px;min-width:44px;padding:0 14px;font:inherit;cursor:pointer}
+.menu{position:relative}
+.dots{width:44px;height:44px;background:transparent;color:#fff;border:1px solid #ffffff80;border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.panel{position:absolute;right:0;top:50px;z-index:5;width:244px;background:var(--card);color:var(--ink);border-radius:12px;box-shadow:0 8px 28px #0004;overflow:hidden}
+.panel[hidden]{display:none}
+.lang{display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+.seg{display:flex;padding:2px;background:var(--brand);border-radius:10px}
+.seg button{min-width:56px;min-height:44px;border:0;border-radius:8px;background:var(--card);color:var(--brand);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+.item{display:block;width:100%;min-height:52px;border:0;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;text-align:left;padding:0 18px;cursor:pointer}
+.item[hidden]{display:none}
+.item:hover,.item:focus-visible{background:var(--paper)}
+.lang + .item{border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid #a9b93a;outline-offset:-3px}
 main{max-width:960px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
 h1{font-size:24px;margin:4px 0 14px}
 h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
@@ -41,31 +53,66 @@ input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 
 .empty{color:var(--muted)}
 .note{background:var(--accent-tint);border-radius:12px;padding:10px 14px;margin-bottom:12px}
 .signin{max-width:380px;margin:40px auto;text-align:center;display:grid;gap:14px;justify-items:center}
+dialog{margin:auto;border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px}
+dialog::backdrop{background:#0008}
+.fbtop{display:flex;align-items:center;justify-content:space-between}
+.fbtop h1{margin:0;font-size:20px}
+fieldset{border:0;margin-top:14px;min-width:0}
+legend{font-weight:600}
+.scale{display:flex;gap:6px;margin-top:8px}
+.scale label{flex:1;position:relative}
+.scale input{position:absolute;inset:0;opacity:0;min-height:0;cursor:pointer}
+.scale span{display:grid;place-items:center;min-height:46px;border:1px solid var(--line);border-radius:10px;font-weight:600}
+.scale input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff}
+.scale input:focus-visible + span{outline:3px solid #a9b93a}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:4px}
+textarea{width:100%;min-height:84px;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;resize:vertical}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs div{position:relative;margin-top:10px}
+.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.thumbs button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;cursor:pointer}
+.thumbs button span{display:grid;place-items:center;width:26px;height:26px;margin:-6px -6px 0 auto;border-radius:50%;background:var(--ink);color:#fff}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+@media(pointer:coarse){.hint{display:none}}
+.send{width:100%;margin-top:14px;background:var(--brand)}
 </style>
 </head>
 <body>
 <header><div class="bar">
   <a class="logo" href="#"><img src="logo.svg" alt="Cascade Tropicals"></a>
-  <button class="pill" id="lang" type="button"></button>
-  <button class="pill" id="out" type="button" hidden></button>
+  <div class="menu">
+    <button class="dots" id="dots" type="button" aria-expanded="false" aria-controls="panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+    <div class="panel" id="panel" hidden>
+      <div class="lang"><span id="langLabel"></span><div class="seg" role="group" aria-labelledby="langLabel"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div></div>
+      <button class="item" id="fb" type="button"></button>
+      <button class="item" id="out" type="button"></button>
+    </div>
+  </div>
 </div></header>
 <main id="app"></main>
+<dialog id="fbox"></dialog>
+<input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v1
+// CT App v2
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
+const VERSION = 'v2';
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
 const DEPTS = [
   ['Lean','Lean'],['Sales','Ventas'],['Ops','Operaciones'],['Purchasing','Compras'],
   ['Logistics','Logística'],['Facility maintenance','Mantenimiento']];
 const T = {
-  en:{other:'ES',out:'Sign out',signin:'Sign in with your Google account.',hi:'Hello',headline:'CT headline',noHeadline:'No headline yet.',
+  en:{menu:'Menu',lang:'Language',fb:'Give feedback',out:'Log out',close:'Close',q1:'The app is easy to use.',q2:'The app helps me do my work.',q3:'What should we improve? (optional)',
+    low:'Strongly disagree',high:'Strongly agree',photo:'Add photo or screenshot',hint:'You can also paste or drop a screenshot here.',named:'We see your name with your answer.',send:'Send',sending:'Sending…',thanks:'Thank you!',
+    EMPTY:'Choose a number, write something or add a photo.',MAX3:'Maximum 3 photos.',BADPIC:'This image could not be read.',FULL:'Too many answers this month. Tell your manager directly.',removePic:'Remove photo',signin:'Sign in with your Google account.',hi:'Hello',headline:'CT headline',noHeadline:'No headline yet.',
     fund:'Fundamentals',fundEmpty:'Coming soon.',mine:'My shortcuts',onlyYou:'Only you see these.',add:'Add my shortcut',name:'Name',url:'Link (https://…)',save:'Save',
     depts:'Departments',short:'Shortcuts',none:'No shortcuts yet.',back:'All departments',loading:'Loading…',all:'For everyone',remove:'Remove',
     NOT_ALLOWED:'This Google account is not allowed to use the app. Ask your manager to add it.',BAD_LINK:'Enter a name and a link that starts with https://',
     TOO_MANY:'You have reached 30 shortcuts.',ERR:'No connection. Try again.'},
-  es:{other:'EN',out:'Salir',signin:'Entra con tu cuenta de Google.',hi:'Hola',headline:'Titular de CT',noHeadline:'Todavía no hay titular.',
+  es:{menu:'Menú',lang:'Idioma',fb:'Enviar comentarios',out:'Cerrar sesión',close:'Cerrar',q1:'La app es fácil de usar.',q2:'La app me ayuda a hacer mi trabajo.',q3:'¿Qué deberíamos mejorar? (opcional)',
+    low:'Muy en desacuerdo',high:'Muy de acuerdo',photo:'Añadir foto o captura de pantalla',hint:'También puedes pegar o soltar aquí una captura de pantalla.',named:'Vemos tu nombre con tu respuesta.',send:'Enviar',sending:'Enviando…',thanks:'¡Gracias!',
+    EMPTY:'Elige un número, escribe algo o añade una foto.',MAX3:'Máximo 3 fotos.',BADPIC:'No se pudo leer esta imagen.',FULL:'Demasiadas respuestas este mes. Díselo directamente a tu gerente.',removePic:'Quitar foto',signin:'Entra con tu cuenta de Google.',hi:'Hola',headline:'Titular de CT',noHeadline:'Todavía no hay titular.',
     fund:'Fundamentos',fundEmpty:'Próximamente.',mine:'Mis accesos',onlyYou:'Solo tú los ves.',add:'Añadir un acceso',name:'Nombre',url:'Enlace (https://…)',save:'Guardar',
     depts:'Departamentos',short:'Accesos',none:'Todavía no hay accesos.',back:'Todos los departamentos',loading:'Cargando…',all:'Para todos',remove:'Quitar',
     NOT_ALLOWED:'Esta cuenta de Google no tiene permiso para usar la app. Pide a tu gerente que la añada.',BAD_LINK:'Escribe un nombre y un enlace que empiece con https://',
@@ -79,7 +126,8 @@ const store = {
 let lang = store.get('lang') || 'en';
 let token = store.get('token');
 let data = null, message = '', adding = false;
-const $app = document.getElementById('app');
+const $ = id => document.getElementById(id);
+const $app = $('app');
 const t = k => T[lang][k] || T[lang].ERR;
 
 // All text goes in as text nodes, never as HTML.
@@ -154,10 +202,13 @@ function myLinks(){
 
 function render(){
   document.documentElement.lang = lang;
-  document.getElementById('lang').textContent = t('other');
-  const out = document.getElementById('out');
-  out.textContent = t('out');
-  out.hidden = !API_URL || !token;
+  $('dots').setAttribute('aria-label',t('menu'));
+  $('langLabel').textContent = t('lang');
+  $('fb').textContent = t('fb');
+  $('out').textContent = t('out');
+  // Signed out: only the language is useful. (Demo mode shows everything.)
+  $('fb').hidden = $('out').hidden = !!API_URL && !token;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed',b.dataset.lang === lang));
   if (API_URL && !token) return signInView();
   if (!data) return $app.replaceChildren(el('p',{class:message?'note':'empty'},message || t('loading')));
 
@@ -177,8 +228,102 @@ function render(){
   $app.replaceChildren(...[message && el('p',{class:'note'},message), view].flat(2).filter(Boolean));
 }
 
-document.getElementById('lang').addEventListener('click',() => { lang = lang === 'en' ? 'es' : 'en'; store.set('lang',lang); message=''; render(); });
-document.getElementById('out').addEventListener('click',signOut);
+function menu(open){ $('panel').hidden = !open; $('dots').setAttribute('aria-expanded',open); }
+$('dots').addEventListener('click',() => menu($('panel').hidden));
+document.addEventListener('click',e => { if (!e.target.closest('.menu')) menu(false); });
+document.addEventListener('keydown',e => { if (e.key === 'Escape' && !$('panel').hidden) { menu(false); $('dots').focus(); } });
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click',() => { lang = b.dataset.lang; store.set('lang',lang); message=''; render(); }));
+$('out').addEventListener('click',() => { menu(false); signOut(); });
+
+/* ---------- feedback ---------- */
+const box = $('fbox'), file = $('fbfile');
+let photos = [], sent = false, asked = false, note = null, thumbs = null;
+const say = m => { note.textContent = m; note.hidden = !m; };
+
+function shrink(f){
+  return new Promise((ok,no) => {
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onerror = () => { URL.revokeObjectURL(url); no(); };
+    img.onload = () => {
+      const k = Math.min(1,1400/Math.max(img.width,img.height)), c = document.createElement('canvas');
+      c.width = Math.max(1,Math.round(img.width*k)); c.height = Math.max(1,Math.round(img.height*k));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      let q = .78, d = c.toDataURL('image/jpeg',q);
+      while (d.length > 900000 && q > .3) { q -= .15; d = c.toDataURL('image/jpeg',q); }
+      ok(d);
+    };
+    img.src = url;
+  });
+}
+async function addPhotos(files){
+  say('');
+  for (const f of [...files].filter(f => f.type.startsWith('image/'))) {
+    try { const d = await shrink(f); if (photos.length >= 3) { say(t('MAX3')); break; } photos.push(d); } catch (e) { say(t('BADPIC')); }
+  }
+  drawThumbs();
+}
+function drawThumbs(){
+  thumbs.replaceChildren(...photos.map((p,i) => el('div',{},el('img',{src:p,alt:''}),
+    el('button',{type:'button','aria-label':t('removePic'),onclick:() => { photos.splice(i,1); say(''); drawThumbs(); }},el('span',{},'×')))));
+}
+function question(id,text){
+  return el('fieldset',{},el('legend',{},text),el('div',{class:'scale'},[1,2,3,4,5].map(n => el('label',{},
+    el('input',{type:'radio',name:id,value:n,'aria-label':n+(n===1?' '+t('low'):n===5?' '+t('high'):'')}),el('span',{'aria-hidden':'true'},n)))),
+    el('div',{class:'ends'},el('span',{},t('low')),el('span',{},t('high'))));
+}
+const top_ = text => el('div',{class:'fbtop'},el('h1',{},text),el('button',{class:'x',style:'height:44px',type:'button','aria-label':t('close'),onclick:() => box.close()},'×'));
+
+function openFeedback(auto){
+  menu(false); photos = []; sent = false; asked = auto;
+  thumbs = el('div',{class:'thumbs'}); note = el('p',{class:'note',role:'alert',hidden:'',style:'margin:12px 0 0'});
+  const text = el('textarea',{maxlength:'500','aria-label':t('q3')});
+  const send = el('button',{class:'btn send',type:'submit'},t('send'));
+  const form = el('form',{style:'display:block;margin:0',onsubmit:async e => {
+    e.preventDefault();
+    const v = n => Number((form.querySelector(`[name=${n}]:checked`)||{}).value) || '';
+    const body = {action:'feedback',q1:v('q1'),q2:v('q2'),text:text.value.trim(),photos:photos.map(p => p.split(',')[1]),lang,version:VERSION};
+    if (!body.q1 && !body.q2 && !body.text && !photos.length) return say(t('EMPTY'));
+    say(''); send.disabled = true; send.textContent = t('sending');
+    let error = 'ERR';
+    try { const r = await api(body); error = r.ok ? null : r.error; } catch (x) {}
+    if (error === 'SESSION_EXPIRED') { box.close(); return signOut(); }
+    if (error) { send.disabled = false; send.textContent = t('send'); return say(t(error)); }
+    sent = true; store.set('fbDone',Date.now()); store.set('fbCloses',null);
+    box.replaceChildren(top_(t('thanks')));
+  }},question('q1',t('q1')),question('q2',t('q2')),
+    el('fieldset',{},el('legend',{},t('q3')),text),
+    el('button',{class:'btn ghost',type:'button',onclick:() => file.click()},'+ '+t('photo')),
+    el('p',{class:'hint'},t('hint')),thumbs,note,send,el('p',{class:'ends'},t('named')));
+  box.replaceChildren(top_(t('fb')),form);
+  box.showModal();
+}
+$('fb').addEventListener('click',() => openFeedback(false));
+file.addEventListener('change',() => { addPhotos(file.files).then(() => file.value = ''); });
+const canAdd = () => box.open && !sent;
+document.addEventListener('paste',e => { if (canAdd() && e.clipboardData.files.length) { e.preventDefault(); addPhotos(e.clipboardData.files); } });
+box.addEventListener('dragover',e => e.preventDefault());
+box.addEventListener('drop',e => { e.preventDefault(); if (canAdd()) addPhotos(e.dataTransfer.files); });
+
+// Asks by itself after 3 days of use, then every 30 days. Closed once: again in 7 days. Closed twice: next month.
+const DAY = 864e5;
+box.addEventListener('close',() => {
+  if (sent || !asked) return;
+  const closes = Number(store.get('fbCloses')||0) + 1;
+  store.set('fbCloses',closes > 1 ? null : closes);
+  store.set('fbWait',Date.now() + (closes > 1 ? 30 : 7)*DAY);
+});
+let shown = false, quietSince = Date.now();
+['pointerdown','keydown','scroll'].forEach(n => addEventListener(n,() => quietSince = Date.now(),{passive:true}));
+setInterval(() => {
+  const now = Date.now();
+  if (!data || !token || shown) return;
+  if (!store.get('since')) return store.set('since',now);
+  if (now - store.get('since') < 3*DAY || now - Number(store.get('fbDone')||0) < 30*DAY || now < Number(store.get('fbWait')||0)) return;
+  if (performance.now() < 20000 || now - quietSince < 4000 || adding || document.hidden || box.open || !$('panel').hidden) return;
+  shown = true; openFeedback(true);
+},1000);
+
 addEventListener('hashchange',() => { message=''; adding=false; render(); scrollTo(0,0); });
 if (API_URL) { const g = document.createElement('script'); g.src = 'https://accounts.google.com/gsi/client'; document.head.append(g); }
 !API_URL || token ? load() : render();
