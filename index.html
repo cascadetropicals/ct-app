@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>CT App</title>
-<meta name="theme-color" content="#1f5c43">
+<meta name="theme-color" content="#5d7c3a">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{color-scheme:light;--paper:#f5f4f0;--card:#fff;--ink:#14261d;--muted:#5d6679;--line:#e2e0d8;--brand:#1f5c43;--accent:#c2532f;--accent-tint:#fbeee8}
+:root{color-scheme:light;--paper:#fff;--card:#fff;--ink:#4a4a4a;--muted:#575756;--line:#d7dce1;--brand:#5d7c3a;--sage:#aec79f;--sage-tint:#f1f5ee;--warn-tint:#fbeee8}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+header{background:#fff;border-bottom:6px solid var(--brand);color:var(--brand);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
 .bar{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:8px}
-.logo{color:#fff;text-decoration:none;font-weight:800;font-size:20px;margin-right:auto;min-height:44px;display:flex;align-items:center;gap:8px}
+.logo{color:var(--brand);text-decoration:none;font-weight:800;font-size:20px;margin-right:auto;min-height:44px;display:flex;align-items:center;gap:8px}
 .logo img{height:52px;width:auto;display:block}
 .menu{position:relative}
-.dots{width:44px;height:44px;background:transparent;color:#fff;border:1px solid #ffffff80;border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.dots{width:44px;height:44px;background:transparent;color:var(--brand);border:2px solid var(--brand);border-radius:10px;display:grid;place-items:center;cursor:pointer}
 .panel{position:absolute;right:0;top:50px;z-index:5;width:244px;background:var(--card);color:var(--ink);border-radius:12px;box-shadow:0 8px 28px #0004;overflow:hidden}
 .panel[hidden]{display:none}
 .lang{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--line)}
@@ -27,15 +27,15 @@ header{background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inse
 .seg button[aria-pressed=true]{background:var(--brand);color:#fff}
 .item{display:block;width:100%;min-height:52px;border:0;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;text-align:left;padding:0 18px;cursor:pointer}
 .item[hidden]{display:none}
-.item:hover,.item:focus-visible{background:var(--paper)}
+.item:hover,.item:focus-visible{background:var(--sage-tint)}
 
-:focus-visible{outline:3px solid #a9b93a;outline-offset:-3px}
+:focus-visible{outline:3px solid var(--sage);outline-offset:-3px}
 main{max-width:960px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
-h1{font-size:24px;margin:4px 0 14px}
+h1{color:var(--brand);font-size:24px;margin:4px 0 14px}
 h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.headline{border-left:6px solid var(--accent)}
-.headline small{display:block;color:var(--muted)}
+.headline{background:var(--sage);border-color:var(--sage)}
+.headline small,.headline .empty{color:#333}.headline small{display:block}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tile{display:flex;align-items:center;gap:10px;min-height:60px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
@@ -45,16 +45,16 @@ h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 .dept span{color:#fff}
 .mine{display:flex;gap:6px}.mine .tile{flex:1;min-width:0}
 .x{width:44px;border:1px solid var(--line);background:var(--card);border-radius:14px;color:var(--muted);font-size:20px;cursor:pointer}
-.btn{min-height:48px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-family:inherit;font-size:16px;font-weight:600;padding:0 18px;cursor:pointer}
+.btn{min-height:48px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-family:inherit;font-size:16px;font-weight:600;padding:0 18px;cursor:pointer}
 .btn:disabled{opacity:.6}
 .ghost{background:var(--card);color:var(--brand);border:1px dashed var(--brand);margin-top:10px;width:100%}
 form{display:grid;gap:8px;margin-top:10px}
 input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;width:100%}
 .empty{color:var(--muted)}
-.note{background:var(--accent-tint);border-radius:12px;padding:10px 14px;margin-bottom:12px}
-.note.good{background:#e6f0ea}
+.note{background:var(--warn-tint);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.note.good{background:#dfe9d9}
 .signin{max-width:380px;margin:40px auto;text-align:center;display:grid;gap:14px;justify-items:center}
-.headline b{display:block;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.headline b{color:#333;display:block;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
 .edit{margin-bottom:12px}
 .edit h2{margin:0 0 4px;font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink)}
 .edit label{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
@@ -76,7 +76,7 @@ legend{font-weight:600}
 .scale input{position:absolute;inset:0;opacity:0;min-height:0;cursor:pointer}
 .scale span{display:grid;place-items:center;min-height:46px;border:1px solid var(--line);border-radius:10px;font-weight:600}
 .scale input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff}
-.scale input:focus-visible + span{outline:3px solid #a9b93a}
+.scale input:focus-visible + span{outline:3px solid var(--sage)}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:4px}
 textarea{width:100%;min-height:84px;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;resize:vertical}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}
@@ -91,7 +91,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;border:1px solid var(--line);
 </head>
 <body>
 <header><div class="bar">
-  <a class="logo" href="#"><img src="logo.svg" alt="Cascade Tropicals"></a>
+  <a class="logo" href="#"><img src="logo.svg?v=4" alt="Cascade Tropicals"></a>
   <div class="menu">
     <button class="dots" id="dots" type="button" aria-expanded="false" aria-controls="panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
     <div class="panel" id="panel" hidden>
@@ -107,9 +107,9 @@ textarea{width:100%;min-height:84px;margin-top:8px;border:1px solid var(--line);
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v3
+// CT App v4
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
 const DEPTS = [
