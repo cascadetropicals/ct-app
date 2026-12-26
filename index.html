@@ -178,9 +178,9 @@ dialog .ghost{margin-top:12px}
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v7
+// CT App v8
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v7';
+const VERSION = 'v8';
 /* Number pages under Ops. Add 'quality' once goldplants4u can open the CT KPI sheet. */
 const NUMBER_PAGES = ['wastage'];
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
@@ -208,7 +208,7 @@ const T = {
     reasons:{'Died in Greenhouse':'Died in greenhouse','Vendor Damage':'Vendor damage','Shipping Damage':'Shipping damage',Pests:'Pests',QI001:'Quality',SHD01:'Short delivered',TPI01:'Transport damage',Di2:'Disease'},
     howW:['Units and dollars wasted per week, Monday to Sunday, all reasons. Source: ERP (Wastage).','A new week is added every Tuesday.','"No data" means the export has no rows for that week. It does not mean zero.'],
     howQ:['Errors ÷ units shipped × 1,000. Lower is better.','Errors = credited units for quality (QI001), short delivered (SHD01), transport damage (TPI01) and disease (Di2). Total errors and units come from CT KPI, the items from ERP (Credits).','Units shipped = delivery and pick-up, without walk-ins and stickers.','FedEx and Regular (≈) are estimates: there is no exact count of FedEx units for past weeks. A single week can be up to 22% off, the long trend is good.','FedEx = customers whose delivery region is FedEx today.','Red = FedEx is at least twice as high as Regular.'],
-    navHome:'Home',more:'More',fund:'Fundamentals',fundEmpty:'Coming soon.',mine:'My shortcuts',onlyYou:'Only you see these.',add:'Add my shortcut',name:'Name',url:'Link (https://…)',save:'Save',
+    navHome:'Home',more:'More',mine:'My shortcuts',onlyYou:'Only you see these.',add:'Add my shortcut',name:'Name',url:'Link (https://…)',save:'Save',
     depts:'Departments',short:'Shortcuts',none:'No shortcuts yet.',back:'All departments',loading:'Loading…',all:'For everyone',remove:'Remove',
     NOT_ALLOWED:'This Google account is not allowed to use the app. Ask your manager to add it.',BAD_LINK:'Enter a name and a link that starts with https://',
     TOO_MANY:'You have reached 30 shortcuts.',ERR:'No connection. Try again.'},
@@ -224,7 +224,7 @@ const T = {
     reasons:{'Died in Greenhouse':'Murió en el invernadero','Vendor Damage':'Daño del proveedor','Shipping Damage':'Daño de envío',Pests:'Plagas',QI001:'Calidad',SHD01:'Entrega incompleta',TPI01:'Daño de transporte',Di2:'Enfermedad'},
     howW:['Unidades y dólares de merma por semana, de lunes a domingo, todos los motivos. Fuente: ERP (Wastage).','Cada martes se agrega una semana nueva.','"Sin datos" significa que el archivo no tiene filas para esa semana. No significa cero.'],
     howQ:['Errores ÷ unidades enviadas × 1,000. Más bajo es mejor.','Errores = unidades acreditadas por calidad (QI001), entrega incompleta (SHD01), daño de transporte (TPI01) y enfermedad (Di2). El total de errores y unidades viene de CT KPI; las plantas, de ERP (Credits).','Unidades enviadas = entregas y recogidas, sin ventas directas ni etiquetas.','FedEx y Regular (≈) son estimados: no hay un conteo exacto de unidades FedEx para semanas pasadas. Una sola semana puede variar hasta 22%; la tendencia larga es confiable.','FedEx = clientes cuya región de entrega hoy es FedEx.','Rojo = FedEx es al menos el doble que Regular.'],
-    navHome:'Inicio',more:'Más',fund:'Fundamentos',fundEmpty:'Próximamente.',mine:'Mis accesos',onlyYou:'Solo tú los ves.',add:'Añadir un acceso',name:'Nombre',url:'Enlace (https://…)',save:'Guardar',
+    navHome:'Inicio',more:'Más',mine:'Mis accesos',onlyYou:'Solo tú los ves.',add:'Añadir un acceso',name:'Nombre',url:'Enlace (https://…)',save:'Guardar',
     depts:'Departamentos',short:'Accesos',none:'Todavía no hay accesos.',back:'Todos los departamentos',loading:'Cargando…',all:'Para todos',remove:'Quitar',
     NOT_ALLOWED:'Esta cuenta de Google no tiene permiso para usar la app. Pide a tu gerente que la añada.',BAD_LINK:'Escribe un nombre y un enlace que empiece con https://',
     TOO_MANY:'Llegaste a 30 accesos.',ERR:'Sin conexión. Inténtalo de nuevo.'}
@@ -354,7 +354,6 @@ function render(){
   ] : [
     el('h1',{},t('hi')+(data.name ? ', '+data.name : '')),
     head('All') ? headline('All') : sect(t('headline'),el('p',{class:'empty'},t('noHeadline'))),
-    sect(t('fund'),...(inPlace('Fundamentals').length ? tiles(inPlace('Fundamentals')) : [el('p',{class:'empty'},t('fundEmpty'))])),
     sect(t('depts'),el('div',{class:'depts'},DEPTS.map(d => el('a',{class:'tile',href:'#'+encodeURIComponent(d[0])},el('span',{class:'badge'},icon(d[0])),label(d))))),
     myLinks(),
     sect(t('all'),...tiles(inPlace('All')))
