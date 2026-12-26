@@ -5,80 +5,115 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>CT App</title>
-<meta name="theme-color" content="#5d7c3a">
+<meta name="theme-color" content="#145c47">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{color-scheme:light;--paper:#fff;--card:#fff;--ink:#4a4a4a;--muted:#575756;--line:#d7dce1;--brand:#5d7c3a;--sage:#aec79f;--sage-tint:#f1f5ee;--warn-tint:#fbeee8}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:#fff;border-bottom:6px solid var(--brand);color:var(--brand);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
-.bar{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:8px}
-.logo{color:var(--brand);text-decoration:none;font-weight:800;font-size:20px;margin-right:auto;min-height:44px;display:flex;align-items:center;gap:8px}
-.logo img{height:52px;width:auto;display:block}
+@font-face{font-family:'Figtree';src:url(figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(bricolage-grotesque-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+/* Same look as CTG Planting and Plan del Dia. */
+:root{color-scheme:light;--paper:#f3f5f1;--card:#fff;--ink:#1b2a23;--muted:#4f5f57;--line:#d9e0d8;--line-2:#e8ece6;--brand:#145c47;--tint:#e1efe8;--sage:#cfe4d6;--warn-tint:#fbe5e1;--good-tint:#dcf0e4;
+--font:'Figtree',system-ui,-apple-system,sans-serif;--display:'Bricolage Grotesque',var(--font);--nav:64px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--paper);color:var(--ink);font:16px/1.4 var(--font);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:4;background:var(--brand);color:#fff;padding:env(safe-area-inset-top) 14px 0}
+.bar{max-width:1200px;height:64px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.logo{margin-right:auto;min-height:44px;display:flex;align-items:center}
+.logo img{height:48px;width:auto;display:block}
 .menu{position:relative}
-.dots{width:44px;height:44px;background:transparent;color:var(--brand);border:2px solid var(--brand);border-radius:10px;display:grid;place-items:center;cursor:pointer}
-.panel{position:absolute;right:0;top:50px;z-index:5;width:244px;background:var(--card);color:var(--ink);border-radius:12px;box-shadow:0 8px 28px #0004;overflow:hidden}
-.panel[hidden]{display:none}
-.lang{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--line)}
-.seg{display:flex;padding:2px;background:var(--brand);border-radius:10px}
-.seg button{min-width:56px;min-height:44px;border:0;border-radius:8px;background:var(--card);color:var(--brand);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.dots{width:44px;height:44px;background:#ffffff1f;color:#fff;border:1px solid #ffffff59;border-radius:999px;display:grid;place-items:center;cursor:pointer}
+.panel{position:absolute;right:0;top:52px;z-index:5;width:256px;background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 8px 28px #0004;overflow:hidden}
+.lang{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line)}
+.seg{display:flex;padding:2px;background:var(--brand);border-radius:12px}
+.seg button{min-width:56px;min-height:44px;border:0;border-radius:10px;background:var(--card);color:var(--brand);font:700 16px var(--font);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--brand);color:#fff}
-.item{display:block;width:100%;min-height:52px;border:0;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;text-align:left;padding:0 18px;cursor:pointer}
-.item[hidden]{display:none}
-.item:hover,.item:focus-visible{background:var(--sage-tint)}
-
-:focus-visible{outline:3px solid var(--sage);outline-offset:-3px}
-main{max-width:960px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
-h1{color:var(--brand);font-size:24px;margin:4px 0 14px}
-h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.headline{background:var(--sage);border-color:var(--sage)}
-.headline small,.headline .empty{color:#333}.headline small{display:block}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.tile{display:flex;align-items:center;gap:10px;min-height:60px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
-.tile:hover,.tile:focus-visible{border-color:var(--brand)}
-.tile span{margin-left:auto;color:var(--muted);font-weight:400}
-.dept{background:var(--brand);border-color:var(--brand);color:#fff}
-.dept span{color:#fff}
-.mine{display:flex;gap:6px}.mine .tile{flex:1;min-width:0}
-.x{width:44px;border:1px solid var(--line);background:var(--card);border-radius:14px;color:var(--muted);font-size:20px;cursor:pointer}
-.btn{min-height:48px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-family:inherit;font-size:16px;font-weight:600;padding:0 18px;cursor:pointer}
+.item{display:block;width:100%;min-height:52px;border:0;background:var(--card);color:var(--ink);font:600 16px var(--font);text-align:left;padding:0 16px;cursor:pointer}
+.item:hover,.item:focus-visible{background:var(--tint)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+header :focus-visible{outline-color:#fff}
+.icon{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.shell{max-width:1200px;margin:0 auto}
+main{max-width:820px;margin:0 auto;padding:16px 14px calc(var(--nav) + 32px + env(safe-area-inset-bottom))}
+h1{font:700 24px/1.15 var(--display);margin:2px 0 14px}
+/* navigation: tabs at the bottom on phones, menu at the side on computers */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tab{flex:1 1 0;min-width:0;min-height:var(--nav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;border:0;border-top:3px solid transparent;background:transparent;color:var(--muted);font:600 12px var(--font);text-decoration:none;cursor:pointer}
+.tab[aria-current=page]{color:var(--brand);border-top-color:var(--brand);background:var(--tint);font-weight:800}
+.tab.rest{display:none}
+.sheet{position:fixed;right:8px;bottom:calc(var(--nav) + 8px + env(safe-area-inset-bottom));z-index:4;width:250px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #0003;overflow:hidden}
+.sheet a{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 16px;color:var(--ink);text-decoration:none;font-weight:600;border-top:1px solid var(--line-2)}
+.sheet a:first-child{border-top:0}
+.sheet a[aria-current=page]{background:var(--tint);color:var(--brand)}
+@media(min-width:900px){
+  .shell.on{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start}
+  nav{position:sticky;top:64px;flex-direction:column;gap:4px;background:none;border:0;padding:16px 0 16px 14px}
+  .tab,.tab.rest{display:flex;flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:0 14px;border:0;border-radius:10px;font-size:16px;text-align:left}
+  .tab:hover{background:var(--line-2)}
+  .tab[aria-current=page]{background:var(--brand);color:#fff}
+  .tab.more,.sheet{display:none}
+  main{width:100%;margin:0;max-width:980px;padding:16px 14px 40px 20px}
+}
+/* blocks */
+.sect{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.sect>h2{padding:10px 14px;background:var(--line-2);color:var(--muted);font:700 12px/1.2 var(--font);letter-spacing:.8px;text-transform:uppercase}
+.sect>h2 small{float:right;font:500 12px/1.2 var(--font);letter-spacing:0;text-transform:none}
+.sect>p{padding:14px}
+.line{display:flex;align-items:stretch;border-top:1px solid var(--line-2)}
+.sect>h2 + .line{border-top:0}
+.tile{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px;color:var(--ink);text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+.tile:hover{background:var(--tint)}
+.tile:focus-visible{outline-offset:-3px}
+.tile .go{margin-left:auto;color:var(--muted);width:20px;height:20px}
+.badge{flex:0 0 40px;height:40px;display:grid;place-items:center;border-radius:10px;background:var(--tint);color:var(--brand);font:700 16px var(--display)}
+.depts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}
+@media(min-width:620px){.depts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.depts .tile{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;gap:10px;line-height:1.2;overflow-wrap:normal}
+.depts .tile:hover{border-color:var(--brand)}
+.headline{background:var(--sage);border:1px solid var(--sage);border-radius:14px;padding:14px;margin-bottom:14px}
+.headline small{display:block;font:700 12px/1.2 var(--font);letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
+.headline b{display:block;font:700 20px/1.25 var(--display);overflow-wrap:anywhere}
+.x{flex:0 0 48px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
+.x:hover{background:var(--tint)}
+.btn{min-height:48px;border:1.5px solid var(--brand);border-radius:12px;background:var(--brand);color:#fff;font:700 15px var(--font);padding:0 18px;cursor:pointer}
 .btn:disabled{opacity:.6}
-.ghost{background:var(--card);color:var(--brand);border:1px dashed var(--brand);margin-top:10px;width:100%}
-form{display:grid;gap:8px;margin-top:10px}
-input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;width:100%}
+.ghost,.row .btn.plain{background:var(--card);color:var(--ink);border-color:var(--line)}
+.ghost{width:100%}
+.foot{padding:12px;border-top:1px solid var(--line-2)}
+.sect>h2 + .foot{border-top:0}
+form{display:grid;gap:10px}
+input,textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:16px var(--font);color:var(--ink);background:var(--paper)}
+input:focus,textarea:focus{border-color:var(--brand);outline:0}
+textarea{min-height:84px;padding:10px 12px;margin-top:8px;resize:vertical}
 .empty{color:var(--muted)}
 .note{background:var(--warn-tint);border-radius:12px;padding:10px 14px;margin-bottom:12px}
-.note.good{background:#dfe9d9}
-.signin{max-width:380px;margin:40px auto;text-align:center;display:grid;gap:14px;justify-items:center}
-.headline b{color:#333;display:block;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
-.edit{margin-bottom:12px}
-.edit h2{margin:0 0 4px;font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink)}
-.edit label{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
-.edit textarea{min-height:64px;margin-top:4px}
-.edit input{margin-top:4px;max-width:220px;display:block}
+.note.good{background:var(--good-tint)}
+.signin{max-width:380px;margin:40px auto;padding:26px 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px #0000000f;text-align:center;display:grid;gap:14px;justify-items:center}
+.signin>img{width:64px;height:64px}
+.signin h1{margin:0}
+.edit{display:block}
+.edit .in{padding:12px 14px 14px}
+.edit label{display:block;margin-top:10px;font-size:13px;font-weight:700;color:var(--muted)}
+.edit textarea{min-height:64px;margin-top:6px}
+.edit input{margin-top:6px;max-width:220px;display:block}
 .state{font-size:14px;color:var(--muted)}
-.state.on{color:var(--brand);font-weight:600}
+.state.on{color:var(--brand);font-weight:700}
 .row{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
-.row .btn{background:var(--brand)}
-.row .btn.plain{background:var(--card);color:var(--brand);border:1px solid var(--brand)}
-dialog{margin:auto;border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px}
+dialog{margin:auto;border:0;border-radius:18px;background:var(--card);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px}
 dialog::backdrop{background:#0008}
 .fbtop{display:flex;align-items:center;justify-content:space-between}
 .fbtop h1{margin:0;font-size:20px}
+.fbtop .x{flex:0 0 44px}
 fieldset{border:0;margin-top:14px;min-width:0}
-legend{font-weight:600}
+legend{font-weight:700}
 .scale{display:flex;gap:6px;margin-top:8px}
 .scale label{flex:1;position:relative}
 .scale input{position:absolute;inset:0;opacity:0;min-height:0;cursor:pointer}
 .scale span{display:grid;place-items:center;min-height:46px;border:1px solid var(--line);border-radius:10px;font-weight:600}
 .scale input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff}
-.scale input:focus-visible + span{outline:3px solid var(--sage)}
+.scale input:focus-visible + span{outline:3px solid var(--brand);outline-offset:2px}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:4px}
-textarea{width:100%;min-height:84px;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;resize:vertical}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}
 .thumbs div{position:relative;margin-top:10px}
 .thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
@@ -86,12 +121,13 @@ textarea{width:100%;min-height:84px;margin-top:8px;border:1px solid var(--line);
 .thumbs button span{display:grid;place-items:center;width:26px;height:26px;margin:-6px -6px 0 auto;border-radius:50%;background:var(--ink);color:#fff}
 .hint{font-size:13px;color:var(--muted);margin-top:4px}
 @media(pointer:coarse){.hint{display:none}}
-.send{width:100%;margin-top:14px;background:var(--brand)}
+.send{width:100%;margin-top:14px}
+dialog .ghost{margin-top:12px}
 </style>
 </head>
 <body>
 <header><div class="bar">
-  <a class="logo" href="#"><img src="logo.svg?v=4" alt="Cascade Tropicals"></a>
+  <a class="logo" href="#"><img src="logo.svg?v=5" alt="Cascade Tropicals"></a>
   <div class="menu">
     <button class="dots" id="dots" type="button" aria-expanded="false" aria-controls="panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
     <div class="panel" id="panel" hidden>
@@ -102,19 +138,26 @@ textarea{width:100%;min-height:84px;margin-top:8px;border:1px solid var(--line);
     </div>
   </div>
 </div></header>
-<main id="app"></main>
+<div class="shell" id="shell"><nav id="nav" hidden></nav><main id="app"></main></div>
+<div class="sheet" id="sheet" hidden></div>
 <dialog id="fbox"></dialog>
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v4
+// CT App v5
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
 const DEPTS = [
   ['Lean','Lean'],['Sales','Ventas'],['Ops','Operaciones'],['Purchasing','Compras'],
   ['Logistics','Logística'],['Facility maintenance','Mantenimiento']];
+const ICONS = {
+  home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',Lean:'M4 18l6-6 4 4 6-8M15 8h5v5',Sales:'M4 4h2l2.4 11h9.8L20 7H7M9 20h.01M17 20h.01',
+  Ops:'M9 4h6v3H9zM9 5H5v16h14V5h-4M8.5 13l2.5 2.5 4.5-4.5',Purchasing:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',
+  Logistics:'M2 6h12v10H2zM14 10h4l4 3v3h-8zM6.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM17.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z',
+  'Facility maintenance':'M14.5 6.5a4 4 0 015-1.2L17 7.8 18 9l2.6-2.4a4 4 0 01-5.4 5L8 19a2 2 0 01-3-3l7.3-7a4 4 0 012.2-2.5z',
+  admin:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',more:'M5 12h.01M12 12h.01M19 12h.01',go:'M9 6l6 6-6 6',out:'M8 16l8-8M9 8h7v7'};
 const MAIN = [['All','Main page (CT)','Página principal (CT)']];
 const T = {
   en:{menu:'Menu',lang:'Language',admin:'Admin',heads:'Headlines',headsInfo:'One headline per page. It shows through the end date (Pacific time). No end date = it stays until you change it.',
@@ -122,7 +165,7 @@ const T = {
     ADMINS_ONLY:'Only admins can change headlines.',BAD_HEADLINE:'Use up to 200 characters and a valid date.',PAST:'The end date is in the past. Choose today or later.',CHANGED:'Someone else just changed this headline. This is the new one.',fb:'Give feedback',out:'Log out',close:'Close',q1:'The app is easy to use.',q2:'The app helps me do my work.',q3:'What should we improve? (optional)',
     low:'Strongly disagree',high:'Strongly agree',photo:'Add photo or screenshot',hint:'You can also paste or drop a screenshot here.',named:'We see your name with your answer.',send:'Send',sending:'Sending…',thanks:'Thank you!',
     EMPTY:'Choose a number, write something or add a photo.',MAX3:'Maximum 3 photos.',BADPIC:'This image could not be read.',FULL:'Too many answers this month. Tell your manager directly.',removePic:'Remove photo',signin:'Sign in with your Google account.',hi:'Hello',headline:'CT headline',noHeadline:'No headline yet.',
-    fund:'Fundamentals',fundEmpty:'Coming soon.',mine:'My shortcuts',onlyYou:'Only you see these.',add:'Add my shortcut',name:'Name',url:'Link (https://…)',save:'Save',
+    navHome:'Home',more:'More',fund:'Fundamentals',fundEmpty:'Coming soon.',mine:'My shortcuts',onlyYou:'Only you see these.',add:'Add my shortcut',name:'Name',url:'Link (https://…)',save:'Save',
     depts:'Departments',short:'Shortcuts',none:'No shortcuts yet.',back:'All departments',loading:'Loading…',all:'For everyone',remove:'Remove',
     NOT_ALLOWED:'This Google account is not allowed to use the app. Ask your manager to add it.',BAD_LINK:'Enter a name and a link that starts with https://',
     TOO_MANY:'You have reached 30 shortcuts.',ERR:'No connection. Try again.'},
@@ -131,7 +174,7 @@ const T = {
     ADMINS_ONLY:'Solo los administradores pueden cambiar los titulares.',BAD_HEADLINE:'Usa hasta 200 caracteres y una fecha válida.',PAST:'La fecha final ya pasó. Elige hoy o una fecha posterior.',CHANGED:'Otra persona acaba de cambiar este titular. Este es el nuevo.',fb:'Enviar comentarios',out:'Cerrar sesión',close:'Cerrar',q1:'La app es fácil de usar.',q2:'La app me ayuda a hacer mi trabajo.',q3:'¿Qué deberíamos mejorar? (opcional)',
     low:'Muy en desacuerdo',high:'Muy de acuerdo',photo:'Añadir foto o captura de pantalla',hint:'También puedes pegar o soltar aquí una captura de pantalla.',named:'Vemos tu nombre con tu respuesta.',send:'Enviar',sending:'Enviando…',thanks:'¡Gracias!',
     EMPTY:'Elige un número, escribe algo o añade una foto.',MAX3:'Máximo 3 fotos.',BADPIC:'No se pudo leer esta imagen.',FULL:'Demasiadas respuestas este mes. Díselo directamente a tu gerente.',removePic:'Quitar foto',signin:'Entra con tu cuenta de Google.',hi:'Hola',headline:'Titular de CT',noHeadline:'Todavía no hay titular.',
-    fund:'Fundamentos',fundEmpty:'Próximamente.',mine:'Mis accesos',onlyYou:'Solo tú los ves.',add:'Añadir un acceso',name:'Nombre',url:'Enlace (https://…)',save:'Guardar',
+    navHome:'Inicio',more:'Más',fund:'Fundamentos',fundEmpty:'Próximamente.',mine:'Mis accesos',onlyYou:'Solo tú los ves.',add:'Añadir un acceso',name:'Nombre',url:'Enlace (https://…)',save:'Guardar',
     depts:'Departamentos',short:'Accesos',none:'Todavía no hay accesos.',back:'Todos los departamentos',loading:'Cargando…',all:'Para todos',remove:'Quitar',
     NOT_ALLOWED:'Esta cuenta de Google no tiene permiso para usar la app. Pide a tu gerente que la añada.',BAD_LINK:'Escribe un nombre y un enlace que empiece con https://',
     TOO_MANY:'Llegaste a 30 accesos.',ERR:'Sin conexión. Inténtalo de nuevo.'}
@@ -155,8 +198,15 @@ function el(tag, attrs, ...kids){
   n.append(...kids.flat().filter(x => x !== null && x !== undefined && x !== false));
   return n;
 }
-const tile = s => el('a',{class:'tile',href:/^https:\/\//i.test(s.url)?s.url:'#',target:'_blank',rel:'noopener'},s.name,el('span',{'aria-hidden':'true'},'↗'));
-const tiles = list => list.length ? el('div',{class:'grid'},list.map(tile)) : el('p',{class:'empty'},t('none'));
+function icon(name,cls){
+  const v = document.createElementNS('http://www.w3.org/2000/svg','svg'), p = document.createElementNS(v.namespaceURI,'path');
+  v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('class','icon'+(cls ? ' '+cls : '')); v.setAttribute('aria-hidden','true');
+  p.setAttribute('d',ICONS[name]); if (name === 'more') v.style.strokeWidth = 3.5; v.append(p); return v;
+}
+const letter = name => el('span',{class:'badge','aria-hidden':'true'},(name.trim()[0] || '?').toUpperCase());
+const tile = s => el('a',{class:'tile',href:/^https:\/\//i.test(s.url)?s.url:'#',target:'_blank',rel:'noopener'},letter(s.name),s.name,icon('out','go'));
+const sect = (title,...kids) => el('section',{class:'sect'},el('h2',{},title),...kids);
+const tiles = list => list.length ? list.map(x => el('div',{class:'line'},tile(x))) : [el('p',{class:'empty'},t('none'))];
 const inPlace = w => data.shortcuts.filter(s => s.where === w);
 
 
@@ -193,7 +243,7 @@ document.addEventListener('visibilitychange',async () => {
 
 function signInView(){
   const box = el('div',{id:'gbtn'});
-  $app.replaceChildren(el('div',{class:'card signin'},el('h1',{},'CT App'),el('p',{},t('signin')),box,message && el('p',{class:'note'},message)));
+  $app.replaceChildren(el('div',{class:'signin'},el('img',{src:'icon.svg',alt:''}),el('h1',{},'CT App'),el('p',{},t('signin')),box,message && el('p',{class:'note'},message)));
   const draw = () => {
     if (!window.google) return setTimeout(draw,200);
     google.accounts.id.initialize({client_id:CLIENT_ID,callback:async r => {
@@ -206,11 +256,11 @@ function signInView(){
 }
 
 function myLinks(){
-  const list = el('div',{class:'grid'},data.links.map(l => el('div',{class:'mine'},tile(l),
+  const list = data.links.map(l => el('div',{class:'line'},tile(l),
     el('button',{class:'x',type:'button','aria-label':t('remove')+' '+l.name,onclick:async () => {
       const r = await call({action:'removeLink',id:l.id});
       if (r) { data.links = r.links; render(); }
-    }},'×'))));
+    }},'×')));
   const name = el('input',{placeholder:t('name'),maxlength:'40',required:''});
   const url = el('input',{placeholder:t('url'),type:'url',maxlength:'500',required:''});
   const save = el('button',{class:'btn',type:'submit'},t('save'));
@@ -221,7 +271,7 @@ function myLinks(){
     if (r) { data.links = r.links; adding = false; render(); }
   }},name,url,save);
   const open = el('button',{class:'btn ghost',type:'button',onclick:() => { adding = true; render(); }},'+ '+t('add'));
-  return [el('h2',{},t('mine')),el('p',{class:'empty'},t('onlyYou')),list,adding ? form : open];
+  return sect([t('mine'),el('small',{},t('onlyYou'))],...list,el('div',{class:'foot'},adding ? form : open));
 }
 
 function render(){
@@ -235,32 +285,49 @@ function render(){
   // Signed out: only the language is useful. (Demo mode shows everything.)
   $('fb').hidden = $('out').hidden = !!API_URL && !token;
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed',b.dataset.lang === lang));
+  $('nav').hidden = true; $('shell').classList.remove('on'); sheet(false);
   if (API_URL && !token) return signInView();
   if (!data) return $app.replaceChildren(el('p',{class:message?'note':'empty'},message || t('loading')));
 
   const dept = DEPTS.find(d => '#'+encodeURIComponent(d[0]) === location.hash);
   const label = d => d[lang === 'es' ? 1 : 0];
   const head = place => data.headlines[place];
-  const view = location.hash === '#admin' && data.role === 'admin' ? adminView() : dept ? [
-    el('a',{class:'tile',href:'#'},'← '+t('back')),
-    el('h1',{style:'margin-top:20px'},label(dept)),
-    head(dept[0]) && el('div',{class:'card headline'},el('b',{},head(dept[0]))),
-    el('h2',{},t('short')), tiles(inPlace(dept[0]))
+  const headline = place => el('div',{class:'headline'},el('small',{},t(place === 'All' ? 'headline' : 'text')),el('b',{},head(place)));
+  const isAdmin = data.role === 'admin', onAdmin = isAdmin && location.hash === '#admin';
+  nav(onAdmin ? 'admin' : dept ? dept[0] : 'home',isAdmin);
+  const view = onAdmin ? adminView() : dept ? [
+    el('h1',{},label(dept)),
+    head(dept[0]) && headline(dept[0]),
+    sect(t('short'),...tiles(inPlace(dept[0])))
   ] : [
     el('h1',{},t('hi')+(data.name ? ', '+data.name : '')),
-    el('div',{class:'card headline'},el('small',{},t('headline')),head('All') ? el('b',{},head('All')) : el('span',{class:'empty'},t('noHeadline'))),
-    el('h2',{},t('fund')), el('div',{class:'card empty'},t('fundEmpty')),
-    el('h2',{},t('depts')), el('div',{class:'grid'},DEPTS.map(d => el('a',{class:'tile dept',href:'#'+encodeURIComponent(d[0])},label(d),el('span',{},'›')))),
+    head('All') ? headline('All') : sect(t('headline'),el('p',{class:'empty'},t('noHeadline'))),
+    sect(t('fund'),el('p',{class:'empty'},t('fundEmpty'))),
+    sect(t('depts'),el('div',{class:'depts'},DEPTS.map(d => el('a',{class:'tile',href:'#'+encodeURIComponent(d[0])},el('span',{class:'badge'},icon(d[0])),label(d))))),
     myLinks(),
-    el('h2',{},t('all')), tiles(inPlace('All'))
+    sect(t('all'),...tiles(inPlace('All')))
   ];
   $app.replaceChildren(...[message && el('p',{class:'note'},message), view].flat(3).filter(Boolean));
 }
 
+const TABS = ['home','Sales','Ops','Logistics'];   // on phones; the others are under More
+function nav(now,isAdmin){
+  const items = [['home',t('navHome'),'#'],...DEPTS.map(d => [d[0],d[lang === 'es' ? 1 : 0],'#'+encodeURIComponent(d[0])]),...(isAdmin ? [['admin',t('admin'),'#admin']] : [])];
+  const link = (i,cls) => { const a = el('a',{class:cls,href:i[2]},icon(i[0]),i[1]); if (i[0] === now) a.setAttribute('aria-current','page'); return a; };
+  const more = el('button',{class:'tab more',type:'button','aria-expanded':'false','aria-controls':'sheet',onclick:() => sheet($('sheet').hidden)},icon('more'),t('more'));
+  if (!TABS.includes(now)) more.setAttribute('aria-current','page');
+  $('nav').replaceChildren(...items.map(i => link(i,'tab'+(TABS.includes(i[0]) ? '' : ' rest'))),more);
+  $('sheet').replaceChildren(...items.filter(i => !TABS.includes(i[0])).map(i => link(i,'')));
+  $('nav').hidden = false; $('shell').classList.add('on'); sheet(false);
+}
+function sheet(open){ $('sheet').hidden = !open; const m = document.querySelector('.tab.more'); if (m) m.setAttribute('aria-expanded',open); }
+document.addEventListener('click',e => { if (!e.target.closest('.sheet,.tab.more')) sheet(false); });
+
 function menu(open){ $('panel').hidden = !open; $('dots').setAttribute('aria-expanded',open); }
 $('dots').addEventListener('click',() => menu($('panel').hidden));
 document.addEventListener('click',e => { if (!e.target.closest('.menu')) menu(false); });
-document.addEventListener('keydown',e => { if (e.key === 'Escape' && !$('panel').hidden) { menu(false); $('dots').focus(); } });
+document.addEventListener('keydown',e => { if (e.key === 'Escape') sheet(false);
+  if (e.key === 'Escape' && !$('panel').hidden) { menu(false); $('dots').focus(); } });
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click',() => { lang = b.dataset.lang; store.set('lang',lang); message=''; render(); }));
 $('out').addEventListener('click',() => { menu(false); signOut(); });
 
@@ -289,15 +356,15 @@ function headCard(place,label){
   };
   const buttons = [el('button',{class:'btn',type:'submit'},t('save')),
     was.text && el('button',{class:'btn plain',type:'button',onclick:() => save('','','cleared')},t('clear'))].filter(Boolean);
-  const card = el('form',{class:'card edit',style:'display:block;margin-top:0',onsubmit:e => {
+  const card = el('form',{class:'sect edit',onsubmit:e => {
     e.preventDefault(); save(text.value.replace(/\s+/g,' ').trim(),until.value,text.value.trim() ? 'saved' : 'cleared');
-  }},el('h2',{},label),el('p',{class:'state'+(was.live ? ' on' : '')},state),
+  }},el('h2',{},label),el('div',{class:'in'},el('p',{class:'state'+(was.live ? ' on' : '')},state),
     el('label',{},t('text'),text),el('label',{},t('until'),until),el('div',{class:'row'},buttons),msg,
-    was.at && el('p',{class:'hint',style:'display:block;margin-top:10px'},t('by')+' '+was.by+', '+was.at));
+    was.at && el('p',{class:'hint',style:'display:block;margin-top:10px'},t('by')+' '+was.by+', '+was.at)));
   return {card,info};
 }
 function adminView(){
-  return [el('a',{class:'tile',href:'#'},'← '+t('home')),el('h1',{style:'margin-top:20px'},t('heads')),el('p',{class:'empty',style:'margin-bottom:14px'},t('headsInfo')),
+  return [el('h1',{},t('heads')),el('p',{class:'empty',style:'margin-bottom:14px'},t('headsInfo')),
     [...MAIN,...DEPTS.map(d => [d[0],...d])].map(d => headCard(d[0],d[lang === 'es' ? 2 : 1]).card)];
 }
 $('adm').addEventListener('click',() => { menu(false); location.hash = 'admin'; });
