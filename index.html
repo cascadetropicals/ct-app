@@ -123,7 +123,9 @@ textarea{min-height:84px;padding:10px 12px;margin-top:8px;resize:vertical}
 .bad{color:#c2372a}
 .ctg{background:#e9f1dc}
 .two2{grid-template-columns:minmax(0,1fr) auto!important}
-.from{font-size:15px;font-weight:600}
+.from{font-size:15px;font-weight:600;line-height:1.25}
+.from>span{display:block}
+.from>span+span{margin-top:6px}
 .po{border-top:1px solid var(--line-2)}
 .po summary{cursor:pointer;list-style:none}
 .po summary::-webkit-details-marker{display:none}
@@ -214,9 +216,9 @@ dialog .ghost{margin-top:12px}
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v10
+// CT App v11
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v10';
+const VERSION = 'v11';
 const NUMBER_PAGES = ['wastage','quality'];   // under Ops
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
@@ -241,8 +243,8 @@ const T = {
     ADMINS_ONLY:'Only admins can do this.',BAD_HEADLINE:'Use up to 200 characters and a valid date.',PAST:'The end date is in the past. Choose today or later.',CHANGED:'Someone else just changed this headline. This is the new one.',fb:'Give feedback',out:'Log out',close:'Close',q1:'The app is easy to use.',q2:'The app helps me do my work.',q3:'What should we improve? (optional)',
     low:'Strongly disagree',high:'Strongly agree',photo:'Add photo or screenshot',hint:'You can also paste or drop a screenshot here.',named:'We see your name with your answer.',send:'Send',sending:'Sending…',thanks:'Thank you!',
     EMPTY:'Choose a number, write something or add a photo.',MAX3:'Maximum 3 photos.',BADPIC:'This image could not be read.',FULL:'Too many answers this month. Tell your manager directly.',removePic:'Remove photo',signin:'Sign in with your Google account.',hi:'Hello',
-    trucks:'Incoming trucks',trucksT:'Incoming trucks, next 7 days',today:'Today',nextCtg:'Next CTG order',noCtg:'The next CTG order is not in the ERP yet.',received:'received',ordered:'ordered',orders:'orders',order1:'order',tapVendor:'Tap a vendor to see the plants',noTruck:'No trucks',origins:{FL:'Florida',CA:'California',HI:'Hawaii',WA:'Washington',OR:'Oregon',BC:'British Columbia',CTG:'CTG'},
-    howK:['Source: purchase orders, straight from GrowFlo. Last export: {0} (Pacific). New numbers at 7:00, 10:00, 13:00, 16:00, 20:00 and 23:00.','Units = ordered. Once an order is received, the units received.','If a manager moves a truck to another day in Plan del Día, it moves here too.','A truck only shows once its purchase order has an arrival date.'],numbers:'Numbers',wastage:'Wastage',quality:'Quality ratio',wk:'Wk',noData:'No data',more13:'Show more weeks',loadingNum:'Loading the numbers. The first time can take up to 20 seconds.',retry:'Try again',
+    trucks:'Incoming trucks',trucksT:'Incoming trucks, next 7 days',today:'Today',nextCtg:'Next CTG order',noCtg:'The next CTG order is not in the ERP yet.',received:'received',ordered:'ordered',orders:'orders',order1:'order',tapVendor:'Tap a vendor to see the plants',noTruck:'No trucks in the next 7 days.',vendors:'vendors',origins:{FL:'Florida',CA:'California',HI:'Hawaii',WA:'Washington',OR:'Oregon',BC:'British Columbia',CTG:'CTG'},
+    howK:['Source: purchase orders, straight from GrowFlo. Last export: {0} (Pacific). New numbers at 7:00, 10:00, 13:00, 16:00, 20:00 and 23:00.','Units = ordered. Once an order is received, the units received. An order never shows as received before its day, even if the ERP says so.','CT Grow orders show on their day, but not as the next CTG order.','If a manager moves a truck to another day in Plan del Día, it moves here too.','A truck only shows once its purchase order has an arrival date.'],numbers:'Numbers',wastage:'Wastage',quality:'Quality ratio',wk:'Wk',noData:'No data',more13:'Show more weeks',loadingNum:'Loading the numbers. The first time can take up to 20 seconds.',retry:'Try again',
     avgT:'Average per week, last 4 weeks',more_:'{0} more than the 4 weeks before ({1})',less_:'{0} less than the 4 weeks before ({1})',moreY:'{0} more than last year ({1})',lessY:'{0} less than last year ({1})',same_:'Same as the 4 weeks before',sameY:'Same as last year',arrows:'Arrows: compared with the 4 weeks before. Red = more errors.',units:'units',perK:'Errors per 1,000 units, last 4 weeks',total:'Total',fedex:'FedEx',regular:'Regular',week:'Week',tapWk:'Tap a week to see the items',tapNum:'Tap a number to see the items',
     allR:'All',noReason:'No reason',none0:'No items.',prevW:'Previous week',nextW:'Next week',errorsW:'errors',shipped:'units shipped',est:'estimate',
     howT:'How this is counted',
@@ -258,8 +260,8 @@ const T = {
     ADMINS_ONLY:'Solo los administradores pueden cambiar los titulares.',BAD_HEADLINE:'Usa hasta 200 caracteres y una fecha válida.',PAST:'La fecha final ya pasó. Elige hoy o una fecha posterior.',CHANGED:'Otra persona acaba de cambiar este titular. Este es el nuevo.',fb:'Enviar comentarios',out:'Cerrar sesión',close:'Cerrar',q1:'La app es fácil de usar.',q2:'La app me ayuda a hacer mi trabajo.',q3:'¿Qué deberíamos mejorar? (opcional)',
     low:'Muy en desacuerdo',high:'Muy de acuerdo',photo:'Añadir foto o captura de pantalla',hint:'También puedes pegar o soltar aquí una captura de pantalla.',named:'Vemos tu nombre con tu respuesta.',send:'Enviar',sending:'Enviando…',thanks:'¡Gracias!',
     EMPTY:'Elige un número, escribe algo o añade una foto.',MAX3:'Máximo 3 fotos.',BADPIC:'No se pudo leer esta imagen.',FULL:'Demasiadas respuestas este mes. Díselo directamente a tu gerente.',removePic:'Quitar foto',signin:'Entra con tu cuenta de Google.',hi:'Hola',
-    trucks:'Camiones que llegan',trucksT:'Camiones que llegan, próximos 7 días',today:'Hoy',nextCtg:'Próximo pedido de CTG',noCtg:'El próximo pedido de CTG todavía no está en el ERP.',received:'recibido',ordered:'pedidas',orders:'pedidos',order1:'pedido',tapVendor:'Toca un proveedor para ver las plantas',noTruck:'Sin camiones',origins:{FL:'Florida',CA:'California',HI:'Hawái',WA:'Washington',OR:'Oregón',BC:'Columbia Británica',CTG:'CTG'},
-    howK:['Fuente: órdenes de compra, directo de GrowFlo. Última exportación: {0} (hora del Pacífico). Números nuevos a las 7:00, 10:00, 13:00, 16:00, 20:00 y 23:00.','Unidades = pedidas. Cuando se recibe un pedido, las unidades recibidas.','Si un gerente mueve un camión a otro día en Plan del Día, aquí también se mueve.','Un camión aparece solo cuando su orden de compra tiene fecha de llegada.'],numbers:'Números',wastage:'Merma',quality:'Índice de calidad',wk:'Sem.',noData:'Sin datos',more13:'Ver más semanas',loadingNum:'Cargando los números. La primera vez puede tardar hasta 20 segundos.',retry:'Intentar de nuevo',
+    trucks:'Camiones que llegan',trucksT:'Camiones que llegan, próximos 7 días',today:'Hoy',nextCtg:'Próximo pedido de CTG',noCtg:'El próximo pedido de CTG todavía no está en el ERP.',received:'recibido',ordered:'pedidas',orders:'pedidos',order1:'pedido',tapVendor:'Toca un proveedor para ver las plantas',noTruck:'Sin camiones en los próximos 7 días.',vendors:'proveedores',origins:{FL:'Florida',CA:'California',HI:'Hawái',WA:'Washington',OR:'Oregón',BC:'Columbia Británica',CTG:'CTG'},
+    howK:['Fuente: órdenes de compra, directo de GrowFlo. Última exportación: {0} (hora del Pacífico). Números nuevos a las 7:00, 10:00, 13:00, 16:00, 20:00 y 23:00.','Unidades = pedidas. Cuando se recibe un pedido, las unidades recibidas. Un pedido nunca aparece como recibido antes de su día, aunque el ERP lo diga.','Los pedidos de CT Grow aparecen en su día, pero no como próximo pedido de CTG.','Si un gerente mueve un camión a otro día en Plan del Día, aquí también se mueve.','Un camión aparece solo cuando su orden de compra tiene fecha de llegada.'],numbers:'Números',wastage:'Merma',quality:'Índice de calidad',wk:'Sem.',noData:'Sin datos',more13:'Ver más semanas',loadingNum:'Cargando los números. La primera vez puede tardar hasta 20 segundos.',retry:'Intentar de nuevo',
     avgT:'Promedio por semana, últimas 4 semanas',more_:'{0} más que las 4 semanas anteriores ({1})',less_:'{0} menos que las 4 semanas anteriores ({1})',moreY:'{0} más que el año pasado ({1})',lessY:'{0} menos que el año pasado ({1})',same_:'Igual que las 4 semanas anteriores',sameY:'Igual que el año pasado',arrows:'Flechas: comparado con las 4 semanas anteriores. Rojo = más errores.',units:'unidades',perK:'Errores por cada 1,000 unidades, últimas 4 semanas',total:'Total',fedex:'FedEx',regular:'Regular',week:'Semana',tapWk:'Toca una semana para ver las plantas',tapNum:'Toca un número para ver las plantas',
     allR:'Todo',noReason:'Sin motivo',none0:'No hay plantas.',prevW:'Semana anterior',nextW:'Semana siguiente',errorsW:'errores',shipped:'unidades enviadas',est:'estimado',
     howT:'Cómo se cuenta',
@@ -541,14 +543,14 @@ const origin = o => t('origins')[o] || o;
 function trucksBlock(){
   const wait = waiting({action:'trucks'}), box = (...kids) => { const s = sect(t('trucksT'),...kids); s.id = 'trucks'; return s; };
   if (wait) return box(el('div',{style:'padding:14px'},wait));
-  const k = stat({action:'trucks'}), c = k.ctg.find(x => !x.done);   // next = not received yet
+  const k = stat({action:'trucks'}), days = k.days.filter(d => d.units), c = k.ctg.find(x => !x.done);   // next = not received yet
   const units = x => el('span',{},qty(x.units),x.done && el('small',{},t('received')));
   const name = d => el('span',{},el('b',{},d === k.today ? t('today') : dayText(d,{weekday:'short'})),el('small',{},dayText(d,{month:'short',day:'numeric'})));
   return box(
     c ? el('div',{class:'line ctg'},el('a',{class:'wk two2',href:'#Ops/trucks/'+c.key},el('span',{},el('small',{},t('nextCtg')),el('b',{},(c.key === k.today ? t('today')+', ' : '')+dayText(c.key,{weekday:'long',month:'short',day:'numeric'}))),units(c))) : el('div',{class:'line ctg'},el('p',{style:'padding:12px 14px'},t('noCtg'))),
-    ...k.days.map(d => el('div',{class:'line'},d.units
-      ? el('a',{class:'wk',href:'#Ops/trucks/'+d.day},name(d.day),el('span',{class:'from'},d.from.map(f => origin(f.key)+(d.from.length > 1 ? ' '+fmt(f.units) : '')).join(', ')),units({units:d.units,done:d.from.every(f => f.done)}))
-      : el('div',{class:'wk'},name(d.day),el('small',{},t('noTruck')),el('span',{},'–')))));
+    ...(days.length ? days.map(d => el('div',{class:'line'},el('a',{class:'wk',href:'#Ops/trucks/'+d.day},name(d.day),
+      el('span',{class:'from'},d.from.map(f => el('span',{},f.key === 'CTG' ? 'CTG' : f.vendor || origin(f.key),el('small',{},[f.key === 'CTG' ? f.grow && 'CT Grow' : f.vendor ? origin(f.key) : f.vendors+' '+t('vendors'),d.from.length > 1 && fmt(f.units)+' '+t('units')].filter(Boolean).join(' · '))))),
+      units({units:d.units,done:d.from.every(f => f.done)})))) : [el('p',{class:'empty'},t('noTruck'))]));
 }
 function trucksView(day){
   if (!day) return [back('#Ops',lang === 'es' ? 'Operaciones' : 'Ops'),el('h1',{},t('trucks')),trucksBlock(),stat({action:'trucks'}).days && how(t('howK').map(x => x.replace('{0}',stat({action:'trucks'}).exported)))];
