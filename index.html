@@ -121,6 +121,16 @@ textarea{min-height:84px;padding:10px 12px;margin-top:8px;resize:vertical}
 .stat b{display:block;font:700 22px/1.2 var(--display)}
 .stat small{font-size:12px;font-weight:600;color:var(--muted)}
 .bad{color:#c2372a}
+.ctg{background:#e9f1dc}
+.two2{grid-template-columns:minmax(0,1fr) auto!important}
+.from{font-size:15px;font-weight:600}
+.po{border-top:1px solid var(--line-2)}
+.po summary{cursor:pointer;list-style:none}
+.po summary::-webkit-details-marker{display:none}
+.po summary:hover{background:var(--tint)}
+.po[open] summary{background:var(--line-2)}
+.po .line .it{padding-left:28px}
+.po .line .it b{font-weight:600}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .two>div{padding:14px}
 .two>div+div{border-left:1px solid var(--line-2)}
@@ -204,9 +214,9 @@ dialog .ghost{margin-top:12px}
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v9
+// CT App v10
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v9';
+const VERSION = 'v10';
 const NUMBER_PAGES = ['wastage','quality'];   // under Ops
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
@@ -223,7 +233,7 @@ const ICONS = {
   Logistics:'M2 6h12v10H2zM14 10h4l4 3v3h-8zM6.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM17.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z',
   'Facility maintenance':'M14.5 6.5a4 4 0 015-1.2L17 7.8 18 9l2.6-2.4a4 4 0 01-5.4 5L8 19a2 2 0 01-3-3l7.3-7a4 4 0 012.2-2.5z',
   CTG:'M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 8-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 6.5 7 5.5z',
-  admin:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',wastage:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',quality:'M4 20V10M10 20V4M16 20v-7M21 20H3',back:'M15 6l-6 6 6 6',more:'M5 12h.01M12 12h.01M19 12h.01',go:'M9 6l6 6-6 6',out:'M8 16l8-8M9 8h7v7',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5',up:'M12 20V4M5 11l7-7 7 7',down:'M12 4v16M5 13l7 7 7-7'};
+  admin:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',trucks:'M2 6h12v10H2zM14 10h4l4 3v3h-8zM6.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM17.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z',wastage:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',quality:'M4 20V10M10 20V4M16 20v-7M21 20H3',back:'M15 6l-6 6 6 6',more:'M5 12h.01M12 12h.01M19 12h.01',go:'M9 6l6 6-6 6',out:'M8 16l8-8M9 8h7v7',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5',up:'M12 20V4M5 11l7-7 7 7',down:'M12 4v16M5 13l7 7 7-7'};
 const MAIN = [['All','Main page (CT)','Página principal (CT)']];
 const T = {
   en:{why:'Why we built this app: quick access to all apps and data.',msgs:'Messages to people',msgsInfo:'Only the people you choose see the message, on their Home page. It goes away when they tap Got it or when the end date is over.',to:'To',msg:'Message',sent:'Sent messages',from:'Message from',gotIt:'Got it',readBy:'Read by',nobody:'nobody yet',sentTo:'To',msgSent:'Sent.',del:'Delete',sureDel:'Delete for everyone?',BAD_MESSAGE:'Choose at least one person and write a message (up to 1,000 characters).',menu:'Menu',lang:'Language',admin:'Admin',heads:'Headlines',headsInfo:'One headline per page. It shows through the end date (Pacific time). No end date = it stays until you change it.',
@@ -231,7 +241,8 @@ const T = {
     ADMINS_ONLY:'Only admins can do this.',BAD_HEADLINE:'Use up to 200 characters and a valid date.',PAST:'The end date is in the past. Choose today or later.',CHANGED:'Someone else just changed this headline. This is the new one.',fb:'Give feedback',out:'Log out',close:'Close',q1:'The app is easy to use.',q2:'The app helps me do my work.',q3:'What should we improve? (optional)',
     low:'Strongly disagree',high:'Strongly agree',photo:'Add photo or screenshot',hint:'You can also paste or drop a screenshot here.',named:'We see your name with your answer.',send:'Send',sending:'Sending…',thanks:'Thank you!',
     EMPTY:'Choose a number, write something or add a photo.',MAX3:'Maximum 3 photos.',BADPIC:'This image could not be read.',FULL:'Too many answers this month. Tell your manager directly.',removePic:'Remove photo',signin:'Sign in with your Google account.',hi:'Hello',
-    numbers:'Numbers',wastage:'Wastage',quality:'Quality ratio',wk:'Wk',noData:'No data',more13:'Show more weeks',loadingNum:'Loading the numbers. The first time can take up to 20 seconds.',retry:'Try again',
+    trucks:'Incoming trucks',trucksT:'Incoming trucks, next 7 days',today:'Today',nextCtg:'Next CTG order',noCtg:'The next CTG order is not in the ERP yet.',received:'received',ordered:'ordered',orders:'orders',order1:'order',tapVendor:'Tap a vendor to see the plants',noTruck:'No trucks',origins:{FL:'Florida',CA:'California',HI:'Hawaii',WA:'Washington',OR:'Oregon',BC:'British Columbia',CTG:'CTG'},
+    howK:['Source: purchase orders, straight from GrowFlo. Last export: {0} (Pacific). New numbers at 7:00, 10:00, 13:00, 16:00, 20:00 and 23:00.','Units = ordered. Once an order is received, the units received.','If a manager moves a truck to another day in Plan del Día, it moves here too.','A truck only shows once its purchase order has an arrival date.'],numbers:'Numbers',wastage:'Wastage',quality:'Quality ratio',wk:'Wk',noData:'No data',more13:'Show more weeks',loadingNum:'Loading the numbers. The first time can take up to 20 seconds.',retry:'Try again',
     avgT:'Average per week, last 4 weeks',more_:'{0} more than the 4 weeks before ({1})',less_:'{0} less than the 4 weeks before ({1})',moreY:'{0} more than last year ({1})',lessY:'{0} less than last year ({1})',same_:'Same as the 4 weeks before',sameY:'Same as last year',arrows:'Arrows: compared with the 4 weeks before. Red = more errors.',units:'units',perK:'Errors per 1,000 units, last 4 weeks',total:'Total',fedex:'FedEx',regular:'Regular',week:'Week',tapWk:'Tap a week to see the items',tapNum:'Tap a number to see the items',
     allR:'All',noReason:'No reason',none0:'No items.',prevW:'Previous week',nextW:'Next week',errorsW:'errors',shipped:'units shipped',est:'estimate',
     howT:'How this is counted',
@@ -247,7 +258,8 @@ const T = {
     ADMINS_ONLY:'Solo los administradores pueden cambiar los titulares.',BAD_HEADLINE:'Usa hasta 200 caracteres y una fecha válida.',PAST:'La fecha final ya pasó. Elige hoy o una fecha posterior.',CHANGED:'Otra persona acaba de cambiar este titular. Este es el nuevo.',fb:'Enviar comentarios',out:'Cerrar sesión',close:'Cerrar',q1:'La app es fácil de usar.',q2:'La app me ayuda a hacer mi trabajo.',q3:'¿Qué deberíamos mejorar? (opcional)',
     low:'Muy en desacuerdo',high:'Muy de acuerdo',photo:'Añadir foto o captura de pantalla',hint:'También puedes pegar o soltar aquí una captura de pantalla.',named:'Vemos tu nombre con tu respuesta.',send:'Enviar',sending:'Enviando…',thanks:'¡Gracias!',
     EMPTY:'Elige un número, escribe algo o añade una foto.',MAX3:'Máximo 3 fotos.',BADPIC:'No se pudo leer esta imagen.',FULL:'Demasiadas respuestas este mes. Díselo directamente a tu gerente.',removePic:'Quitar foto',signin:'Entra con tu cuenta de Google.',hi:'Hola',
-    numbers:'Números',wastage:'Merma',quality:'Índice de calidad',wk:'Sem.',noData:'Sin datos',more13:'Ver más semanas',loadingNum:'Cargando los números. La primera vez puede tardar hasta 20 segundos.',retry:'Intentar de nuevo',
+    trucks:'Camiones que llegan',trucksT:'Camiones que llegan, próximos 7 días',today:'Hoy',nextCtg:'Próximo pedido de CTG',noCtg:'El próximo pedido de CTG todavía no está en el ERP.',received:'recibido',ordered:'pedidas',orders:'pedidos',order1:'pedido',tapVendor:'Toca un proveedor para ver las plantas',noTruck:'Sin camiones',origins:{FL:'Florida',CA:'California',HI:'Hawái',WA:'Washington',OR:'Oregón',BC:'Columbia Británica',CTG:'CTG'},
+    howK:['Fuente: órdenes de compra, directo de GrowFlo. Última exportación: {0} (hora del Pacífico). Números nuevos a las 7:00, 10:00, 13:00, 16:00, 20:00 y 23:00.','Unidades = pedidas. Cuando se recibe un pedido, las unidades recibidas.','Si un gerente mueve un camión a otro día en Plan del Día, aquí también se mueve.','Un camión aparece solo cuando su orden de compra tiene fecha de llegada.'],numbers:'Números',wastage:'Merma',quality:'Índice de calidad',wk:'Sem.',noData:'Sin datos',more13:'Ver más semanas',loadingNum:'Cargando los números. La primera vez puede tardar hasta 20 segundos.',retry:'Intentar de nuevo',
     avgT:'Promedio por semana, últimas 4 semanas',more_:'{0} más que las 4 semanas anteriores ({1})',less_:'{0} menos que las 4 semanas anteriores ({1})',moreY:'{0} más que el año pasado ({1})',lessY:'{0} menos que el año pasado ({1})',same_:'Igual que las 4 semanas anteriores',sameY:'Igual que el año pasado',arrows:'Flechas: comparado con las 4 semanas anteriores. Rojo = más errores.',units:'unidades',perK:'Errores por cada 1,000 unidades, últimas 4 semanas',total:'Total',fedex:'FedEx',regular:'Regular',week:'Semana',tapWk:'Toca una semana para ver las plantas',tapNum:'Toca un número para ver las plantas',
     allR:'Todo',noReason:'Sin motivo',none0:'No hay plantas.',prevW:'Semana anterior',nextW:'Semana siguiente',errorsW:'errores',shipped:'unidades enviadas',est:'estimado',
     howT:'Cómo se cuenta',
@@ -391,7 +403,7 @@ function shared(place,title){
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function openSearch(){
   const page = (name,href,key) => ({name,href,key,small:t('page')});
-  const all = [...DEPTS.map(d => page(deptName(d[0]),'#'+encodeURIComponent(d[0]),d[0])),...NUMBER_PAGES.map(n => ({...page(t(n),'#Ops/'+n,n),small:deptName('Ops')})),
+  const all = [...DEPTS.map(d => page(deptName(d[0]),'#'+encodeURIComponent(d[0]),d[0])),...['trucks',...NUMBER_PAGES].map(n => ({...page(t(n),'#Ops/'+n,n),small:deptName('Ops')})),
     ...(data.role === 'admin' ? [page(t('admin'),'#admin','admin')] : []),
     ...data.links.map(l => ({...l,small:t('mine')})),...data.shortcuts.map(s => ({...s,small:s.where === 'All' ? t('all') : deptName(s.where)}))];
   const list = el('div',{class:'sect',style:'margin:0','aria-live':'polite'});
@@ -436,9 +448,10 @@ function render(){
   const headline = place => el('div',{class:'headline'},el('b',{},head(place)));
   const isAdmin = data.role === 'admin', onAdmin = isAdmin && location.hash === '#admin';
   nav(onAdmin ? 'admin' : dept ? dept[0] : 'home',isAdmin);
-  const view = onAdmin ? adminView() : path[0] === 'Ops' && path[1] === 'wastage' ? wastageView(path[2]) : path[0] === 'Ops' && path[1] === 'quality' ? qualityView(path[2],path[3]) : dept ? [
+  const view = onAdmin ? adminView() : path[0] === 'Ops' && path[1] === 'trucks' ? trucksView(path[2]) : path[0] === 'Ops' && path[1] === 'wastage' ? wastageView(path[2]) : path[0] === 'Ops' && path[1] === 'quality' ? qualityView(path[2],path[3]) : dept ? [
     el('h1',{class:'dept'},el('span',{class:'badge'},icon(dept[0])),label(dept)),
     head(dept[0]) && headline(dept[0]),
+    dept[0] === 'Ops' && trucksBlock(),
     dept[0] === 'Ops' && sect(t('numbers'),...NUMBER_PAGES.map(n => el('div',{class:'line'},el('a',{class:'tile',href:'#Ops/'+n},el('span',{class:'badge'},icon(n)),t(n),icon('go','go'))))),
     shared(dept[0],t('short'))
   ] : [
@@ -475,7 +488,10 @@ function stat(body){
   api(body).then(r => {
     if (r.error === 'SESSION_EXPIRED') { delete stats[key]; return signOut(); }
     stats[key] = r.ok ? {...r,at:Date.now()} : {error:true,at:Date.now()};
-  },() => { stats[key] = {error:true,at:Date.now()}; }).then(() => { if (data && location.hash.startsWith('#Ops/')) render(); });
+  },() => { stats[key] = {error:true,at:Date.now()}; }).then(() => {
+    if (!data) return;
+    const b = $('trucks'); if (b) b.replaceWith(trucksBlock()); else if (location.hash.startsWith('#Ops/')) render();   // only this block, so an open form keeps its focus
+  });
   return stats[key];
 }
 /** The waiting or error block, or null when the numbers are there. */
@@ -517,6 +533,38 @@ function wastageView(week){
       : el('a',{class:'wk',href:'#Ops/wastage/'+x.week},weekName(x.week),el('i',{style:'width:'+Math.max(2,Math.round(x.qty/max*100))+'%'}),el('span',{},qty(x.qty),el('small',{},usd(x.amount)))))),
       moreWeeks(w.length)),
     how(t('howW'))];
+}
+
+/* Incoming trucks: 7 days on the Ops page, one day with vendors and plants. */
+const dayText = (d,o) => new Date(d+'T12:00:00Z').toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US',{timeZone:'UTC',...o});
+const origin = o => t('origins')[o] || o;
+function trucksBlock(){
+  const wait = waiting({action:'trucks'}), box = (...kids) => { const s = sect(t('trucksT'),...kids); s.id = 'trucks'; return s; };
+  if (wait) return box(el('div',{style:'padding:14px'},wait));
+  const k = stat({action:'trucks'}), c = k.ctg.find(x => !x.done);   // next = not received yet
+  const units = x => el('span',{},qty(x.units),x.done && el('small',{},t('received')));
+  const name = d => el('span',{},el('b',{},d === k.today ? t('today') : dayText(d,{weekday:'short'})),el('small',{},dayText(d,{month:'short',day:'numeric'})));
+  return box(
+    c ? el('div',{class:'line ctg'},el('a',{class:'wk two2',href:'#Ops/trucks/'+c.key},el('span',{},el('small',{},t('nextCtg')),el('b',{},(c.key === k.today ? t('today')+', ' : '')+dayText(c.key,{weekday:'long',month:'short',day:'numeric'}))),units(c))) : el('div',{class:'line ctg'},el('p',{style:'padding:12px 14px'},t('noCtg'))),
+    ...k.days.map(d => el('div',{class:'line'},d.units
+      ? el('a',{class:'wk',href:'#Ops/trucks/'+d.day},name(d.day),el('span',{class:'from'},d.from.map(f => origin(f.key)+(d.from.length > 1 ? ' '+fmt(f.units) : '')).join(', ')),units({units:d.units,done:d.from.every(f => f.done)}))
+      : el('div',{class:'wk'},name(d.day),el('small',{},t('noTruck')),el('span',{},'–')))));
+}
+function trucksView(day){
+  if (!day) return [back('#Ops',lang === 'es' ? 'Operaciones' : 'Ops'),el('h1',{},t('trucks')),trucksBlock(),stat({action:'trucks'}).days && how(t('howK').map(x => x.replace('{0}',stat({action:'trucks'}).exported)))];
+  const top = [back('#Ops/trucks',t('trucks'))], wait = waiting({action:'trucks'}) || waiting({action:'truckItems',week:day});
+  if (wait) return [...top,wait];
+  const k = stat({action:'trucks'}), days = [...new Set([...k.days.filter(d => d.units).map(d => d.day),...k.ctg.map(c => c.key)])].sort();
+  const go = (d,name) => d ? el('a',{href:'#Ops/trucks/'+d,'aria-label':dayText(d,{weekday:'long',month:'long',day:'numeric'})},icon(name)) : el('span',{},icon(name));
+  let list = stat({action:'truckItems',week:day}).orders;
+  const froms = [...new Set(list.map(x => x.from))]; if (froms.includes(chip)) list = list.filter(x => x.from === chip);
+  const pick = (v,text) => el('button',{class:'chip',type:'button','aria-pressed':String(chip === v || (!v && !froms.includes(chip))),onclick:() => { chip = v; render(); }},text);
+  return [...top,
+    el('div',{class:'pager'},go(days.filter(d => d < day).pop(),'back'),el('h1',{},(day === k.today ? t('today')+', ' : '')+dayText(day,{weekday:'long'}),el('small',{},dayText(day,{month:'long',day:'numeric',year:'numeric'}))),go(days.find(d => d > day),'go')),
+    froms.length > 1 && el('div',{class:'chips'},pick('',t('allR')),froms.map(f => pick(f,origin(f)))),
+    list.length ? sect([fmt(list.reduce((a,x) => a+x.units,0))+' '+t('units'),el('small',{},list.length+' '+t(list.length === 1 ? 'order1' : 'orders'))],el('p',{class:'empty',style:'padding:10px 14px'},t('tapVendor')),...list.map(x =>
+      el('details',{class:'po',...(list.length === 1 ? {open:''} : {})},el('summary',{class:'it'},el('span',{},el('b',{},x.vendor.replace(/^(CT Greenhouses) v$/,'$1')),el('small',{},[origin(x.from),x.grow && 'CT Grow',x.po && 'PO '+x.po].filter(Boolean).join(' · '))),el('span',{},qty(x.units),x.done && el('small',{},t('received')))),
+        ...x.items.map(i => el('div',{class:'line'},el('div',{class:'it'},el('span',{},el('b',{},i.name),el('small',{},i.size)),el('span',{},qty(i.qty),i.qty !== i.ordered && el('small',{},fmt(i.ordered)+' '+t('ordered'))))))))) : el('p',{class:'empty'},t('noTruck'))];
 }
 
 /** Errors per 1,000 units. The units of FedEx and Regular are shared out (estimate). */
@@ -754,7 +802,7 @@ setInterval(() => {
   shown = true; openFeedback(true);
 },1000);
 
-addEventListener('hashchange',() => { message = good = adding = asking = ''; if (!/^#Ops\/wastage\/./.test(location.hash)) chip = ''; render(); scrollTo(0,0); });
+addEventListener('hashchange',() => { message = good = adding = asking = ''; if (!/^#Ops\/(wastage|trucks)\/./.test(location.hash)) chip = ''; render(); scrollTo(0,0); });
 if (API_URL) { const g = document.createElement('script'); g.src = 'https://accounts.google.com/gsi/client'; document.head.append(g); }
 !API_URL || token ? load() : render();
 </script>
