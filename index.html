@@ -66,25 +66,39 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;background:var
 .tile:hover{background:var(--tint)}
 .tile:focus-visible{outline-offset:-3px}
 .tile .go{margin-left:auto;color:var(--muted);width:20px;height:20px}
-.badge{flex:0 0 40px;height:40px;display:grid;place-items:center;border-radius:10px;background:var(--tint);color:var(--brand);font:700 16px var(--display)}
+.badge{flex:0 0 40px;height:40px;display:grid;place-items:center;border-radius:10px;background:var(--ct,var(--tint));color:var(--c,var(--brand));font:700 16px var(--display)}
+h1.dept{display:flex;align-items:center;gap:10px}
+.tab:not([aria-current]) .icon,.sheet a .icon{color:var(--c,currentColor)}
 .depts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}
 @media(min-width:620px){.depts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .depts .tile{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;gap:10px;line-height:1.2;overflow-wrap:normal}
 .depts .tile:hover{border-color:var(--brand)}
 .headline{background:var(--sage);border:1px solid var(--sage);border-radius:14px;padding:14px;margin-bottom:14px}
 .headline small{display:block;font:700 12px/1.2 var(--font);letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
-.headline b{display:block;font:700 20px/1.25 var(--display);overflow-wrap:anywhere}
+.msg{background:#fff7e2;border:1px solid #ecd9a6;border-radius:14px;padding:14px;margin-bottom:14px}
+.msg small,.sent small{font-size:13px;color:var(--muted);font-weight:600}
+.msg p,.sent p{margin:4px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sent p{margin-bottom:4px}
+.sent>div{flex:1;min-width:0;padding:12px 14px}
+.headline b{white-space:pre-wrap;display:block;font:700 20px/1.25 var(--display);overflow-wrap:anywhere}
 .x{flex:0 0 48px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
 .x:hover{background:var(--tint)}
 .btn{min-height:48px;border:1.5px solid var(--brand);border-radius:12px;background:var(--brand);color:#fff;font:700 15px var(--font);padding:0 18px;cursor:pointer}
 .btn:disabled{opacity:.6}
 .ghost,.row .btn.plain{background:var(--card);color:var(--ink);border-color:var(--line)}
 .ghost{width:100%}
+.sure{flex:0 0 auto;border:0;background:var(--warn-tint);color:#c2372a;font:700 14px var(--font);padding:0 14px;cursor:pointer}
+form.add label{font-size:13px;font-weight:700;color:var(--muted)}
+form.add label>*{margin-top:4px}
+form.add .row{margin-top:2px}
+#sbox{margin-top:12px;width:min(560px,calc(100vw - 24px));padding:14px}
+#sbox input{margin:10px 0}
+.hit small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
 .foot{padding:12px;border-top:1px solid var(--line-2)}
 .sect>h2 + .foot{border-top:0}
 form{display:grid;gap:10px}
-input,textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:16px var(--font);color:var(--ink);background:var(--paper)}
-input:focus,textarea:focus{border-color:var(--brand);outline:0}
+input,textarea,select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:16px var(--font);color:var(--ink);background:var(--paper)}
+input:focus,textarea:focus,select:focus{border-color:var(--brand);outline:0}
 textarea{min-height:84px;padding:10px 12px;margin-top:8px;resize:vertical}
 .empty{color:var(--muted)}
 .note{background:var(--warn-tint);border-radius:12px;padding:10px 14px;margin-bottom:12px}
@@ -107,8 +121,18 @@ textarea{min-height:84px;padding:10px 12px;margin-top:8px;resize:vertical}
 .stat b{display:block;font:700 22px/1.2 var(--display)}
 .stat small{font-size:12px;font-weight:600;color:var(--muted)}
 .bad{color:#c2372a}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.two>div{padding:14px}
+.two>div+div{border-left:1px solid var(--line-2)}
+.two b{display:block;font:700 26px/1.2 var(--display)}
+b small,.two b small{display:inline!important;font:600 14px var(--font);color:var(--muted)}
+.trend{display:flex;gap:6px;margin-top:8px;font-size:14px;line-height:1.3}
+.trend .icon{width:18px;height:18px;stroke-width:3}
+.trend.up .icon,.trend.up strong{color:#c2372a}
+.trend.down .icon,.trend.down strong{color:#1d7a45}
+.stat .trend{justify-content:center;margin-top:4px;font-weight:700}
 .back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-8px 0 2px -6px;padding-right:10px;color:var(--brand);font-weight:700;text-decoration:none}
-.wk{flex:1;min-width:0;display:grid;grid-template-columns:104px minmax(0,1fr) 88px;align-items:center;gap:10px;min-height:56px;padding:6px 14px;color:var(--ink);text-decoration:none}
+.wk{flex:1;min-width:0;display:grid;grid-template-columns:104px minmax(0,1fr) 108px;align-items:center;gap:10px;min-height:56px;padding:6px 14px;color:var(--ink);text-decoration:none}
 a.wk:hover,.q a:hover{background:var(--tint)}
 .wk b,.q b{display:block;font-weight:700}
 .q small{white-space:nowrap}
@@ -162,6 +186,7 @@ dialog .ghost{margin-top:12px}
 <body>
 <header><div class="bar">
   <a class="logo" href="#"><img src="logo.svg?v=5" alt="Cascade Tropicals"></a>
+  <button class="dots" id="find" type="button" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5"/></svg></button>
   <div class="menu">
     <button class="dots" id="dots" type="button" aria-expanded="false" aria-controls="panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
     <div class="panel" id="panel" hidden>
@@ -175,58 +200,63 @@ dialog .ghost{margin-top:12px}
 <div class="shell" id="shell"><nav id="nav" hidden></nav><main id="app"></main></div>
 <div class="sheet" id="sheet" hidden></div>
 <dialog id="fbox"></dialog>
+<dialog id="sbox"></dialog>
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v8
+// CT App v9
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v8';
-/* Number pages under Ops. Add 'quality' once goldplants4u can open the CT KPI sheet. */
-const NUMBER_PAGES = ['wastage'];
+const VERSION = 'v9';
+const NUMBER_PAGES = ['wastage','quality'];   // under Ops
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
 const DEPTS = [
-  ['Lean','Lean'],['Sales','Ventas'],['Ops','Operaciones'],['Purchasing','Compras'],
-  ['Logistics','Logística'],['Facility maintenance','Mantenimiento']];
+  ['Ops','Operaciones'],['Purchasing','Compras'],['Logistics','Logística'],['Sales','Ventas'],
+  ['Lean','Lean'],['Facility maintenance','Mantenimiento'],['CTG','CTG']];
+/* One quiet colour per department: icon, and tint behind it. Not red, red means "worse" in the numbers. */
+const COLORS = {Ops:['#145c47','#dfeee8'],Purchasing:['#8a5300','#fbeed3'],Logistics:['#1f5fa8','#e0ecf8'],Sales:['#a3316f','#f9e3ee'],
+  Lean:['#6241a8','#ebe5f8'],'Facility maintenance':['#0f6b78','#dcf0f2'],CTG:['#4c6a22','#e9f1dc']};
+const paint = (n,where) => { const c = COLORS[where]; if (c) { n.style.setProperty('--c',c[0]); n.style.setProperty('--ct',c[1]); } return n; };
 const ICONS = {
   home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',Lean:'M4 18l6-6 4 4 6-8M15 8h5v5',Sales:'M4 4h2l2.4 11h9.8L20 7H7M9 20h.01M17 20h.01',
   Ops:'M9 4h6v3H9zM9 5H5v16h14V5h-4M8.5 13l2.5 2.5 4.5-4.5',Purchasing:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',
   Logistics:'M2 6h12v10H2zM14 10h4l4 3v3h-8zM6.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM17.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z',
   'Facility maintenance':'M14.5 6.5a4 4 0 015-1.2L17 7.8 18 9l2.6-2.4a4 4 0 01-5.4 5L8 19a2 2 0 01-3-3l7.3-7a4 4 0 012.2-2.5z',
-  admin:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',wastage:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',quality:'M4 20V10M10 20V4M16 20v-7M21 20H3',back:'M15 6l-6 6 6 6',more:'M5 12h.01M12 12h.01M19 12h.01',go:'M9 6l6 6-6 6',out:'M8 16l8-8M9 8h7v7'};
+  CTG:'M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 8-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 6.5 7 5.5z',
+  admin:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',wastage:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',quality:'M4 20V10M10 20V4M16 20v-7M21 20H3',back:'M15 6l-6 6 6 6',more:'M5 12h.01M12 12h.01M19 12h.01',go:'M9 6l6 6-6 6',out:'M8 16l8-8M9 8h7v7',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5',up:'M12 20V4M5 11l7-7 7 7',down:'M12 4v16M5 13l7 7 7-7'};
 const MAIN = [['All','Main page (CT)','Página principal (CT)']];
 const T = {
-  en:{menu:'Menu',lang:'Language',admin:'Admin',heads:'Headlines',headsInfo:'One headline per page. It shows through the end date (Pacific time). No end date = it stays until you change it.',
+  en:{why:'Why we built this app: quick access to all apps and data.',msgs:'Messages to people',msgsInfo:'Only the people you choose see the message, on their Home page. It goes away when they tap Got it or when the end date is over.',to:'To',msg:'Message',sent:'Sent messages',from:'Message from',gotIt:'Got it',readBy:'Read by',nobody:'nobody yet',sentTo:'To',msgSent:'Sent.',del:'Delete',sureDel:'Delete for everyone?',BAD_MESSAGE:'Choose at least one person and write a message (up to 1,000 characters).',menu:'Menu',lang:'Language',admin:'Admin',heads:'Headlines',headsInfo:'One headline per page. It shows through the end date (Pacific time). No end date = it stays until you change it.',
     text:'Headline',until:'Show until (optional)',clear:'Clear',saved:'Saved.',cleared:'Cleared.',on:'Showing now',onUntil:'Showing until',ended:'Ended on',off:'No headline',by:'Last change:',home:'Main page',
-    ADMINS_ONLY:'Only admins can change headlines.',BAD_HEADLINE:'Use up to 200 characters and a valid date.',PAST:'The end date is in the past. Choose today or later.',CHANGED:'Someone else just changed this headline. This is the new one.',fb:'Give feedback',out:'Log out',close:'Close',q1:'The app is easy to use.',q2:'The app helps me do my work.',q3:'What should we improve? (optional)',
+    ADMINS_ONLY:'Only admins can do this.',BAD_HEADLINE:'Use up to 200 characters and a valid date.',PAST:'The end date is in the past. Choose today or later.',CHANGED:'Someone else just changed this headline. This is the new one.',fb:'Give feedback',out:'Log out',close:'Close',q1:'The app is easy to use.',q2:'The app helps me do my work.',q3:'What should we improve? (optional)',
     low:'Strongly disagree',high:'Strongly agree',photo:'Add photo or screenshot',hint:'You can also paste or drop a screenshot here.',named:'We see your name with your answer.',send:'Send',sending:'Sending…',thanks:'Thank you!',
-    EMPTY:'Choose a number, write something or add a photo.',MAX3:'Maximum 3 photos.',BADPIC:'This image could not be read.',FULL:'Too many answers this month. Tell your manager directly.',removePic:'Remove photo',signin:'Sign in with your Google account.',hi:'Hello',headline:'CT headline',noHeadline:'No headline yet.',
+    EMPTY:'Choose a number, write something or add a photo.',MAX3:'Maximum 3 photos.',BADPIC:'This image could not be read.',FULL:'Too many answers this month. Tell your manager directly.',removePic:'Remove photo',signin:'Sign in with your Google account.',hi:'Hello',
     numbers:'Numbers',wastage:'Wastage',quality:'Quality ratio',wk:'Wk',noData:'No data',more13:'Show more weeks',loadingNum:'Loading the numbers. The first time can take up to 20 seconds.',retry:'Try again',
-    lastWk:'Last week',avg4:'Average, last 4 weeks',lastYear:'Same week last year',units:'units',perK:'Errors per 1,000 units, last 4 weeks',total:'Total',fedex:'FedEx',regular:'Regular',week:'Week',tapWk:'Tap a week to see the items',tapNum:'Tap a number to see the items',
+    avgT:'Average per week, last 4 weeks',more_:'{0} more than the 4 weeks before ({1})',less_:'{0} less than the 4 weeks before ({1})',moreY:'{0} more than last year ({1})',lessY:'{0} less than last year ({1})',same_:'Same as the 4 weeks before',sameY:'Same as last year',arrows:'Arrows: compared with the 4 weeks before. Red = more errors.',units:'units',perK:'Errors per 1,000 units, last 4 weeks',total:'Total',fedex:'FedEx',regular:'Regular',week:'Week',tapWk:'Tap a week to see the items',tapNum:'Tap a number to see the items',
     allR:'All',noReason:'No reason',none0:'No items.',prevW:'Previous week',nextW:'Next week',errorsW:'errors',shipped:'units shipped',est:'estimate',
-    addsUp:'The items add up to {0}. CT KPI says {1}.',howT:'How this is counted',
+    howT:'How this is counted',
     reasons:{'Died in Greenhouse':'Died in greenhouse','Vendor Damage':'Vendor damage','Shipping Damage':'Shipping damage',Pests:'Pests',QI001:'Quality',SHD01:'Short delivered',TPI01:'Transport damage',Di2:'Disease'},
-    howW:['Units and dollars wasted per week, Monday to Sunday, all reasons. Source: ERP (Wastage).','A new week is added every Tuesday.','"No data" means the export has no rows for that week. It does not mean zero.'],
-    howQ:['Errors ÷ units shipped × 1,000. Lower is better.','Errors = credited units for quality (QI001), short delivered (SHD01), transport damage (TPI01) and disease (Di2). Total errors and units come from CT KPI, the items from ERP (Credits).','Units shipped = delivery and pick-up, without walk-ins and stickers.','FedEx and Regular (≈) are estimates: there is no exact count of FedEx units for past weeks. A single week can be up to 22% off, the long trend is good.','FedEx = customers whose delivery region is FedEx today.','Red = FedEx is at least twice as high as Regular.'],
-    navHome:'Home',more:'More',mine:'My shortcuts',onlyYou:'Only you see these.',add:'Add my shortcut',name:'Name',url:'Link (https://…)',save:'Save',
+    howW:['Units and dollars wasted per week, Monday to Sunday, all reasons. Source: ERP (Wastage).','Last year = the same 4 weeks one year earlier.','A new week is added every Tuesday.','"No data" means the export has no rows for that week. It does not mean zero.'],
+    howQ:['Errors ÷ units shipped × 1,000. Lower is better.','Errors = credited units for quality (QI001), short delivered (SHD01), transport damage (TPI01) and disease (Di2). Source: ERP (Credits).','Units shipped = delivery and pick-up, without walk-ins and stickers. They are saved every Saturday night and are about 4% lower than in CT KPI, so the ratio here is slightly higher than in CT Leadership.','FedEx and Regular (≈) are estimates: there is no exact count of FedEx units for past weeks. A single week can be up to 22% off, the long trend is good.','FedEx = customers whose delivery region is FedEx today.','Red = FedEx is at least twice as high as Regular.'],
+    navHome:'Home',more:'More',mine:'My shortcuts',onlyYou:'Only you see these.',add:'Add my shortcut',addAll:'Add shortcut for everyone',name:'Name (optional)',url:'Paste the link',who:'Who sees it?',me:'Only me',everyone:'Everyone: main page',onPage:'Everyone: {0}',added:'Added.',cancel:'Cancel',sure:'Remove for everyone?',search:'Search',searchPh:'Search apps, links and pages',noHit:'Nothing found.',page:'Page',save:'Save',
     depts:'Departments',short:'Shortcuts',none:'No shortcuts yet.',back:'All departments',loading:'Loading…',all:'For everyone',remove:'Remove',
-    NOT_ALLOWED:'This Google account is not allowed to use the app. Ask your manager to add it.',BAD_LINK:'Enter a name and a link that starts with https://',
+    NOT_ALLOWED:'This Google account is not allowed to use the app. Ask your manager to add it.',BAD_LINK:'This is not a full link. Copy it from the address bar, it starts with https://',
     TOO_MANY:'You have reached 30 shortcuts.',ERR:'No connection. Try again.'},
-  es:{menu:'Menú',lang:'Idioma',admin:'Administración',heads:'Titulares',headsInfo:'Un titular por página. Se muestra hasta el final de la fecha indicada (hora del Pacífico). Sin fecha, se queda hasta que lo cambies.',
+  es:{why:'Por qué creamos esta app: acceso rápido a todas las apps y los datos.',msgs:'Mensajes a personas',msgsInfo:'Solo las personas que elijas ven el mensaje, en su página de inicio. Desaparece cuando tocan Entendido o cuando pasa la fecha final.',to:'Para',msg:'Mensaje',sent:'Mensajes enviados',from:'Mensaje de',gotIt:'Entendido',readBy:'Leído por',nobody:'nadie todavía',sentTo:'Para',msgSent:'Enviado.',del:'Borrar',sureDel:'¿Borrar para todos?',BAD_MESSAGE:'Elige al menos una persona y escribe un mensaje (hasta 1,000 caracteres).',menu:'Menú',lang:'Idioma',admin:'Administración',heads:'Titulares',headsInfo:'Un titular por página. Se muestra hasta el final de la fecha indicada (hora del Pacífico). Sin fecha, se queda hasta que lo cambies.',
     text:'Titular',until:'Mostrar hasta (opcional)',clear:'Borrar',saved:'Guardado.',cleared:'Borrado.',on:'Visible ahora',onUntil:'Visible hasta el',ended:'Terminó el',off:'Sin titular',by:'Último cambio:',home:'Página principal',
     ADMINS_ONLY:'Solo los administradores pueden cambiar los titulares.',BAD_HEADLINE:'Usa hasta 200 caracteres y una fecha válida.',PAST:'La fecha final ya pasó. Elige hoy o una fecha posterior.',CHANGED:'Otra persona acaba de cambiar este titular. Este es el nuevo.',fb:'Enviar comentarios',out:'Cerrar sesión',close:'Cerrar',q1:'La app es fácil de usar.',q2:'La app me ayuda a hacer mi trabajo.',q3:'¿Qué deberíamos mejorar? (opcional)',
     low:'Muy en desacuerdo',high:'Muy de acuerdo',photo:'Añadir foto o captura de pantalla',hint:'También puedes pegar o soltar aquí una captura de pantalla.',named:'Vemos tu nombre con tu respuesta.',send:'Enviar',sending:'Enviando…',thanks:'¡Gracias!',
-    EMPTY:'Elige un número, escribe algo o añade una foto.',MAX3:'Máximo 3 fotos.',BADPIC:'No se pudo leer esta imagen.',FULL:'Demasiadas respuestas este mes. Díselo directamente a tu gerente.',removePic:'Quitar foto',signin:'Entra con tu cuenta de Google.',hi:'Hola',headline:'Titular de CT',noHeadline:'Todavía no hay titular.',
+    EMPTY:'Elige un número, escribe algo o añade una foto.',MAX3:'Máximo 3 fotos.',BADPIC:'No se pudo leer esta imagen.',FULL:'Demasiadas respuestas este mes. Díselo directamente a tu gerente.',removePic:'Quitar foto',signin:'Entra con tu cuenta de Google.',hi:'Hola',
     numbers:'Números',wastage:'Merma',quality:'Índice de calidad',wk:'Sem.',noData:'Sin datos',more13:'Ver más semanas',loadingNum:'Cargando los números. La primera vez puede tardar hasta 20 segundos.',retry:'Intentar de nuevo',
-    lastWk:'Semana pasada',avg4:'Promedio, últimas 4 semanas',lastYear:'Misma semana, año pasado',units:'unidades',perK:'Errores por cada 1,000 unidades, últimas 4 semanas',total:'Total',fedex:'FedEx',regular:'Regular',week:'Semana',tapWk:'Toca una semana para ver las plantas',tapNum:'Toca un número para ver las plantas',
+    avgT:'Promedio por semana, últimas 4 semanas',more_:'{0} más que las 4 semanas anteriores ({1})',less_:'{0} menos que las 4 semanas anteriores ({1})',moreY:'{0} más que el año pasado ({1})',lessY:'{0} menos que el año pasado ({1})',same_:'Igual que las 4 semanas anteriores',sameY:'Igual que el año pasado',arrows:'Flechas: comparado con las 4 semanas anteriores. Rojo = más errores.',units:'unidades',perK:'Errores por cada 1,000 unidades, últimas 4 semanas',total:'Total',fedex:'FedEx',regular:'Regular',week:'Semana',tapWk:'Toca una semana para ver las plantas',tapNum:'Toca un número para ver las plantas',
     allR:'Todo',noReason:'Sin motivo',none0:'No hay plantas.',prevW:'Semana anterior',nextW:'Semana siguiente',errorsW:'errores',shipped:'unidades enviadas',est:'estimado',
-    addsUp:'Las plantas suman {0}. CT KPI dice {1}.',howT:'Cómo se cuenta',
+    howT:'Cómo se cuenta',
     reasons:{'Died in Greenhouse':'Murió en el invernadero','Vendor Damage':'Daño del proveedor','Shipping Damage':'Daño de envío',Pests:'Plagas',QI001:'Calidad',SHD01:'Entrega incompleta',TPI01:'Daño de transporte',Di2:'Enfermedad'},
-    howW:['Unidades y dólares de merma por semana, de lunes a domingo, todos los motivos. Fuente: ERP (Wastage).','Cada martes se agrega una semana nueva.','"Sin datos" significa que el archivo no tiene filas para esa semana. No significa cero.'],
-    howQ:['Errores ÷ unidades enviadas × 1,000. Más bajo es mejor.','Errores = unidades acreditadas por calidad (QI001), entrega incompleta (SHD01), daño de transporte (TPI01) y enfermedad (Di2). El total de errores y unidades viene de CT KPI; las plantas, de ERP (Credits).','Unidades enviadas = entregas y recogidas, sin ventas directas ni etiquetas.','FedEx y Regular (≈) son estimados: no hay un conteo exacto de unidades FedEx para semanas pasadas. Una sola semana puede variar hasta 22%; la tendencia larga es confiable.','FedEx = clientes cuya región de entrega hoy es FedEx.','Rojo = FedEx es al menos el doble que Regular.'],
-    navHome:'Inicio',more:'Más',mine:'Mis accesos',onlyYou:'Solo tú los ves.',add:'Añadir un acceso',name:'Nombre',url:'Enlace (https://…)',save:'Guardar',
+    howW:['Unidades y dólares de merma por semana, de lunes a domingo, todos los motivos. Fuente: ERP (Wastage).','Año pasado = las mismas 4 semanas un año antes.','Cada martes se agrega una semana nueva.','"Sin datos" significa que el archivo no tiene filas para esa semana. No significa cero.'],
+    howQ:['Errores ÷ unidades enviadas × 1,000. Más bajo es mejor.','Errores = unidades acreditadas por calidad (QI001), entrega incompleta (SHD01), daño de transporte (TPI01) y enfermedad (Di2). Fuente: ERP (Credits).','Unidades enviadas = entregas y recogidas, sin ventas directas ni etiquetas. Se guardan cada sábado por la noche y son cerca de 4% menos que en CT KPI; por eso el índice aquí es un poco más alto que en CT Leadership.','FedEx y Regular (≈) son estimados: no hay un conteo exacto de unidades FedEx para semanas pasadas. Una sola semana puede variar hasta 22%; la tendencia larga es confiable.','FedEx = clientes cuya región de entrega hoy es FedEx.','Rojo = FedEx es al menos el doble que Regular.'],
+    navHome:'Inicio',more:'Más',mine:'Mis accesos',onlyYou:'Solo tú los ves.',add:'Añadir un acceso',addAll:'Añadir un acceso para todos',name:'Nombre (opcional)',url:'Pega el enlace',who:'¿Quién lo ve?',me:'Solo yo',everyone:'Todos: página principal',onPage:'Todos: {0}',added:'Añadido.',cancel:'Cancelar',sure:'¿Quitar para todos?',search:'Buscar',searchPh:'Busca apps, enlaces y páginas',noHit:'No se encontró nada.',page:'Página',save:'Guardar',
     depts:'Departamentos',short:'Accesos',none:'Todavía no hay accesos.',back:'Todos los departamentos',loading:'Cargando…',all:'Para todos',remove:'Quitar',
-    NOT_ALLOWED:'Esta cuenta de Google no tiene permiso para usar la app. Pide a tu gerente que la añada.',BAD_LINK:'Escribe un nombre y un enlace que empiece con https://',
+    NOT_ALLOWED:'Esta cuenta de Google no tiene permiso para usar la app. Pide a tu gerente que la añada.',BAD_LINK:'El enlace no está completo. Cópialo de la barra de direcciones; empieza con https://',
     TOO_MANY:'Llegaste a 30 accesos.',ERR:'Sin conexión. Inténtalo de nuevo.'}
 };
 
@@ -236,7 +266,7 @@ const store = {
 };
 let lang = store.get('lang') || 'en';
 let token = store.get('token');
-let data = null, message = '', adding = false;
+let data = null, message = '', good = '', adding = '', draft = {}, asking = '';   // adding: 'me', 'All' or a department
 const $ = id => document.getElementById(id);
 const $app = $('app');
 const t = k => T[lang][k] || T[lang].ERR;
@@ -256,7 +286,6 @@ function icon(name,cls){
 const letter = name => el('span',{class:'badge','aria-hidden':'true'},(name.trim()[0] || '?').toUpperCase());
 const tile = s => el('a',{class:'tile',href:/^https:\/\//i.test(s.url)?s.url:'#',target:'_blank',rel:'noopener'},letter(s.name),s.name,icon('out','go'));
 const sect = (title,...kids) => el('section',{class:'sect'},el('h2',{},title),...kids);
-const tiles = list => list.length ? list.map(x => el('div',{class:'line'},tile(x))) : [el('p',{class:'empty'},t('none'))];
 const inPlace = w => data.shortcuts.filter(s => s.where === w);
 
 
@@ -265,10 +294,10 @@ async function api(body){
   return res.json();
 }
 
-function signOut(){ token = null; data = null; drafts = {}; Object.keys(stats).forEach(k => delete stats[k]); store.set('token',null); render(); }
+function signOut(){ token = null; data = null; drafts = {}; letter_ = {to:[],text:'',until:''}; Object.keys(stats).forEach(k => delete stats[k]); store.set('token',null); render(); }
 
 async function call(body){
-  message = '';
+  message = good = '';
   try {
     const r = await api(body);
     if (r.ok) return r;
@@ -287,13 +316,13 @@ async function load(){
 // A tab left open gets fresh headlines and shortcuts when you come back to it.
 let loadedAt = 0;
 document.addEventListener('visibilitychange',async () => {
-  if (document.hidden || !data || Date.now() - loadedAt < 300000 || adding || box.open || location.hash === '#admin') return;
+  if (document.hidden || !data || Date.now() - loadedAt < 300000 || adding || box.open || $('sbox').open || location.hash === '#admin') return;
   try { const r = await api({action:'load'}); if (r.ok && !adding && !box.open && location.hash !== '#admin') { data = r; loadedAt = Date.now(); render(); } } catch (e) {}
 });
 
 function signInView(){
   const box = el('div',{id:'gbtn'});
-  $app.replaceChildren(el('div',{class:'signin'},el('img',{src:'icon.svg',alt:''}),el('h1',{},'CT App'),el('p',{},t('signin')),box,message && el('p',{class:'note'},message)));
+  $app.replaceChildren(el('div',{class:'signin'},el('img',{src:'icon.svg',alt:''}),el('h1',{},'CT App'),el('p',{class:'empty'},t('why')),el('p',{},t('signin')),box,message && el('p',{class:'note'},message)));
   const draw = () => {
     if (!window.google) return setTimeout(draw,200);
     google.accounts.id.initialize({client_id:CLIENT_ID,callback:async r => {
@@ -305,24 +334,84 @@ function signInView(){
   draw();
 }
 
+/* ---------- shortcuts: everyone adds their own, admins also for everyone ---------- */
+const deptName = p => { const d = DEPTS.find(d => d[0] === p); return d ? d[lang === 'es' ? 1 : 0] : p; };
+const seenBy = p => p === 'me' ? t('me') : p === 'All' ? t('everyone') : t('onPage').replace('{0}',deptName(p));
+
+/** The add button, or the open form. place: 'me', 'All' or a department. The form keeps what was typed when saving fails. */
+function addBox(place){
+  if (adding !== place) return el('div',{class:'foot'},el('button',{class:'btn ghost',type:'button',onclick:() => {
+    adding = place; draft = {url:'',name:'',where:place}; message = good = ''; render(); const u = $('addUrl'); if (u) u.focus();
+  }},'+ '+t(place === 'me' ? 'add' : 'addAll')));
+  const field = (k,more) => { const n = el('input',{autocomplete:'off',oninput:() => { draft[k] = n.value; },...more}); n.value = draft[k]; return n; };
+  const url = field('url',{id:'addUrl',type:'text',inputmode:'url',autocapitalize:'off',spellcheck:'false',maxlength:'500',required:'',placeholder:'https://…'});
+  const name = field('name',{maxlength:'40'});
+  const who = data.role === 'admin' && el('select',{onchange:() => { draft.where = who.value; }},['me','All',...DEPTS.map(d => d[0])].map(p => el('option',{value:p},seenBy(p))));
+  if (who) who.value = draft.where;
+  const save = el('button',{class:'btn',type:'submit'},t('save'));
+  return el('div',{class:'foot'},el('form',{class:'add',onsubmit:async e => {
+    e.preventDefault();
+    let link = draft.url.trim(), host = '';
+    if (link && !/^[a-z][a-z0-9+.-]*:/i.test(link)) link = 'https://'+link;
+    try { host = new URL(link).hostname.replace(/^www\./,''); } catch (x) {}
+    if (!/^https:\/\//i.test(link) || !host.includes('.')) { message = t('BAD_LINK'); render(); return scrollTo(0,0); }
+    save.disabled = true;
+    const where = draft.where, body = {name:draft.name.trim() || host.slice(0,40),url:link};
+    const r = await call(where === 'me' ? {action:'addLink',...body} : {action:'addShared',where,...body});
+    if (!r) return scrollTo(0,0);
+    if (r.links) data.links = r.links; else data.shortcuts = r.shortcuts;
+    adding = ''; good = t('added')+' '+body.name+' ('+seenBy(where)+')'; render(); scrollTo(0,0);
+  }},el('label',{},t('url'),url),el('label',{},t('name'),name),who && el('label',{},t('who'),who),
+    el('div',{class:'row'},save,el('button',{class:'btn plain',type:'button',onclick:() => { adding = message = ''; render(); }},t('cancel')))));
+}
+
 function myLinks(){
   const list = data.links.map(l => el('div',{class:'line'},tile(l),
     el('button',{class:'x',type:'button','aria-label':t('remove')+' '+l.name,onclick:async () => {
       const r = await call({action:'removeLink',id:l.id});
       if (r) { data.links = r.links; render(); }
     }},'×')));
-  const name = el('input',{placeholder:t('name'),maxlength:'40',required:''});
-  const url = el('input',{placeholder:t('url'),type:'url',maxlength:'500',required:''});
-  const save = el('button',{class:'btn',type:'submit'},t('save'));
-  const form = el('form',{onsubmit:async e => {
-    e.preventDefault();
-    save.disabled = true;
-    const r = await call({action:'addLink',name:name.value,url:url.value});
-    if (r) { data.links = r.links; adding = false; render(); }
-  }},name,url,save);
-  const open = el('button',{class:'btn ghost',type:'button',onclick:() => { adding = true; render(); }},'+ '+t('add'));
-  return sect([t('mine'),el('small',{},t('onlyYou'))],...list,el('div',{class:'foot'},adding ? form : open));
+  return sect([t('mine'),el('small',{},t('onlyYou'))],...list,addBox('me'));
 }
+
+/** Shortcuts for everyone in one place. Admins can add and remove; removing asks once more. */
+function shared(place,title){
+  const list = inPlace(place), can = data.role === 'admin';
+  return sect(title,...(list.length ? list.map(s => { const key = place+' '+s.url; return el('div',{class:'line'},tile(s),
+    can && (asking === key
+      ? el('button',{class:'sure',type:'button',onclick:async () => {
+          asking = ''; const r = await call({action:'removeShared',where:place,url:s.url});
+          if (r) { data.shortcuts = r.shortcuts; render(); }
+        }},t('sure'))
+      : el('button',{class:'x',type:'button','aria-label':t('remove')+' '+s.name,onclick:() => { asking = key; render(); const b = document.querySelector('.sure'); if (b) b.focus(); }},'×'))); })
+    : [el('p',{class:'empty'},t('none'))]),can && addBox(place));
+}
+
+/* ---------- search ---------- */
+const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function openSearch(){
+  const page = (name,href,key) => ({name,href,key,small:t('page')});
+  const all = [...DEPTS.map(d => page(deptName(d[0]),'#'+encodeURIComponent(d[0]),d[0])),...NUMBER_PAGES.map(n => ({...page(t(n),'#Ops/'+n,n),small:deptName('Ops')})),
+    ...(data.role === 'admin' ? [page(t('admin'),'#admin','admin')] : []),
+    ...data.links.map(l => ({...l,small:t('mine')})),...data.shortcuts.map(s => ({...s,small:s.where === 'All' ? t('all') : deptName(s.where)}))];
+  const list = el('div',{class:'sect',style:'margin:0','aria-live':'polite'});
+  const draw = () => {
+    const words = plain(input.value).split(/\s+/).filter(Boolean), first = x => plain(x.name).startsWith(words[0] || '') ? 0 : 1;
+    const hits = all.filter(x => words.every(w => plain(x.name+' '+x.small).includes(w))).sort((a,b) => first(a)-first(b));
+    list.replaceChildren(...(hits.length ? hits.map(x => {
+      const a = x.url ? tile(x) : el('a',{class:'tile',href:x.href},el('span',{class:'badge'},icon(x.key)),x.name,icon('go','go'));
+      a.childNodes[1].replaceWith(el('span',{class:'hit'},x.name,el('small',{},x.small)));
+      paint(a,x.where || (x.href || '').startsWith('#Ops/') && 'Ops' || x.key);
+      a.addEventListener('click',() => $('sbox').close()); return el('div',{class:'line'},a);
+    }) : [el('p',{class:'empty',style:'padding:14px'},t('noHit'))]));
+  };
+  const input = el('input',{type:'search',enterkeyhint:'go',autocomplete:'off',placeholder:t('searchPh'),'aria-label':t('search'),oninput:() => draw(),
+    onkeydown:e => { if (e.key === 'Enter') { e.preventDefault(); const a = input.value.trim() && list.querySelector('a'); if (a) a.click(); } }});
+  $('sbox').replaceChildren(el('div',{class:'fbtop'},el('h1',{},t('search')),el('button',{class:'x',style:'height:44px',type:'button','aria-label':t('close'),onclick:() => $('sbox').close()},'×')),input,list);
+  draw(); menu(false); $('sbox').showModal(); input.focus();
+}
+$('find').addEventListener('click',openSearch);
+$('sbox').addEventListener('click',e => { if (e.target === $('sbox')) $('sbox').close(); });
 
 function render(){
   document.documentElement.lang = lang;
@@ -335,6 +424,7 @@ function render(){
   // Signed out: only the language is useful. (Demo mode shows everything.)
   $('fb').hidden = $('out').hidden = !!API_URL && !token;
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed',b.dataset.lang === lang));
+  $('find').setAttribute('aria-label',t('search')); $('find').hidden = !data || (!!API_URL && !token);
   $('nav').hidden = true; $('shell').classList.remove('on'); sheet(false);
   if (API_URL && !token) return signInView();
   if (!data) return $app.replaceChildren(el('p',{class:message?'note':'empty'},message || t('loading')));
@@ -343,22 +433,25 @@ function render(){
   const dept = DEPTS.find(d => d[0] === path[0]);
   const label = d => d[lang === 'es' ? 1 : 0];
   const head = place => data.headlines[place];
-  const headline = place => el('div',{class:'headline'},el('small',{},t(place === 'All' ? 'headline' : 'text')),el('b',{},head(place)));
+  const headline = place => el('div',{class:'headline'},el('b',{},head(place)));
   const isAdmin = data.role === 'admin', onAdmin = isAdmin && location.hash === '#admin';
   nav(onAdmin ? 'admin' : dept ? dept[0] : 'home',isAdmin);
-  const view = onAdmin ? adminView() : path[0] === 'Ops' && path[1] === 'wastage' ? wastageView(path[2]) : path[0] === 'Ops' && path[1] === 'quality' && NUMBER_PAGES.includes('quality') ? qualityView(path[2],path[3]) : dept ? [
-    el('h1',{},label(dept)),
+  const view = onAdmin ? adminView() : path[0] === 'Ops' && path[1] === 'wastage' ? wastageView(path[2]) : path[0] === 'Ops' && path[1] === 'quality' ? qualityView(path[2],path[3]) : dept ? [
+    el('h1',{class:'dept'},el('span',{class:'badge'},icon(dept[0])),label(dept)),
     head(dept[0]) && headline(dept[0]),
     dept[0] === 'Ops' && sect(t('numbers'),...NUMBER_PAGES.map(n => el('div',{class:'line'},el('a',{class:'tile',href:'#Ops/'+n},el('span',{class:'badge'},icon(n)),t(n),icon('go','go'))))),
-    sect(t('short'),...tiles(inPlace(dept[0])))
+    shared(dept[0],t('short'))
   ] : [
-    el('h1',{},t('hi')+(data.name ? ', '+data.name : '')),
-    head('All') ? headline('All') : sect(t('headline'),el('p',{class:'empty'},t('noHeadline'))),
-    sect(t('depts'),el('div',{class:'depts'},DEPTS.map(d => el('a',{class:'tile',href:'#'+encodeURIComponent(d[0])},el('span',{class:'badge'},icon(d[0])),label(d))))),
+    el('h1',{style:'margin-bottom:2px'},t('hi')+(data.name ? ', '+data.name : '')),
+    el('p',{class:'empty',style:'margin-bottom:14px'},t('why')),
+    (data.messages || []).map(message_),
+    head('All') && headline('All'),
+    sect(t('depts'),el('div',{class:'depts'},DEPTS.map(d => paint(el('a',{class:'tile',href:'#'+encodeURIComponent(d[0])},el('span',{class:'badge'},icon(d[0])),label(d)),d[0])))),
     myLinks(),
-    sect(t('all'),...tiles(inPlace('All')))
+    shared('All',t('all'))
   ];
-  $app.replaceChildren(...[message && el('p',{class:'note'},message), view].flat(3).filter(Boolean));
+  ['--c','--ct'].forEach(v => $app.style.removeProperty(v)); if (dept) paint($app,dept[0]);
+  $app.replaceChildren(...[message && el('p',{class:'note',role:'alert'},message), good && el('p',{class:'note good',role:'status'},good), view].flat(3).filter(Boolean));
 }
 
 /* ---------- wastage and quality ---------- */
@@ -393,32 +486,44 @@ function waiting(body){
   return null;
 }
 const back = (href,text) => el('a',{class:'back',href},icon('back'),text);
-const card = (big,small,cls) => el('div',{class:'stat'},el('b',{class:cls || ''},big),el('small',{},small));
+const card = (big,small,cls,more) => el('div',{class:'stat'},el('b',{class:cls || ''},big),el('small',{},small),more);
 const how = list => el('details',{class:'sect how'},el('summary',{},t('howT')),...list.map(x => el('p',{},x)));
 const moreWeeks = n => n > showWeeks && el('div',{class:'foot'},el('button',{class:'btn ghost',type:'button',onclick:() => { showWeeks += 13; const y = scrollY; render(); scrollTo(0,y); }},t('more13')));
 const weekName = d => el('span',{},el('b',{},t('wk')+' '+weekNo(d)+(showYear(d) ? ' · '+addDays(d,3).slice(0,4) : '')),el('small',{},span(d)));
 const showYear = d => addDays(d,3).slice(0,4) !== String(new Date().getFullYear());
 
+const qty = n => el('b',{},fmt(n),el('small',{},' '+t('units')));
+const mean = list => list.length ? list.reduce((a,b) => a+b,0)/list.length : null;
+const change = (now,then) => now === null || !then ? null : Math.round((now/then-1)*100);
+/** Arrow and sentence: now against then. More is bad here, so up is red. kind: '_' = the 4 weeks before, 'Y' = last year. */
+function trend(now,then,show,kind){
+  const c = change(now,then); if (c === null) return null;
+  if (!c) return el('p',{class:'trend'},t('same'+kind));
+  const [a,b] = t((c > 0 ? 'more' : 'less')+kind).replace('{1}',show(then)).split('{0}');
+  return el('p',{class:'trend '+(c > 0 ? 'up' : 'down')},icon(c > 0 ? 'up' : 'down'),el('span',{},a,el('strong',{},Math.abs(c)+'%'),b));
+}
+
 function wastageView(week){
   if (week) return itemsView('wastage',week);
   const wait = waiting({action:'wastage'}), top = [back('#Ops',lang === 'es' ? 'Operaciones' : 'Ops'),el('h1',{},t('wastage'))];
   if (wait) return [...top,wait];
-  const w = stat({action:'wastage'}).weeks, known = w.filter(x => x.qty !== null), four = known.slice(0,4), ly = w[52];
+  const w = stat({action:'wastage'}).weeks, avg = (from,k) => mean(w.slice(from,from+4).filter(x => x.qty !== null).map(x => x[k]));
   const shown = w.slice(0,showWeeks), max = Math.max(1,...shown.map(x => x.qty || 0));
+  const side = (k,show,text) => { const now = avg(0,k); return el('div',{},el('b',{},now === null ? '–' : show(now),text && el('small',{},' '+text)),trend(now,avg(4,k),show,'_'),trend(now,avg(52,k),show,'Y')); };
   return [...top,
-    el('div',{class:'stats'},card(w[0] && w[0].qty !== null ? fmt(w[0].qty) : '–',t('lastWk')),card(four.length ? fmt(four.reduce((a,x) => a+x.qty,0)/four.length) : '–',t('avg4')),card(ly && ly.qty !== null ? fmt(ly.qty) : '–',t('lastYear'))),
+    sect(t('avgT'),el('div',{class:'two'},side('qty',n => fmt(n),t('units')),side('amount',usd))),
     sect(t('tapWk'),...shown.map(x => el('div',{class:'line'},x.qty === null
       ? el('div',{class:'wk'},weekName(x.week),el('small',{},t('noData')),el('span',{},'–'))
-      : el('a',{class:'wk',href:'#Ops/wastage/'+x.week},weekName(x.week),el('i',{style:'width:'+Math.max(2,Math.round(x.qty/max*100))+'%'}),el('span',{},el('b',{},fmt(x.qty)),el('small',{},usd(x.amount)))))),
+      : el('a',{class:'wk',href:'#Ops/wastage/'+x.week},weekName(x.week),el('i',{style:'width:'+Math.max(2,Math.round(x.qty/max*100))+'%'}),el('span',{},qty(x.qty),el('small',{},usd(x.amount)))))),
       moreWeeks(w.length)),
     how(t('howW'))];
 }
 
-/** Total as in CT KPI. FedEx and Regular errors from the credits, units shared out (estimate). */
+/** Errors per 1,000 units. The units of FedEx and Regular are shared out (estimate). */
 function rates(list){
-  const s = k => list.reduce((a,x) => a+(x[k] || 0),0), per = (e,u) => u > 0 ? e/u*1000 : null;
-  const units = s('units'), fu = s('fxUnits');
-  return {all:per(s('errors'),units),fx:per(s('fxErrors'),fu),reg:per(s('items')-s('fxErrors'),units-fu)};
+  const sum = (l,k) => l.reduce((a,x) => a+x[k],0), per = (e,u) => u > 0 ? e/u*1000 : null;
+  const split = list.filter(x => x.fxUnits !== null), fe = sum(split,'fxErrors'), fu = sum(split,'fxUnits');   // weeks without a FedEx count stay out
+  return {all:per(sum(list,'errors'),sum(list,'units')),fx:per(fe,fu),reg:per(sum(split,'errors')-fe,sum(split,'units')-fu)};
 }
 const about = n => n === null ? '–' : '≈ '+fmt(n,1);
 const worse = r => r.fx !== null && r.reg !== null && r.fx >= 2*r.reg && r.fx > 0 ? 'bad' : '';
@@ -427,11 +532,13 @@ function qualityView(week,who){
   if (week) return itemsView('quality',week,who);
   const wait = waiting({action:'quality'}), top = [back('#Ops',lang === 'es' ? 'Operaciones' : 'Ops'),el('h1',{},t('quality'))];
   if (wait) return [...top,wait];
-  const w = stat({action:'quality'}).weeks, r4 = rates(w.slice(0,4));
+  const w = stat({action:'quality'}).weeks, r4 = rates(w.slice(0,4)), before = rates(w.slice(4,8));
+  const arrow = k => { const c = change(r4[k],before[k]); return c ? el('span',{class:'trend '+(c > 0 ? 'up' : 'down')},icon(c > 0 ? 'up' : 'down'),el('strong',{},Math.abs(c)+'%')) : null; };
   const num = (x,who,text,cls) => el('a',{href:'#Ops/quality/'+x.week+'/'+who,class:cls || '','aria-label':t({all:'total',fx:'fedex',reg:'regular'}[who])+' '+text+', '+t('week')+' '+weekNo(x.week)},text);
   return [...top,
     el('p',{class:'empty',style:'margin-bottom:8px'},t('perK')),
-    el('div',{class:'stats'},card(r4.all === null ? '–' : fmt(r4.all,1),t('total')),card(about(r4.fx),t('fedex'),worse(r4)),card(about(r4.reg),t('regular'))),
+    el('div',{class:'stats'},card(r4.all === null ? '–' : fmt(r4.all,1),t('total'),'',arrow('all')),card(about(r4.fx),t('fedex'),worse(r4),arrow('fx')),card(about(r4.reg),t('regular'),'',arrow('reg'))),
+    el('p',{class:'hint',style:'display:block;margin:-6px 0 14px'},t('arrows')),
     sect(t('tapNum'),el('div',{class:'line'},el('div',{class:'q top'},el('span',{},t('week')),el('span',{},t('total')),el('span',{},t('fedex')),el('span',{},t('regular')))),
       ...w.slice(0,showWeeks).map(x => { const r = rates([x]); return el('div',{class:'line'},el('div',{class:'q'},weekName(x.week),num(x,'all',fmt(r.all,1)),num(x,'fx',about(r.fx),worse(r)),num(x,'reg',about(r.reg)))); }),
       moreWeeks(w.length)),
@@ -460,16 +567,15 @@ function itemsView(kind,week,who){
     q ? el('div',{class:'chips'},[['all','total',fmt(r.all,1)],['fx','fedex',about(r.fx)],['reg','regular',about(r.reg)]].map(c => el('a',{class:'chip',href:base+'/'+week+'/'+c[0],'aria-current':String(side === c[0])},t(c[1])+' '+c[2])))
       : kinds.length > 1 && el('div',{class:'chips'},pick('',t('allR')),kinds.map(k => pick(k || '-',reason(k)))),
     q && side === 'all' && el('p',{class:'empty',style:'margin-bottom:12px'},fmt(w.errors)+' '+t('errorsW')+' ÷ '+fmt(w.units)+' '+t('shipped')+' × 1,000 = '+fmt(r.all,1)),
-    q && side === 'all' && w.items !== w.errors && el('p',{class:'note info'},t('addsUp').replace('{0}',fmt(w.items)).replace('{1}',fmt(w.errors))),
     sect([fmt(sum('qty'))+' '+t('units'),el('small',{},usd(sum('amount')))],...(items.length ? items.map(x => el('div',{class:'line'},el('div',{class:'it'},
       el('span',{},el('b',{},x.name || x.code),el('small',{},[q ? x.code : x.size,reason(x.reason),x.customer].filter(Boolean).join(' · '))),
-      el('span',{},el('b',{},fmt(x.qty)),el('small',{},usd(x.amount)))))) : [el('p',{class:'empty'},t('none0'))]))];
+      el('span',{},qty(x.qty),el('small',{},usd(x.amount)))))) : [el('p',{class:'empty'},t('none0'))]))];
 }
 
-const TABS = ['home','Sales','Ops','Logistics'];   // on phones; the others are under More
+const TABS = ['home','Ops','Purchasing','Logistics'];   // on phones; the others are under More
 function nav(now,isAdmin){
   const items = [['home',t('navHome'),'#'],...DEPTS.map(d => [d[0],d[lang === 'es' ? 1 : 0],'#'+encodeURIComponent(d[0])]),...(isAdmin ? [['admin',t('admin'),'#admin']] : [])];
-  const link = (i,cls) => { const a = el('a',{class:cls,href:i[2]},icon(i[0]),i[1]); if (i[0] === now) a.setAttribute('aria-current','page'); return a; };
+  const link = (i,cls) => { const a = el('a',{class:cls,href:i[2]},icon(i[0]),i[1]); if (i[0] === now) a.setAttribute('aria-current','page'); return paint(a,i[0]); };
   const more = el('button',{class:'tab more',type:'button','aria-expanded':'false','aria-controls':'sheet',onclick:() => sheet($('sheet').hidden)},icon('more'),t('more'));
   if (!TABS.includes(now)) more.setAttribute('aria-current','page');
   $('nav').replaceChildren(...items.map(i => link(i,'tab'+(TABS.includes(i[0]) ? '' : ' rest'))),more);
@@ -488,7 +594,7 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
 $('out').addEventListener('click',() => { menu(false); signOut(); });
 
 /* ---------- admin: headlines ---------- */
-let drafts = {};
+let drafts = {}, letter_ = {to:[],text:'',until:''};
 const niceDay = d => new Date(d+'T12:00:00Z').toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
 
 function headCard(place,label){
@@ -513,14 +619,48 @@ function headCard(place,label){
   const buttons = [el('button',{class:'btn',type:'submit'},t('save')),
     was.text && el('button',{class:'btn plain',type:'button',onclick:() => save('','','cleared')},t('clear'))].filter(Boolean);
   const card = el('form',{class:'sect edit',onsubmit:e => {
-    e.preventDefault(); save(text.value.replace(/\s+/g,' ').trim(),until.value,text.value.trim() ? 'saved' : 'cleared');
+    e.preventDefault(); save(text.value.trim(),until.value,text.value.trim() ? 'saved' : 'cleared');
   }},el('h2',{},label),el('div',{class:'in'},el('p',{class:'state'+(was.live ? ' on' : '')},state),
     el('label',{},t('text'),text),el('label',{},t('until'),until),el('div',{class:'row'},buttons),msg,
     was.at && el('p',{class:'hint',style:'display:block;margin-top:10px'},t('by')+' '+was.by+', '+was.at)));
   return {card,info};
 }
+/* A message on the Home page of the person it was sent to. */
+function message_(m){
+  return el('div',{class:'msg'},el('small',{},t('from')+' '+m.by),el('p',{},m.text),el('button',{class:'btn plain',type:'button',onclick:async e => {
+    e.target.disabled = true; const r = await call({action:'readMessage',id:m.id}); if (r) { Object.assign(data,r); render(); }
+  }},t('gotIt')));
+}
+/* Admin: write a message and see the sent ones. */
+function msgCard(){
+  const text = el('textarea',{maxlength:'1000',rows:'4',oninput:() => { letter_.text = text.value; info(''); }}); text.value = letter_.text;
+  const until = el('input',{type:'date',min:data.today || '',oninput:() => { letter_.until = until.value; info(''); }}); until.value = letter_.until;
+  const msg = el('p',{class:'note',role:'status',hidden:'',style:'margin:12px 0 0'});
+  const info = (m,ok) => { msg.textContent = m; msg.hidden = !m; msg.classList.toggle('good',!!ok); };
+  const act = async (body,done) => {
+    let r = null; send.disabled = true;
+    try { r = await api(body); } catch (e) {}
+    if (r && r.error === 'SESSION_EXPIRED') return signOut();
+    if (!r || !r.ok) { send.disabled = false; return info(t(r ? r.error : 'ERR')); }
+    Object.assign(data,r); if (done) letter_ = {to:[],text:'',until:''};
+    const next = msgCard(); card.replaceWith(next.card); if (done) next.info(done,true);
+  };
+  const send = el('button',{class:'btn',type:'submit'},t('send'));
+  const card = el('div',{},el('form',{class:'sect edit',onsubmit:e => {
+    e.preventDefault(); if (!letter_.to.length || !text.value.trim()) return info(t('BAD_MESSAGE'));
+    act({action:'sendMessage',...letter_},t('msgSent'));
+  }},el('h2',{},t('to')),el('div',{class:'in'},el('div',{class:'chips',style:'margin:0'},(data.people || []).map(p => el('button',{class:'chip',type:'button','aria-pressed':String(letter_.to.includes(p.email)),title:p.email,onclick:e => {
+      const on = letter_.to.includes(p.email); letter_.to = on ? letter_.to.filter(x => x !== p.email) : [...letter_.to,p.email]; e.target.setAttribute('aria-pressed',String(!on)); info('');
+    }},p.name))),el('label',{},t('msg'),text),el('label',{},t('until'),until),el('div',{class:'row'},send),msg)),
+    (data.sent || []).length ? sect(t('sent'),...data.sent.map(m => el('div',{class:'line sent'},el('div',{},el('small',{},t('sentTo')+': '+m.to.join(', ')),el('p',{},m.text),
+      el('small',{},[m.by+', '+m.at,m.until && (m.live ? t('onUntil') : t('ended'))+' '+niceDay(m.until),t('readBy')+': '+(m.read.join(', ') || t('nobody'))].filter(Boolean).join(' · '))),
+      el('button',{class:'x',type:'button','aria-label':t('del'),onclick:e => {
+        const b = e.currentTarget; if (b.className === 'sure') return act({action:'deleteMessage',id:m.id}); b.className = 'sure'; b.textContent = t('sureDel'); b.removeAttribute('aria-label');
+      }},'×')))) : null);
+  return {card,info};
+}
 function adminView(){
-  return [el('h1',{},t('heads')),el('p',{class:'empty',style:'margin-bottom:14px'},t('headsInfo')),
+  return [el('h1',{},t('msgs')),el('p',{class:'empty',style:'margin-bottom:14px'},t('msgsInfo')),msgCard().card,el('h1',{style:'margin-top:26px'},t('heads')),el('p',{class:'empty',style:'margin-bottom:14px'},t('headsInfo')),
     [...MAIN,...DEPTS.map(d => [d[0],...d])].map(d => headCard(d[0],d[lang === 'es' ? 2 : 1]).card)];
 }
 $('adm').addEventListener('click',() => { menu(false); location.hash = 'admin'; });
@@ -610,11 +750,11 @@ setInterval(() => {
   if (!data || !token || shown) return;
   if (!store.get('since')) return store.set('since',now);
   if (now - store.get('since') < 3*DAY || now - Number(store.get('fbDone')||0) < 30*DAY || now < Number(store.get('fbWait')||0)) return;
-  if (performance.now() < 20000 || now - quietSince < 4000 || adding || document.hidden || box.open || !$('panel').hidden) return;
+  if (performance.now() < 20000 || now - quietSince < 4000 || adding || document.hidden || box.open || $('sbox').open || !$('panel').hidden) return;
   shown = true; openFeedback(true);
 },1000);
 
-addEventListener('hashchange',() => { message=''; adding=false; if (!/^#Ops\/wastage\/./.test(location.hash)) chip = ''; render(); scrollTo(0,0); });
+addEventListener('hashchange',() => { message = good = adding = asking = ''; if (!/^#Ops\/wastage\/./.test(location.hash)) chip = ''; render(); scrollTo(0,0); });
 if (API_URL) { const g = document.createElement('script'); g.src = 'https://accounts.google.com/gsi/client'; document.head.append(g); }
 !API_URL || token ? load() : render();
 </script>
