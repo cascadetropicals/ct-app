@@ -147,6 +147,10 @@ b small,.two b small{display:inline!important;font:600 14px var(--font);color:va
 .trend .icon{width:18px;height:18px;stroke-width:3}
 .trend.up .icon,.trend.up strong{color:#c2372a}
 .trend.down .icon,.trend.down strong{color:#1d7a45}
+.tile .num{margin-left:auto;text-align:right;flex:none}
+.tile .num b{font:700 22px/1.1 var(--display)}
+.tile .num small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.tile .num+.go{margin-left:0}
 .stat .trend{justify-content:center;margin-top:4px;font-weight:700}
 .back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-8px 0 2px -6px;padding-right:10px;color:var(--brand);font-weight:700;text-decoration:none}
 .wk{flex:1;min-width:0;display:grid;grid-template-columns:104px minmax(0,1fr) 108px;align-items:center;gap:10px;min-height:56px;padding:6px 14px;color:var(--ink);text-decoration:none}
@@ -160,7 +164,7 @@ a.wk:hover,.q a:hover{background:var(--tint)}
 .q>*{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:6px 14px}
 .q>:not(:first-child){text-align:right;padding:6px 14px 6px 4px}
 .q a{color:var(--brand);font-weight:700;font-size:17px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
-.q a.bad{color:#c2372a}
+.it small.bad,.q a.bad{color:#c2372a}
 .q.top>*{min-height:36px;font-size:13px;font-weight:700;color:var(--muted)}
 .it{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px;padding:8px 14px}
 .it b{font-weight:700;overflow-wrap:anywhere}
@@ -221,9 +225,9 @@ dialog .ghost{margin-top:12px}
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v12
+// CT App v13
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v12';
+const VERSION = 'v13';
 const NUMBER_PAGES = ['wastage','quality'];   // under Ops
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
@@ -240,7 +244,7 @@ const ICONS = {
   Logistics:'M2 6h12v10H2zM14 10h4l4 3v3h-8zM6.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM17.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z',
   'Facility maintenance':'M14.5 6.5a4 4 0 015-1.2L17 7.8 18 9l2.6-2.4a4 4 0 01-5.4 5L8 19a2 2 0 01-3-3l7.3-7a4 4 0 012.2-2.5z',
   CTG:'M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 8-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 6.5 7 5.5z',
-  admin:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',routes:'M6 21a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM18 8a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8.5 18.5H15a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h6.5',trucks:'M2 6h12v10H2zM14 10h4l4 3v3h-8zM6.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM17.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z',wastage:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',quality:'M4 20V10M10 20V4M16 20v-7M21 20H3',back:'M15 6l-6 6 6 6',more:'M5 12h.01M12 12h.01M19 12h.01',go:'M9 6l6 6-6 6',out:'M8 16l8-8M9 8h7v7',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5',up:'M12 20V4M5 11l7-7 7 7',down:'M12 4v16M5 13l7 7 7-7'};
+  admin:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',routes:'M6 21a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM18 8a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8.5 18.5H15a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h6.5',trucks:'M2 6h12v10H2zM14 10h4l4 3v3h-8zM6.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM17.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z',nostock:'M4 8l8-4 8 4v8l-8 4-8-4zM9.5 9.5l5 5M14.5 9.5l-5 5',slow:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3.5 2',wastage:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',quality:'M4 20V10M10 20V4M16 20v-7M21 20H3',back:'M15 6l-6 6 6 6',more:'M5 12h.01M12 12h.01M19 12h.01',go:'M9 6l6 6-6 6',out:'M8 16l8-8M9 8h7v7',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5',up:'M12 20V4M5 11l7-7 7 7',down:'M12 4v16M5 13l7 7 7-7'};
 const MAIN = [['All','Main page (CT)','Página principal (CT)']];
 const T = {
   en:{why:'Why we built this app: quick access to all apps and data.',msgs:'Messages to people',msgsInfo:'Only the people you choose see the message, on their Home page. It goes away when they tap Got it or when the end date is over.',to:'To',msg:'Message',sent:'Sent messages',from:'Message from',gotIt:'Got it',readBy:'Read by',nobody:'nobody yet',sentTo:'To',msgSent:'Sent.',del:'Delete',sureDel:'Delete for everyone?',BAD_MESSAGE:'Choose at least one person and write a message (up to 1,000 characters).',menu:'Menu',lang:'Language',admin:'Admin',heads:'Headlines',headsInfo:'One headline per page. It shows through the end date (Pacific time). No end date = it stays until you change it.',
@@ -253,6 +257,9 @@ const T = {
     howK:['Source: purchase orders, straight from GrowFlo. Last export: {0} (Pacific). New numbers at 7:00, 10:00, 13:00, 16:00, 20:00 and 23:00.','Units = ordered. Once an order is received, the units received. An order never shows as received before its day, even if the ERP says so.','CT Grow orders show on their day, but not as the next CTG order.','If a manager moves a truck to another day in Plan del Día, it moves here too.','A truck only shows once its purchase order has an arrival date.'],numbers:'Numbers',wastage:'Wastage',quality:'Quality ratio',wk:'Wk',noData:'No data',more13:'Show more weeks',loadingNum:'Loading the numbers. The first time can take up to 20 seconds.',retry:'Try again',
     avgT:'Average per week, last 4 weeks',more_:'{0} more than the 4 weeks before ({1})',less_:'{0} less than the 4 weeks before ({1})',moreY:'{0} more than last year ({1})',lessY:'{0} less than last year ({1})',same_:'Same as the 4 weeks before',sameY:'Same as last year',arrows:'Arrows: compared with the 4 weeks before. Red = more errors.',units:'units',perK:'Errors per 1,000 units, last 4 weeks',total:'Total',fedex:'FedEx',regular:'Regular',week:'Week',tapWk:'Tap a week to see the items',tapNum:'Tap a number to see the items',
     allR:'All',noReason:'No reason',none0:'No items.',prevW:'Previous week',nextW:'Next week',errorsW:'errors',shipped:'units shipped',est:'estimate',
+    stockT:'Stock today',nostock:'Never-out items out of stock',slow:'Items with 4+ weeks of stock',ofN:'of {0}',items:'items',onHand:'on hand',missing:'{0} short',nextTruck:'Next: {0} units on {1}',noNext:'Nothing on order',weeksOf:'{0} weeks of stock',soldWk:'sells {0} per week',sold0:'sells less than 1 per week',freeU:'available',nothingOut:'All never-out items are in stock.',
+    howO:['Never-out items = the items we should always have (Low Inventory Threshold 1 in GrowFlo).','Out of stock = 20% or less of a normal week of sales left to sell. Plants on hand can already be sold to a customer.','Short = more units sold than we have.','Next = the next purchase order with this item, from GrowFlo.','Source: CT Purchasing (ERP inventory). New numbers a few times a day.'],
+    howS:['Weeks of stock = units available ÷ average units sold per week in the last 4 weeks (only weeks when we had it).','Counted: plants from outside vendors with stock for 4 weeks or more.','Not counted: CTG items, hard goods, items whose whole stock came in during the last 2 weeks, Hawaiian plants and interiorscape foliage.','Largest quantity first. Source: CT Purchasing (ERP inventory).'],
     howT:'How this is counted',
     reasons:{'Died in Greenhouse':'Died in greenhouse','Vendor Damage':'Vendor damage','Shipping Damage':'Shipping damage',Pests:'Pests',QI001:'Quality',SHD01:'Short delivered',TPI01:'Transport damage',Di2:'Disease'},
     howW:['Units and dollars wasted per week, Monday to Sunday, all reasons. Source: ERP (Wastage).','Last year = the same 4 weeks one year earlier.','A new week is added every Tuesday.','"No data" means the export has no rows for that week. It does not mean zero.'],
@@ -271,6 +278,9 @@ const T = {
     howK:['Fuente: órdenes de compra, directo de GrowFlo. Última exportación: {0} (hora del Pacífico). Números nuevos a las 7:00, 10:00, 13:00, 16:00, 20:00 y 23:00.','Unidades = pedidas. Cuando se recibe un pedido, las unidades recibidas. Un pedido nunca aparece como recibido antes de su día, aunque el ERP lo diga.','Los pedidos de CT Grow aparecen en su día, pero no como próximo pedido de CTG.','Si un gerente mueve un camión a otro día en Plan del Día, aquí también se mueve.','Un camión aparece solo cuando su orden de compra tiene fecha de llegada.'],numbers:'Números',wastage:'Merma',quality:'Índice de calidad',wk:'Sem.',noData:'Sin datos',more13:'Ver más semanas',loadingNum:'Cargando los números. La primera vez puede tardar hasta 20 segundos.',retry:'Intentar de nuevo',
     avgT:'Promedio por semana, últimas 4 semanas',more_:'{0} más que las 4 semanas anteriores ({1})',less_:'{0} menos que las 4 semanas anteriores ({1})',moreY:'{0} más que el año pasado ({1})',lessY:'{0} menos que el año pasado ({1})',same_:'Igual que las 4 semanas anteriores',sameY:'Igual que el año pasado',arrows:'Flechas: comparado con las 4 semanas anteriores. Rojo = más errores.',units:'unidades',perK:'Errores por cada 1,000 unidades, últimas 4 semanas',total:'Total',fedex:'FedEx',regular:'Regular',week:'Semana',tapWk:'Toca una semana para ver las plantas',tapNum:'Toca un número para ver las plantas',
     allR:'Todo',noReason:'Sin motivo',none0:'No hay plantas.',prevW:'Semana anterior',nextW:'Semana siguiente',errorsW:'errores',shipped:'unidades enviadas',est:'estimado',
+    stockT:'Inventario hoy',nostock:'Plantas never-out agotadas',slow:'Plantas con 4+ semanas de inventario',ofN:'de {0}',items:'plantas',onHand:'en existencia',missing:'faltan {0}',nextTruck:'Próxima llegada: {0} unidades el {1}',noNext:'Sin pedido',weeksOf:'{0} semanas de inventario',soldWk:'se venden {0} por semana',sold0:'se vende menos de 1 por semana',freeU:'disponibles',nothingOut:'Todas las plantas never-out están disponibles.',
+    howO:['Plantas never-out = las que siempre deberíamos tener (Low Inventory Threshold 1 en GrowFlo).','Agotada = queda 20% o menos de una semana normal de ventas. Las plantas en existencia pueden estar ya vendidas a un cliente.','Faltan = se vendieron más unidades de las que tenemos.','Próxima llegada = la próxima orden de compra con esta planta, de GrowFlo.','Fuente: CT Purchasing (inventario del ERP). Números nuevos varias veces al día.'],
+    howS:['Semanas de inventario = unidades disponibles ÷ promedio de unidades vendidas por semana en las últimas 4 semanas (solo semanas en que la tuvimos).','Se cuentan: plantas de proveedores externos con inventario para 4 semanas o más.','No se cuentan: plantas de CTG, artículos que no son plantas, plantas cuyo inventario completo llegó en las últimas 2 semanas, plantas hawaianas y follaje para interiores.','Primero la cantidad más grande. Fuente: CT Purchasing (inventario del ERP).'],
     howT:'Cómo se cuenta',
     reasons:{'Died in Greenhouse':'Murió en el invernadero','Vendor Damage':'Daño del proveedor','Shipping Damage':'Daño de envío',Pests:'Plagas',QI001:'Calidad',SHD01:'Entrega incompleta',TPI01:'Daño de transporte',Di2:'Enfermedad'},
     howW:['Unidades y dólares de merma por semana, de lunes a domingo, todos los motivos. Fuente: ERP (Wastage).','Año pasado = las mismas 4 semanas un año antes.','Cada martes se agrega una semana nueva.','"Sin datos" significa que el archivo no tiene filas para esa semana. No significa cero.'],
@@ -412,7 +422,7 @@ function shared(place,title){
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function openSearch(){
   const page = (name,href,key) => ({name,href,key,small:t('page')});
-  const all = [...DEPTS.map(d => page(deptName(d[0]),'#'+encodeURIComponent(d[0]),d[0])),...['trucks',...NUMBER_PAGES].map(n => ({...page(t(n),'#Ops/'+n,n),small:deptName('Ops')})),{...page(t('routes'),'#Logistics/routes','routes'),small:deptName('Logistics')},
+  const all = [...DEPTS.map(d => page(deptName(d[0]),'#'+encodeURIComponent(d[0]),d[0])),...['trucks',...NUMBER_PAGES].map(n => ({...page(t(n),'#Ops/'+n,n),small:deptName('Ops')})),{...page(t('routes'),'#Logistics/routes','routes'),small:deptName('Logistics')},...['nostock','slow'].map(n => ({...page(t(n),'#Purchasing/'+n,n),small:deptName('Purchasing')})),
     ...(data.role === 'admin' ? [page(t('admin'),'#admin','admin')] : []),
     ...data.links.map(l => ({...l,small:t('mine')})),...data.shortcuts.map(s => ({...s,small:s.where === 'All' ? t('all') : deptName(s.where)}))];
   const list = el('div',{class:'sect',style:'margin:0','aria-live':'polite'});
@@ -457,12 +467,13 @@ function render(){
   const headline = place => el('div',{class:'headline'},el('b',{},head(place)));
   const isAdmin = data.role === 'admin', onAdmin = isAdmin && location.hash === '#admin';
   nav(onAdmin ? 'admin' : dept ? dept[0] : 'home',isAdmin);
-  const view = onAdmin ? adminView() : path[0] === 'Logistics' && path[1] === 'routes' ? routesView(path[2],path[3]) : path[0] === 'Ops' && path[1] === 'trucks' ? trucksView(path[2]) : path[0] === 'Ops' && path[1] === 'wastage' ? wastageView(path[2]) : path[0] === 'Ops' && path[1] === 'quality' ? qualityView(path[2],path[3]) : dept ? [
+  const view = onAdmin ? adminView() : path[0] === 'Logistics' && path[1] === 'routes' ? routesView(path[2],path[3]) : path[0] === 'Purchasing' && ['nostock','slow'].includes(path[1]) ? stockView(path[1]) : path[0] === 'Ops' && path[1] === 'trucks' ? trucksView(path[2]) : path[0] === 'Ops' && path[1] === 'wastage' ? wastageView(path[2]) : path[0] === 'Ops' && path[1] === 'quality' ? qualityView(path[2],path[3]) : dept ? [
     el('h1',{class:'dept'},el('span',{class:'badge'},icon(dept[0])),label(dept)),
     head(dept[0]) && headline(dept[0]),
     dept[0] === 'Ops' && trucksBlock(),
     dept[0] === 'Logistics' && routesBlock(),
-    dept[0] === 'Ops' && sect(t('numbers'),...NUMBER_PAGES.map(n => el('div',{class:'line'},el('a',{class:'tile',href:'#Ops/'+n},el('span',{class:'badge'},icon(n)),t(n),icon('go','go'))))),
+    dept[0] === 'Purchasing' && stockBlock(),
+    dept[0] === 'Ops' && sect(t('numbers'),...NUMBER_PAGES.map(n => numberTile('Ops',n))),
     shared(dept[0],t('short'))
   ] : [
     el('h1',{style:'margin-bottom:2px'},t('hi')+(data.name ? ', '+data.name : '')),
@@ -476,6 +487,8 @@ function render(){
   ['--c','--ct'].forEach(v => $app.style.removeProperty(v)); if (dept) paint($app,dept[0]);
   $app.replaceChildren(...[message && el('p',{class:'note',role:'alert'},message), good && el('p',{class:'note good',role:'status'},good), view].flat(3).filter(Boolean));
 }
+
+const numberTile = (place,n) => el('div',{class:'line'},el('a',{class:'tile',href:'#'+place+'/'+n},el('span',{class:'badge'},icon(n)),t(n),icon('go','go')));
 
 /* ---------- wastage and quality ---------- */
 const addDays = (d,n) => new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
@@ -500,8 +513,8 @@ function stat(body){
     stats[key] = r.ok ? {...r,at:Date.now()} : {error:true,at:Date.now()};
   },() => { stats[key] = {error:true,at:Date.now()}; }).then(() => {
     if (!data) return;
-    const b = $('trucks') || $('routes');   // only this block, so an open form keeps its focus
-    if (b && !/\//.test(location.hash)) b.replaceWith(b.id === 'trucks' ? trucksBlock() : routesBlock()); else if (/^#(Ops|Logistics)\//.test(location.hash)) render();
+    const blocks = {trucks:trucksBlock,routes:routesBlock,stock:stockBlock}, id = Object.keys(blocks).find($);   // only this block, so an open form keeps its focus
+    if (id && !/\//.test(location.hash)) $(id).replaceWith(blocks[id]()); else if (/^#(Ops|Logistics|Purchasing)\//.test(location.hash)) render();
   });
   return stats[key];
 }
@@ -578,6 +591,27 @@ function trucksView(day){
         ...x.items.map(i => el('div',{class:'line'},el('div',{class:'it'},el('span',{},el('b',{},i.name),el('small',{},i.size)),el('span',{},qty(i.qty),i.qty !== i.ordered && el('small',{},fmt(i.ordered)+' '+t('ordered'))))))))) : el('p',{class:'empty'},t('noTruck'))];
 }
 
+/* Stock on the Purchasing page: two numbers of today, each with its list of plants. */
+function stockBlock(){
+  const wait = waiting({action:'stock'}), box = (...kids) => { const s = sect(t('stockT'),...kids); s.id = 'stock'; return s; };
+  if (wait) return box(el('div',{style:'padding:14px'},wait));
+  const k = stat({action:'stock'}), row = (n,list,small) => el('div',{class:'line'},el('a',{class:'tile',href:'#Purchasing/'+n},el('span',{class:'badge'},icon(n)),t(n),el('span',{class:'num'},el('b',{},fmt(list.length)),small && el('small',{},small)),icon('go','go')));
+  return box(row('nostock',k.out,t('ofN').replace('{0}',fmt(k.never))),row('slow',k.slow));
+}
+function stockView(kind){
+  const top = [back('#Purchasing',deptName('Purchasing')),el('h1',{},t(kind))], wait = waiting({action:'stock'});
+  if (wait) return [...top,wait];
+  const k = stat({action:'stock'}), out = kind === 'nostock', list = out ? k.out : k.slow;
+  const side = x => out
+    ? [el('b',{},fmt(x.hand),el('small',{},' '+t('onHand'))),x.free < 0 ? el('small',{class:'bad'},t('missing').replace('{0}',fmt(-x.free))) : el('small',{},fmt(x.free)+' '+t('freeU'))]
+    : [el('b',{},fmt(x.free),el('small',{},' '+t('freeU')))];
+  const under = x => out ? (x.next ? t('nextTruck').replace('{0}',fmt(x.next.units)).replace('{1}',dayText(x.next.day,{weekday:'short',month:'short',day:'numeric'})) : t('noNext'))
+    : t('weeksOf').replace('{0}',fmt(x.weeks))+' · '+(x.sold < 1 ? t('sold0') : t('soldWk').replace('{0}',fmt(x.sold)));
+  return [...top,
+    sect([fmt(list.length)+' '+t('items'),out && el('small',{},t('ofN').replace('{0}',fmt(k.never)))],...(list.length ? list.map(x => el('div',{class:'line'},el('div',{class:'it'},
+      el('span',{},el('b',{},x.name),el('small',{},x.size),el('small',{class:out && !x.next ? 'bad' : ''},under(x))),el('span',{},side(x))))) : [el('p',{class:'empty'},t('nothingOut'))])),
+    how(t(out ? 'howO' : 'howS'))];
+}
 /* Delivery routes: 7 days on the Logistics page, one truck with its stops. */
 const clock = s => { const [h,m] = s.split(':').map(Number); return (h % 12 || 12)+':'+String(m).padStart(2,'0')+(h < 12 ? ' AM' : ' PM'); };
 const driver = d => { const m = /^(.*?)-Overnight(?:\((\d)\))?$/.exec(d); return m ? m[1]+' · '+t('overnight')+(m[2] ? ' '+t('dayN').replace('{0}',m[2]) : '') : d; };
