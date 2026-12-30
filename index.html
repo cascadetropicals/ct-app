@@ -201,6 +201,16 @@ legend{font-weight:700}
 .hint{font-size:13px;color:var(--muted);margin-top:4px}
 @media(pointer:coarse){.hint{display:none}}
 .send{width:100%;margin-top:14px}
+.pickbar{position:fixed;inset:0 0 auto;z-index:60;background:var(--ink);color:#fff;padding:env(safe-area-inset-top) 14px 0;min-height:calc(64px + env(safe-area-inset-top));display:flex;gap:8px;align-items:center}
+.pickbar b{flex:1;font-size:15px;line-height:1.2}
+.pickbar button{min-height:44px;flex:none;padding:0 14px;border-radius:999px;border:1.5px solid #fff9;background:none;color:#fff;font:600 15px var(--font);cursor:pointer}
+.pickbar .all{background:#fff;border-color:#fff;color:var(--ink)}
+.pickbar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pickbox{position:fixed;z-index:59;pointer-events:none;border:3px solid #d9730d;background:#d9730d26;border-radius:8px}
+.picking,.picking *{cursor:pointer!important}
+.about{background:var(--paper);border-radius:12px;padding:10px 12px;margin-top:10px;overflow-wrap:anywhere}
+.about small{display:block;color:var(--muted);font-size:14px}
+.about button{display:block;min-height:44px;border:0;background:none;padding:0;color:var(--brand);font:700 15px var(--font);text-decoration:underline;cursor:pointer}
 dialog .ghost{margin-top:12px}
 </style>
 </head>
@@ -225,9 +235,9 @@ dialog .ghost{margin-top:12px}
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v13
+// CT App v14
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v13';
+const VERSION = 'v14';
 const NUMBER_PAGES = ['wastage','quality'];   // under Ops
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
@@ -250,6 +260,9 @@ const T = {
   en:{why:'Why we built this app: quick access to all apps and data.',msgs:'Messages to people',msgsInfo:'Only the people you choose see the message, on their Home page. It goes away when they tap Got it or when the end date is over.',to:'To',msg:'Message',sent:'Sent messages',from:'Message from',gotIt:'Got it',readBy:'Read by',nobody:'nobody yet',sentTo:'To',msgSent:'Sent.',del:'Delete',sureDel:'Delete for everyone?',BAD_MESSAGE:'Choose at least one person and write a message (up to 1,000 characters).',menu:'Menu',lang:'Language',admin:'Admin',heads:'Headlines',headsInfo:'One headline per page. It shows through the end date (Pacific time). No end date = it stays until you change it.',
     text:'Headline',until:'Show until (optional)',clear:'Clear',saved:'Saved.',cleared:'Cleared.',on:'Showing now',onUntil:'Showing until',ended:'Ended on',off:'No headline',by:'Last change:',home:'Main page',
     ADMINS_ONLY:'Only admins can do this.',BAD_HEADLINE:'Use up to 200 characters and a valid date.',PAST:'The end date is in the past. Choose today or later.',CHANGED:'Someone else just changed this headline. This is the new one.',fb:'Give feedback',out:'Log out',close:'Close',q1:'The app is easy to use.',q2:'The app helps me do my work.',q3:'What should we improve? (optional)',
+    pickT:'Tap what your feedback is about',pickAll:'Whole page',pickShot:'Taking a screenshot…',pickAgain:'Choose something else',cancelP:'Cancel',menuP:'Menu',
+    kindQ:'What is it?',problem:'Problem',idea:'Idea',confusing:'Confusing',ph_problem:'What went wrong?',ph_idea:'What would make this better?',ph_confusing:'What was unclear?',ph_:'What happened, or what would you like?',
+    KIND:'Choose Problem, Idea or Confusing.',SHORT:'Please write a few words.',shotIn:'The screenshot is added. Tap × to leave it out.',noShot:'No screenshot this time. You can add a photo.',
     low:'Strongly disagree',high:'Strongly agree',photo:'Add photo or screenshot',hint:'You can also paste or drop a screenshot here.',named:'We see your name with your answer.',send:'Send',sending:'Sending…',thanks:'Thank you!',
     EMPTY:'Choose a number, write something or add a photo.',MAX3:'Maximum 3 photos.',BADPIC:'This image could not be read.',FULL:'Too many answers this month. Tell your manager directly.',removePic:'Remove photo',signin:'Sign in with your Google account.',hi:'Hello',
     routes:'Delivery routes',routesT:'Deliveries, next 7 days',leaves:'leaves',stops:'stops',stop1:'stop',racks:'racks',rack1:'rack',ofCap:'of {0}',overnight:'overnight',dayN:'day {0}',noDriver:'Driver not set yet',noRoute:'No deliveries in the next 7 days.',noTimes:'Stop times are not set yet. The order of the stops can still change.',openMap:'Open in Google Maps',
@@ -271,6 +284,9 @@ const T = {
   es:{why:'Por qué creamos esta app: acceso rápido a todas las apps y los datos.',msgs:'Mensajes a personas',msgsInfo:'Solo las personas que elijas ven el mensaje, en su página de inicio. Desaparece cuando tocan Entendido o cuando pasa la fecha final.',to:'Para',msg:'Mensaje',sent:'Mensajes enviados',from:'Mensaje de',gotIt:'Entendido',readBy:'Leído por',nobody:'nadie todavía',sentTo:'Para',msgSent:'Enviado.',del:'Borrar',sureDel:'¿Borrar para todos?',BAD_MESSAGE:'Elige al menos una persona y escribe un mensaje (hasta 1,000 caracteres).',menu:'Menú',lang:'Idioma',admin:'Administración',heads:'Titulares',headsInfo:'Un titular por página. Se muestra hasta el final de la fecha indicada (hora del Pacífico). Sin fecha, se queda hasta que lo cambies.',
     text:'Titular',until:'Mostrar hasta (opcional)',clear:'Borrar',saved:'Guardado.',cleared:'Borrado.',on:'Visible ahora',onUntil:'Visible hasta el',ended:'Terminó el',off:'Sin titular',by:'Último cambio:',home:'Página principal',
     ADMINS_ONLY:'Solo los administradores pueden cambiar los titulares.',BAD_HEADLINE:'Usa hasta 200 caracteres y una fecha válida.',PAST:'La fecha final ya pasó. Elige hoy o una fecha posterior.',CHANGED:'Otra persona acaba de cambiar este titular. Este es el nuevo.',fb:'Enviar comentarios',out:'Cerrar sesión',close:'Cerrar',q1:'La app es fácil de usar.',q2:'La app me ayuda a hacer mi trabajo.',q3:'¿Qué deberíamos mejorar? (opcional)',
+    pickT:'Toca sobre qué es tu comentario',pickAll:'Toda la página',pickShot:'Tomando captura de pantalla…',pickAgain:'Elegir otra cosa',cancelP:'Cancelar',menuP:'Menú',
+    kindQ:'¿Qué es?',problem:'Problema',idea:'Idea',confusing:'Confuso',ph_problem:'¿Qué salió mal?',ph_idea:'¿Cómo sería mejor?',ph_confusing:'¿Qué no quedó claro?',ph_:'¿Qué pasó o qué te gustaría?',
+    KIND:'Elige Problema, Idea o Confuso.',SHORT:'Escribe unas palabras, por favor.',shotIn:'La captura de pantalla está incluida. Toca × para quitarla.',noShot:'Esta vez no hay captura. Puedes añadir una foto.',
     low:'Muy en desacuerdo',high:'Muy de acuerdo',photo:'Añadir foto o captura de pantalla',hint:'También puedes pegar o soltar aquí una captura de pantalla.',named:'Vemos tu nombre con tu respuesta.',send:'Enviar',sending:'Enviando…',thanks:'¡Gracias!',
     EMPTY:'Elige un número, escribe algo o añade una foto.',MAX3:'Máximo 3 fotos.',BADPIC:'No se pudo leer esta imagen.',FULL:'Demasiadas respuestas este mes. Díselo directamente a tu gerente.',removePic:'Quitar foto',signin:'Entra con tu cuenta de Google.',hi:'Hola',
     routes:'Rutas de entrega',routesT:'Entregas, próximos 7 días',leaves:'sale',stops:'paradas',stop1:'parada',racks:'racks',rack1:'rack',ofCap:'de {0}',overnight:'con noche fuera',dayN:'día {0}',noDriver:'Chofer sin asignar',noRoute:'Sin entregas en los próximos 7 días.',noTimes:'Las paradas todavía no tienen hora. El orden puede cambiar.',openMap:'Abrir en Google Maps',
@@ -831,31 +847,115 @@ function question(id,text){
 }
 const top_ = text => el('div',{class:'fbtop'},el('h1',{},text),el('button',{class:'x',style:'height:44px',type:'button','aria-label':t('close'),onclick:() => box.close()},'×'));
 
-function openFeedback(auto){
-  menu(false); photos = []; sent = false; asked = auto;
+/** The form of both feedback ways. fields = its questions; read() gives {error} or what to send. */
+function feedbackForm(title,fields,text,read){
+  sent = false;
   thumbs = el('div',{class:'thumbs'}); note = el('p',{class:'note',role:'alert',hidden:'',style:'margin:12px 0 0'});
-  const text = el('textarea',{maxlength:'500','aria-label':t('q3')});
   const send = el('button',{class:'btn send',type:'submit'},t('send'));
   const form = el('form',{style:'display:block;margin:0',onsubmit:async e => {
     e.preventDefault();
-    const v = n => Number((form.querySelector(`[name=${n}]:checked`)||{}).value) || '';
-    const body = {action:'feedback',q1:v('q1'),q2:v('q2'),text:text.value.trim(),photos:photos.map(p => p.split(',')[1]),lang,version:VERSION};
-    if (!body.q1 && !body.q2 && !body.text && !photos.length) return say(t('EMPTY'));
+    const v = read(form);
+    if (v.error) return say(t(v.error));
     say(''); send.disabled = true; send.textContent = t('sending');
     let error = 'ERR';
-    try { const r = await api(body); error = r.ok ? null : r.error; } catch (x) {}
+    try { const r = await api({action:'feedback',...v,text:text.value.trim(),photos:photos.map(p => p.split(',')[1]),lang,version:VERSION}); error = r.ok ? null : r.error; } catch (x) {}
     if (error === 'SESSION_EXPIRED') { box.close(); return signOut(); }
     if (error) { send.disabled = false; send.textContent = t('send'); return say(t(error)); }
     sent = true; store.set('fbDone',Date.now()); store.set('fbCloses',null);
     box.replaceChildren(top_(t('thanks')));
-  }},question('q1',t('q1')),question('q2',t('q2')),
-    el('fieldset',{},el('legend',{},t('q3')),text),
+  }},...fields,
     el('button',{class:'btn ghost',type:'button',onclick:() => file.click()},'+ '+t('photo')),
     el('p',{class:'hint'},t('hint')),thumbs,note,send,el('p',{class:'ends'},t('named')));
-  box.replaceChildren(top_(t('fb')),form);
-  box.showModal();
+  box.replaceChildren(top_(title),form);
+  drawThumbs(); box.showModal();
 }
-$('fb').addEventListener('click',() => openFeedback(false));
+/** The monthly questions. */
+function openFeedback(){
+  menu(false); photos = []; asked = true;
+  const text = el('textarea',{maxlength:'500','aria-label':t('q3')});
+  feedbackForm(t('fb'),[question('q1',t('q1')),question('q2',t('q2')),el('fieldset',{},el('legend',{},t('q3')),text)],text,form => {
+    const v = n => Number((form.querySelector(`[name=${n}]:checked`)||{}).value) || '', q1 = v('q1'), q2 = v('q2');
+    return !q1 && !q2 && !text.value.trim() && !photos.length ? {error:'EMPTY'} : {q1,q2};
+  });
+}
+
+/* Give feedback in the menu, same way as in the CRM: tap the thing, choose what it is, write one line. The screenshot is made by itself. */
+const KINDS = ['problem','idea','confusing'];
+let picking = null, entry = null;   // picking = ends the choosing; entry = {kind,text} kept when choosing again
+const short = (s,n) => { s = String(s||'').replace(/\s+/g,' ').trim(); return s.length > n ? s.slice(0,n-1)+'…' : s; };
+const wordsOf = e => { const w = document.createTreeWalker(e,NodeFilter.SHOW_TEXT), out = []; while (w.nextNode()) out.push(w.currentNode.data); return out.join(' '); };
+const nameOf = e => short(e.getAttribute('aria-label') || e.placeholder || wordsOf(e) || e.alt,60);
+function targetOf(e){
+  let x = e.closest('a,button,input,select,textarea,summary,h1,h2,.stat,.headline,.line,.note') || e;
+  while (x.parentElement && !nameOf(x) && !x.matches('main,body')) x = x.parentElement;
+  return x.matches('main,.shell,body,html,nav,header,.bar') ? null : x;
+}
+/** Page > section > "thing", in the words on the screen. */
+function whereOf(e){
+  const h1 = document.querySelector('#app h1'), page = short(location.hash.length > 1 && h1 ? h1.textContent : t('navHome'),60), out = [page];
+  if (e && e.closest('nav,header,.sheet')) out[0] = t('menuP');
+  const s = e && e.closest('.sect'), h2 = s && s.querySelector('h2'), name = e ? nameOf(e) : '';
+  if (h2 && h2 !== e) out.push(short(wordsOf(h2),40));
+  if (name && !(e === h1)) out.push('"'+name+'"');
+  return out.join(' > ');
+}
+function startPick(){
+  menu(false); sheet(false);
+  const frame = el('div',{class:'pickbox',hidden:'','data-fbui':''}), text = el('b',{role:'status'},t('pickT'));
+  const own = e => e.target.closest && e.target.closest('[data-fbui]');
+  const show = e => {
+    if (!e) { frame.hidden = true; return; }
+    const r = e.getBoundingClientRect(); frame.hidden = false;
+    Object.assign(frame.style,{left:r.left-3+'px',top:r.top-3+'px',width:r.width+6+'px',height:r.height+6+'px'});
+  };
+  const stop = () => { off.abort(); bar.remove(); frame.remove(); document.documentElement.classList.remove('picking'); picking = null; };
+  const choose = async e => {
+    off.abort(); show(e); text.textContent = t('pickShot'); bar.querySelectorAll('button').forEach(b => b.remove());
+    const where = whereOf(e), shot = await screenshot(e);
+    if (picking !== stop) return;
+    stop(); photos = shot ? [shot] : []; openPicked(where,!!shot);
+  };
+  const cancel = () => { stop(); entry = null; };
+  const bar = el('div',{class:'pickbar','data-fbui':''},text,el('button',{class:'all',type:'button',onclick:() => choose(null)},t('pickAll')),el('button',{type:'button',onclick:cancel},t('cancelP')));
+  const off = new AbortController(), on = (n,f) => document.addEventListener(n,f,{capture:true,signal:off.signal,passive:false});
+  picking = stop;
+  document.documentElement.classList.add('picking'); document.body.append(frame,bar);
+  on('click',e => { if (own(e)) return; e.preventDefault(); e.stopPropagation(); choose(targetOf(e.target)); });
+  ['pointerdown','mousedown','mouseup','pointerup'].forEach(n => on(n,e => { if (!own(e)) { e.stopPropagation(); if (n === 'mousedown') e.preventDefault(); } }));
+  on('mouseover',e => { if (!own(e)) show(targetOf(e.target)); });
+  on('focusin',e => { if (!own(e)) show(targetOf(e.target)); });
+  on('scroll',() => show(null));
+  on('keydown',e => { if (e.key === 'Escape') { e.preventDefault(); cancel(); } });
+  bar.querySelector('.all').focus({preventScroll:true});
+}
+/** Picture of what is on the screen now, with the chosen thing outlined. null = did not work, the form opens without it. */
+let shooter = null;
+function screenshot(target){
+  shooter = shooter || new Promise((ok,no) => { const s = document.createElement('script'); s.src = 'html2canvas.min.js?v=1.4.1'; s.onload = ok; s.onerror = () => { shooter = null; no(); }; document.head.append(s); });
+  const make = async () => {
+    await shooter;
+    if (target) target.setAttribute('data-fbpick','');
+    const c = await html2canvas(document.body,{x:scrollX,y:scrollY,width:innerWidth,height:innerHeight,scale:Math.min(1.5,1400/Math.max(innerWidth,innerHeight)),logging:false,backgroundColor:'#f3f5f1',
+      ignoreElements:e => e.hasAttribute('data-fbui') || e.tagName === 'DIALOG',
+      onclone:d => { const e = d.querySelector('[data-fbpick]'); if (e) e.style.boxShadow = 'inset 0 0 0 3px #d9730d'; d.querySelectorAll('.logo img').forEach(i => i.style.visibility = 'hidden'); }});
+    let q = .75, u = c.toDataURL('image/jpeg',q);
+    while (u.length > 900000 && q > .3) { q -= .15; u = c.toDataURL('image/jpeg',q); }
+    return u;
+  };
+  return Promise.race([make().catch(() => null),new Promise(r => setTimeout(r,8000,null))]).finally(() => target && target.removeAttribute('data-fbpick'));
+}
+function openPicked(where,shot){
+  asked = false; entry = entry || {kind:'',text:''};
+  const text = el('textarea',{maxlength:'500','aria-label':t('ph_'),placeholder:t('ph_'+entry.kind),oninput:() => { entry.text = text.value; say(''); }});
+  text.value = entry.text;
+  feedbackForm(t('fb'),[
+    el('div',{class:'about'},el('b',{},where),el('button',{type:'button',onclick:() => { box.close(); startPick(); }},t('pickAgain'))),
+    el('fieldset',{},el('legend',{},t('kindQ')),el('div',{class:'scale'},KINDS.map(k => { const i = el('input',{type:'radio',name:'kind',value:k,onchange:() => { say(''); entry.kind = k; text.placeholder = t('ph_'+k); }}); i.checked = entry.kind === k; return el('label',{},i,el('span',{},t(k))); }))),
+    el('div',{style:'margin-top:12px'},text),
+    el('p',{class:'ends'},t(shot ? 'shotIn' : 'noShot'))],text,
+    () => !entry.kind ? {error:'KIND'} : text.value.trim().length < 3 ? {error:'SHORT'} : {kind:entry.kind,where});
+}
+$('fb').addEventListener('click',() => { entry = null; startPick(); });
 file.addEventListener('change',() => { addPhotos(file.files).then(() => file.value = ''); });
 const canAdd = () => box.open && !sent;
 document.addEventListener('paste',e => { if (canAdd() && e.clipboardData.files.length) { e.preventDefault(); addPhotos(e.clipboardData.files); } });
@@ -865,7 +965,7 @@ box.addEventListener('drop',e => { e.preventDefault(); if (canAdd()) addPhotos(e
 // Asks by itself after 3 days of use, then every 30 days. Closed once: again in 7 days. Closed twice: next month.
 const DAY = 864e5;
 box.addEventListener('close',() => {
-  if (sent || !asked) return;
+  if (sent || !asked) return;   // only the monthly questions count as closed
   const closes = Number(store.get('fbCloses')||0) + 1;
   store.set('fbCloses',closes > 1 ? null : closes);
   store.set('fbWait',Date.now() + (closes > 1 ? 30 : 7)*DAY);
@@ -877,8 +977,8 @@ setInterval(() => {
   if (!data || !token || shown) return;
   if (!store.get('since')) return store.set('since',now);
   if (now - store.get('since') < 3*DAY || now - Number(store.get('fbDone')||0) < 30*DAY || now < Number(store.get('fbWait')||0)) return;
-  if (performance.now() < 20000 || now - quietSince < 4000 || adding || document.hidden || box.open || $('sbox').open || !$('panel').hidden) return;
-  shown = true; openFeedback(true);
+  if (performance.now() < 20000 || now - quietSince < 4000 || adding || picking || document.hidden || box.open || $('sbox').open || !$('panel').hidden) return;
+  shown = true; openFeedback();
 },1000);
 
 addEventListener('hashchange',() => { message = good = adding = asking = ''; if (!/^#Ops\/(wastage|trucks)\/./.test(location.hash)) chip = ''; render(); scrollTo(0,0); });
