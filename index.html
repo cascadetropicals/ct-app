@@ -201,6 +201,12 @@ legend{font-weight:700}
 .hint{font-size:13px;color:var(--muted);margin-top:4px}
 @media(pointer:coarse){.hint{display:none}}
 .send{width:100%;margin-top:14px}
+.line.who{display:block;padding:12px 14px}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.who b{display:block;margin-bottom:8px;overflow-wrap:anywhere}
+.who small{font-weight:500;color:var(--muted);font-size:14px}
+.who .chips{margin:0}
+.chip:disabled{opacity:.55}
 .pickbar{position:fixed;inset:0 0 auto;z-index:60;background:var(--ink);color:#fff;padding:env(safe-area-inset-top) 14px 0;min-height:calc(64px + env(safe-area-inset-top));display:flex;gap:8px;align-items:center}
 .pickbar b{flex:1;font-size:15px;line-height:1.2}
 .pickbar button{min-height:44px;flex:none;padding:0 14px;border-radius:999px;border:1.5px solid #fff9;background:none;color:#fff;font:600 15px var(--font);cursor:pointer}
@@ -235,9 +241,9 @@ dialog .ghost{margin-top:12px}
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v14
+// CT App v15
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v14';
+const VERSION = 'v15';
 const NUMBER_PAGES = ['wastage','quality'];   // under Ops
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
@@ -260,6 +266,7 @@ const T = {
   en:{why:'Why we built this app: quick access to all apps and data.',msgs:'Messages to people',msgsInfo:'Only the people you choose see the message, on their Home page. It goes away when they tap Got it or when the end date is over.',to:'To',msg:'Message',sent:'Sent messages',from:'Message from',gotIt:'Got it',readBy:'Read by',nobody:'nobody yet',sentTo:'To',msgSent:'Sent.',del:'Delete',sureDel:'Delete for everyone?',BAD_MESSAGE:'Choose at least one person and write a message (up to 1,000 characters).',menu:'Menu',lang:'Language',admin:'Admin',heads:'Headlines',headsInfo:'One headline per page. It shows through the end date (Pacific time). No end date = it stays until you change it.',
     text:'Headline',until:'Show until (optional)',clear:'Clear',saved:'Saved.',cleared:'Cleared.',on:'Showing now',onUntil:'Showing until',ended:'Ended on',off:'No headline',by:'Last change:',home:'Main page',
     ADMINS_ONLY:'Only admins can do this.',BAD_HEADLINE:'Use up to 200 characters and a valid date.',PAST:'The end date is in the past. Choose today or later.',CHANGED:'Someone else just changed this headline. This is the new one.',fb:'Give feedback',out:'Log out',close:'Close',q1:'The app is easy to use.',q2:'The app helps me do my work.',q3:'What should we improve? (optional)',
+    whoT:'Who sees what',users:'Users',whoInfo:'Tap what each person may see. It is saved at once.',whoAdmins:'Admins see everything:',whoBroken:'The tab Department Access in the CT App sheet cannot be read. Was it renamed or a column changed? Until it is fixed, normal users see only the Home page.',whoNone:'There are no normal users yet, only admins.',whoAdd:'Add or remove people',whoAddInfo:'Opens the Google Sheet. Tick CT App for the person.',onlyHome:'sees only the Home page',money:'$ Sales and margin',moneyInfo:'$ numbers are not in the app yet.',noDept:'You have no departments yet. Ask an admin for access.',noPage:'You do not have access to this page. Ask an admin.',BAD_ACCESS:'This person is not in the list any more. Reload the page.',NO_ACCESS:'You do not have access to this page. Ask an admin.',
     pickT:'Tap what your feedback is about',pickAll:'Whole page',pickShot:'Taking a screenshot…',pickAgain:'Choose something else',cancelP:'Cancel',menuP:'Menu',
     kindQ:'What is it?',problem:'Problem',idea:'Idea',confusing:'Confusing',ph_problem:'What went wrong?',ph_idea:'What would make this better?',ph_confusing:'What was unclear?',ph_:'What happened, or what would you like?',
     KIND:'Choose Problem, Idea or Confusing.',SHORT:'Please write a few words.',shotIn:'The screenshot is added. Tap × to leave it out.',noShot:'No screenshot this time. You can add a photo.',
@@ -284,6 +291,7 @@ const T = {
   es:{why:'Por qué creamos esta app: acceso rápido a todas las apps y los datos.',msgs:'Mensajes a personas',msgsInfo:'Solo las personas que elijas ven el mensaje, en su página de inicio. Desaparece cuando tocan Entendido o cuando pasa la fecha final.',to:'Para',msg:'Mensaje',sent:'Mensajes enviados',from:'Mensaje de',gotIt:'Entendido',readBy:'Leído por',nobody:'nadie todavía',sentTo:'Para',msgSent:'Enviado.',del:'Borrar',sureDel:'¿Borrar para todos?',BAD_MESSAGE:'Elige al menos una persona y escribe un mensaje (hasta 1,000 caracteres).',menu:'Menú',lang:'Idioma',admin:'Administración',heads:'Titulares',headsInfo:'Un titular por página. Se muestra hasta el final de la fecha indicada (hora del Pacífico). Sin fecha, se queda hasta que lo cambies.',
     text:'Titular',until:'Mostrar hasta (opcional)',clear:'Borrar',saved:'Guardado.',cleared:'Borrado.',on:'Visible ahora',onUntil:'Visible hasta el',ended:'Terminó el',off:'Sin titular',by:'Último cambio:',home:'Página principal',
     ADMINS_ONLY:'Solo los administradores pueden cambiar los titulares.',BAD_HEADLINE:'Usa hasta 200 caracteres y una fecha válida.',PAST:'La fecha final ya pasó. Elige hoy o una fecha posterior.',CHANGED:'Otra persona acaba de cambiar este titular. Este es el nuevo.',fb:'Enviar comentarios',out:'Cerrar sesión',close:'Cerrar',q1:'La app es fácil de usar.',q2:'La app me ayuda a hacer mi trabajo.',q3:'¿Qué deberíamos mejorar? (opcional)',
+    whoT:'Quién ve qué',users:'Usuarios',whoInfo:'Toca lo que cada persona puede ver. Se guarda al momento.',whoAdmins:'Los administradores ven todo:',whoBroken:'No se puede leer la pestaña Department Access de la hoja CT App. ¿Se cambió el nombre o una columna? Hasta que se arregle, los usuarios normales solo ven la página de inicio.',whoNone:'Todavía no hay usuarios normales, solo administradores.',whoAdd:'Añadir o quitar personas',whoAddInfo:'Abre la hoja de Google. Marca CT App para la persona.',onlyHome:'solo ve la página de inicio',money:'$ Ventas y margen',moneyInfo:'Los números de $ todavía no están en la app.',noDept:'Todavía no tienes departamentos. Pide acceso a un administrador.',noPage:'No tienes acceso a esta página. Pídelo a un administrador.',BAD_ACCESS:'Esta persona ya no está en la lista. Recarga la página.',NO_ACCESS:'No tienes acceso a esta página. Pídelo a un administrador.',
     pickT:'Toca sobre qué es tu comentario',pickAll:'Toda la página',pickShot:'Tomando captura de pantalla…',pickAgain:'Elegir otra cosa',cancelP:'Cancelar',menuP:'Menú',
     kindQ:'¿Qué es?',problem:'Problema',idea:'Idea',confusing:'Confuso',ph_problem:'¿Qué salió mal?',ph_idea:'¿Cómo sería mejor?',ph_confusing:'¿Qué no quedó claro?',ph_:'¿Qué pasó o qué te gustaría?',
     KIND:'Elige Problema, Idea o Confuso.',SHORT:'Escribe unas palabras, por favor.',shotIn:'La captura de pantalla está incluida. Toca × para quitarla.',noShot:'Esta vez no hay captura. Puedes añadir una foto.',
@@ -382,6 +390,9 @@ function signInView(){
 }
 
 /* ---------- shortcuts: everyone adds their own, admins also for everyone ---------- */
+/** Admins see every department, others only the ones ticked for them. The script checks it again. */
+const canSee = d => data.role === 'admin' || (data.depts || []).includes(d);
+const myDepts = () => DEPTS.filter(d => canSee(d[0]));
 const deptName = p => { const d = DEPTS.find(d => d[0] === p); return d ? d[lang === 'es' ? 1 : 0] : p; };
 const seenBy = p => p === 'me' ? t('me') : p === 'All' ? t('everyone') : t('onPage').replace('{0}',deptName(p));
 
@@ -438,7 +449,8 @@ function shared(place,title){
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function openSearch(){
   const page = (name,href,key) => ({name,href,key,small:t('page')});
-  const all = [...DEPTS.map(d => page(deptName(d[0]),'#'+encodeURIComponent(d[0]),d[0])),...['trucks',...NUMBER_PAGES].map(n => ({...page(t(n),'#Ops/'+n,n),small:deptName('Ops')})),{...page(t('routes'),'#Logistics/routes','routes'),small:deptName('Logistics')},...['nostock','slow'].map(n => ({...page(t(n),'#Purchasing/'+n,n),small:deptName('Purchasing')})),
+  const all = [...myDepts().map(d => page(deptName(d[0]),'#'+encodeURIComponent(d[0]),d[0])),
+    ...[['Ops','trucks'],...NUMBER_PAGES.map(n => ['Ops',n]),['Logistics','routes'],['Purchasing','nostock'],['Purchasing','slow']].filter(x => canSee(x[0])).map(([d,n]) => ({...page(t(n),'#'+d+'/'+n,n),small:deptName(d)})),
     ...(data.role === 'admin' ? [page(t('admin'),'#admin','admin')] : []),
     ...data.links.map(l => ({...l,small:t('mine')})),...data.shortcuts.map(s => ({...s,small:s.where === 'All' ? t('all') : deptName(s.where)}))];
   const list = el('div',{class:'sect',style:'margin:0','aria-live':'polite'});
@@ -482,8 +494,8 @@ function render(){
   const head = place => data.headlines[place];
   const headline = place => el('div',{class:'headline'},el('b',{},head(place)));
   const isAdmin = data.role === 'admin', onAdmin = isAdmin && location.hash === '#admin';
-  nav(onAdmin ? 'admin' : dept ? dept[0] : 'home',isAdmin);
-  const view = onAdmin ? adminView() : path[0] === 'Logistics' && path[1] === 'routes' ? routesView(path[2],path[3]) : path[0] === 'Purchasing' && ['nostock','slow'].includes(path[1]) ? stockView(path[1]) : path[0] === 'Ops' && path[1] === 'trucks' ? trucksView(path[2]) : path[0] === 'Ops' && path[1] === 'wastage' ? wastageView(path[2]) : path[0] === 'Ops' && path[1] === 'quality' ? qualityView(path[2],path[3]) : dept ? [
+  nav(onAdmin ? 'admin' : dept && canSee(dept[0]) ? dept[0] : 'home',isAdmin);
+  const view = onAdmin ? adminView() : dept && !canSee(dept[0]) ? [back('#',t('navHome')),el('p',{class:'note'},t('noPage'))] : path[0] === 'Logistics' && path[1] === 'routes' ? routesView(path[2],path[3]) : path[0] === 'Purchasing' && ['nostock','slow'].includes(path[1]) ? stockView(path[1]) : path[0] === 'Ops' && path[1] === 'trucks' ? trucksView(path[2]) : path[0] === 'Ops' && path[1] === 'wastage' ? wastageView(path[2]) : path[0] === 'Ops' && path[1] === 'quality' ? qualityView(path[2],path[3]) : dept ? [
     el('h1',{class:'dept'},el('span',{class:'badge'},icon(dept[0])),label(dept)),
     head(dept[0]) && headline(dept[0]),
     dept[0] === 'Ops' && trucksBlock(),
@@ -496,11 +508,11 @@ function render(){
     el('p',{class:'empty',style:'margin-bottom:14px'},t('why')),
     (data.messages || []).map(message_),
     head('All') && headline('All'),
-    sect(t('depts'),el('div',{class:'depts'},DEPTS.map(d => paint(el('a',{class:'tile',href:'#'+encodeURIComponent(d[0])},el('span',{class:'badge'},icon(d[0])),label(d)),d[0])))),
+    !myDepts().length ? el('p',{class:'headline'},t('noDept')) : sect(t('depts'),el('div',{class:'depts'},myDepts().map(d => paint(el('a',{class:'tile',href:'#'+encodeURIComponent(d[0])},el('span',{class:'badge'},icon(d[0])),label(d)),d[0])))),
     myLinks(),
     shared('All',t('all'))
   ];
-  ['--c','--ct'].forEach(v => $app.style.removeProperty(v)); if (dept) paint($app,dept[0]);
+  ['--c','--ct'].forEach(v => $app.style.removeProperty(v)); if (dept && canSee(dept[0])) paint($app,dept[0]);
   $app.replaceChildren(...[message && el('p',{class:'note',role:'alert'},message), good && el('p',{class:'note good',role:'status'},good), view].flat(3).filter(Boolean));
 }
 
@@ -715,13 +727,13 @@ function itemsView(kind,week,who){
       el('span',{},qty(x.qty),el('small',{},usd(x.amount)))))) : [el('p',{class:'empty'},t('none0'))]))];
 }
 
-const TABS = ['home','Ops','Purchasing','Logistics'];   // on phones; the others are under More
 function nav(now,isAdmin){
-  const items = [['home',t('navHome'),'#'],...DEPTS.map(d => [d[0],d[lang === 'es' ? 1 : 0],'#'+encodeURIComponent(d[0])]),...(isAdmin ? [['admin',t('admin'),'#admin']] : [])];
+  const TABS = ['home',...myDepts().slice(0,3).map(d => d[0])];   // on phones; the others are under More
+  const items = [['home',t('navHome'),'#'],...myDepts().map(d => [d[0],d[lang === 'es' ? 1 : 0],'#'+encodeURIComponent(d[0])]),...(isAdmin ? [['admin',t('admin'),'#admin']] : [])];
   const link = (i,cls) => { const a = el('a',{class:cls,href:i[2]},icon(i[0]),i[1]); if (i[0] === now) a.setAttribute('aria-current','page'); return paint(a,i[0]); };
   const more = el('button',{class:'tab more',type:'button','aria-expanded':'false','aria-controls':'sheet',onclick:() => sheet($('sheet').hidden)},icon('more'),t('more'));
   if (!TABS.includes(now)) more.setAttribute('aria-current','page');
-  $('nav').replaceChildren(...items.map(i => link(i,'tab'+(TABS.includes(i[0]) ? '' : ' rest'))),more);
+  $('nav').replaceChildren(...items.map(i => link(i,'tab'+(TABS.includes(i[0]) ? '' : ' rest'))),items.length > TABS.length ? more : '');
   $('sheet').replaceChildren(...items.filter(i => !TABS.includes(i[0])).map(i => link(i,'')));
   $('nav').hidden = false; $('shell').classList.add('on'); sheet(false);
 }
@@ -802,8 +814,31 @@ function msgCard(){
       }},'×')))) : null);
   return {card,info};
 }
+/* Admin: which departments each person sees. One tap = one tick, saved at once. */
+function whoCard(){
+  const name = e => ((data.people || []).find(p => p.email === e) || {}).name || e, all = Object.keys(data.access || {}).sort((a,b) => name(a) < name(b) ? -1 : 1);
+  const users = all.filter(e => data.access[e] !== 'admin'), admins = all.filter(e => data.access[e] === 'admin');
+  const msg = el('p',{class:'note',role:'status',hidden:'',style:'margin:12px 14px'});
+  const row = e => {
+    const mine = data.access[e], state = el('small',{},mine.some(d => DEPTS.some(x => x[0] === d)) ? '' : ' · '+t('onlyHome'));
+    const chip = k => el('button',{class:'chip',type:'button','aria-pressed':String(mine.includes(k)),onclick:async () => {
+      const on = !mine.includes(k); let r = null;
+      box_.querySelectorAll('.chip').forEach(b => b.disabled = true); msg.hidden = true;
+      try { r = await api({action:'setAccess',email:e,dept:k,on}); } catch (x) {}
+      if (r && r.error === 'SESSION_EXPIRED') return signOut();
+      if (r && r.ok) Object.assign(data,r); else { msg.textContent = t(r ? r.error : 'ERR'); msg.hidden = false; }
+      const next = row(e); box_.replaceWith(next); const b = next.querySelectorAll('.chip')[data.accessKeys.indexOf(k)]; if (b) b.focus({preventScroll:true});
+    }},(mine.includes(k) ? '✓ ' : '')+(DEPTS.some(d => d[0] === k) ? deptName(k) : t('money')));
+    const box_ = el('div',{class:'line who',title:e},el('b',{},name(e),state),el('div',{class:'chips'},data.accessKeys.map(chip)));
+    return box_;
+  };
+  if (data.accessBroken) return el('p',{class:'note'},t('whoBroken'));
+  return sect(t('users'),msg,...(users.length ? users.map(row) : [el('p',{class:'empty'},t('whoNone'))]),
+    el('div',{class:'foot'},el('p',{class:'empty',style:'padding:0 0 10px'},t('whoAdmins')+' '+admins.map(name).join(', ')+'.'),
+      el('a',{class:'btn ghost',href:/^https:/.test(data.accountsUrl) ? data.accountsUrl : '#',target:'_blank',rel:'noopener'},t('whoAdd')),el('p',{class:'ends',style:'display:block;margin-top:8px'},t('whoAddInfo')),el('p',{class:'ends',style:'display:block'},t('moneyInfo'))));
+}
 function adminView(){
-  return [el('h1',{},t('msgs')),el('p',{class:'empty',style:'margin-bottom:14px'},t('msgsInfo')),msgCard().card,el('h1',{style:'margin-top:26px'},t('heads')),el('p',{class:'empty',style:'margin-bottom:14px'},t('headsInfo')),
+  return [el('h1',{},t('whoT')),el('p',{class:'empty',style:'margin-bottom:14px'},t('whoInfo')),whoCard(),el('h1',{style:'margin-top:26px'},t('msgs')),el('p',{class:'empty',style:'margin-bottom:14px'},t('msgsInfo')),msgCard().card,el('h1',{style:'margin-top:26px'},t('heads')),el('p',{class:'empty',style:'margin-bottom:14px'},t('headsInfo')),
     [...MAIN,...DEPTS.map(d => [d[0],...d])].map(d => headCard(d[0],d[lang === 'es' ? 2 : 1]).card)];
 }
 $('adm').addEventListener('click',() => { menu(false); location.hash = 'admin'; });
