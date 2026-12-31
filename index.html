@@ -83,6 +83,9 @@ h1.dept{display:flex;align-items:center;gap:10px}
 .headline b{white-space:pre-wrap;display:block;font:700 20px/1.25 var(--display);overflow-wrap:anywhere}
 .x{flex:0 0 48px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
 .x:hover{background:var(--tint)}
+.x .icon{width:20px;height:20px;display:block;margin:auto}
+.x.pen{flex-basis:44px}
+.line>form.add{flex:1;min-width:0;padding:14px;background:var(--paper)}
 .btn{min-height:48px;border:1.5px solid var(--brand);border-radius:12px;background:var(--brand);color:#fff;font:700 15px var(--font);padding:0 18px;cursor:pointer}
 .btn:disabled{opacity:.6}
 .ghost,.row .btn.plain{background:var(--card);color:var(--ink);border-color:var(--line)}
@@ -126,8 +129,6 @@ textarea{min-height:84px;padding:10px 12px;margin-top:8px;resize:vertical}
 .stopline .time{color:var(--c);font-weight:700}
 .stopline{grid-template-columns:40px minmax(0,1fr) auto!important;color:var(--ink);text-decoration:none}
 a.stopline:hover{background:var(--tint)}
-.ctg{background:#e9f1dc}
-.two2{grid-template-columns:minmax(0,1fr) auto!important}
 .from{font-size:15px;font-weight:600;line-height:1.25}
 .from>span{display:block}
 .from>span+span{margin-top:6px}
@@ -152,7 +153,9 @@ b small,.two b small{display:inline!important;font:600 14px var(--font);color:va
 .tile .num small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
 .tile .num+.go{margin-left:0}
 .stat .trend{justify-content:center;margin-top:4px;font-weight:700}
-.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-8px 0 2px -6px;padding-right:10px;color:var(--brand);font-weight:700;text-decoration:none}
+@media (min-width:900px){.shell>main{align-self:stretch}}
+.backbar{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:2;background:var(--paper);margin:-8px -14px 2px;padding:0 8px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding-right:10px;color:var(--brand);font-weight:700;text-decoration:none}
 .wk{flex:1;min-width:0;display:grid;grid-template-columns:104px minmax(0,1fr) 108px;align-items:center;gap:10px;min-height:56px;padding:6px 14px;color:var(--ink);text-decoration:none}
 a.wk:hover,.q a:hover{background:var(--tint)}
 .wk b,.q b{display:block;font-weight:700}
@@ -287,9 +290,9 @@ dialog .ghost{margin-top:12px}
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v18
+// CT App v22
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v18';
+const VERSION = 'v22';
 const NUMBER_PAGES = ['wastage','quality'];   // under Ops
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
@@ -301,6 +304,7 @@ const COLORS = {Ops:['#145c47','#dfeee8'],Purchasing:['#8a5300','#fbeed3'],Logis
   Lean:['#6241a8','#ebe5f8'],'Facility maintenance':['#0f6b78','#dcf0f2'],CTG:['#4c6a22','#e9f1dc']};
 const paint = (n,where) => { const c = COLORS[where]; if (c) { n.style.setProperty('--c',c[0]); n.style.setProperty('--ct',c[1]); } return n; };
 const ICONS = {
+  pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
   plus:'M12 5v14M5 12h14',home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',Lean:'M4 18l6-6 4 4 6-8M15 8h5v5',Sales:'M4 4h2l2.4 11h9.8L20 7H7M9 20h.01M17 20h.01',
   Ops:'M9 4h6v3H9zM9 5H5v16h14V5h-4M8.5 13l2.5 2.5 4.5-4.5',Purchasing:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',
   Logistics:'M2 6h12v10H2zM14 10h4l4 3v3h-8zM6.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM17.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z',
@@ -322,7 +326,7 @@ const T = {
     lpClose:'Before it is completed',lpCloseInfo:'Answer these questions, then move the project to Completed Projects.',lpClosed:'Closing questions',lpFold:'Is the project finished? Answer a few closing questions and move it to Completed Projects.',lpStart:'Finish this project',lpYes:'Yes',lpNo:'No',
     lpCQ:{results:'Did this project deliver the results that were expected?',resultsNote:'Please explain why not',present:'Will this project be shared as a presentation?',presentDate:'Presentation date',docs:'Has documentation been created or updated to reflect this change in Notion?',docsLink:'Link to the Notion documentation',told:'Has everyone who is impacted by this process been communicated to directly about the change?',keeper:'Who will own maintaining this process going forward?'},
     lpSaveA:'Save answers',lpFinish:'Move to Completed Projects',lpOkDone:'Well done! The project is completed.',lpAddDate:'Add another date',lpAdd:'Add',MUST_YES:'These answers must be Yes before the project can be completed.',lpMust:'This must be Yes to complete the project.',lpLink:'Please add the link. It starts with https://',NOTE:'Please write a note, so the owner knows what to change.',CHANGED:'Someone else changed this project after you opened it. Here is the newest version, please check it and try again.',lpClash:'Someone else changed this project after you opened it. Copy your text if you need it, then tap Discard my changes to see the newest version.',MANAGER_ONLY:'Only managers can do this.',TOO_MANY_MILES:'This project has 50 milestones already.',PAST:'This date is in the past.',BAD_PROJECT:'This project was moved or removed. Please reload the page.',
-    lpPropose:'Propose Project',lpCurrent:'Current Projects',lpPending:'Pending Projects',lpFuture:'Future Projects',lpCompleted:'Completed Projects',lpNone:'No projects here.',lpWaiting:'Waiting for approval',lpChanges:'Changes requested',lpOwner:'Owner',lpManager:'Manager',lpMiles:'{0} of {1} milestones',lpNoMiles:'No milestones yet',lpDue:'Due {0}',lpLate:'Past due {0}',lpDone:'Completed {0}',lpGoBack:'Project',lpDuePast:'The completion date is in the past. Please tap Edit proposal and choose a new date first.',lpIncomplete:'Some fields of the proposal are empty. Please tap Edit proposal first.',lpGone:'This project was not found. It may have been removed.',
+    lpPropose:'Propose Project',lpCurrent:'Current Projects',lpPending:'Pending Projects',lpFuture:'Future Projects',lpCompleted:'Completed Projects',lpNone:'No projects here.',lpWaiting:'Waiting for approval',lpChanges:'Changes requested',lpOwner:'Owner',lpManager:'Manager',lpMiles:'{0} of {1} milestones',lpNoMiles:'No milestones yet',lpDue:'Due {0}',lpLate:'Past due {0}',lpDone:'Completed {0}',lpGoBack:'Project',lpMail:{sent:'{0} gets an email.',none:'No email was sent, because {0} has no email address in the app yet. Please tell {0} yourself.',failed:'The email to {0} could not be sent. Please tell {0} yourself.'},lpDuePast:'The completion date is in the past. Please tap Edit proposal and choose a new date first.',lpIncomplete:'Some fields of the proposal are empty. Please tap Edit proposal first.',lpGone:'This project was not found. It may have been removed.',
     lpF:{process:'Process',driver:'Primary driver',why:'What & why',result:'LEAN result',people:'Who is involved',ownerTime:'Owner time',otherTime:'Contributor time',due:'Completion date',needs:'Requires'},lpProposal:'Proposal',lpMilestones:'Milestones',lpNotes:'Notes on status',
     whoT:'Who sees what',users:'Users',whoInfo:'Tap what each person may see. It is saved at once.',whoAdmins:'Admins see everything:',whoBroken:'The tab Department Access in the CT App sheet cannot be read. Was it renamed or a column changed? Until it is fixed, normal users see only the Home page.',whoNone:'There are no normal users yet, only admins.',whoAdd:'Add or remove people',whoAddInfo:'Opens the Google Sheet. Tick CT App for the person.',onlyHome:'sees only the Home page',money:'$ Sales and margin',moneyInfo:'$ numbers are not in the app yet.',noDept:'You have no departments yet. Ask an admin for access.',noPage:'You do not have access to this page. Ask an admin.',BAD_ACCESS:'This person is not in the list any more. Reload the page.',NO_ACCESS:'You do not have access to this page. Ask an admin.',
     pickT:'Tap what your feedback is about',pickAll:'Whole page',pickShot:'Taking a screenshot…',pickAgain:'Choose something else',cancelP:'Cancel',menuP:'Menu',
@@ -331,8 +335,8 @@ const T = {
     low:'Strongly disagree',high:'Strongly agree',photo:'Add photo or screenshot',hint:'You can also paste or drop a screenshot here.',named:'We see your name with your answer.',send:'Send',sending:'Sending…',thanks:'Thank you!',
     EMPTY:'Choose a number, write something or add a photo.',MAX3:'Maximum 3 photos.',BADPIC:'This image could not be read.',FULL:'Too many answers this month. Tell your manager directly.',removePic:'Remove photo',signin:'Sign in with your Google account.',hi:'Hello',
     routes:'Delivery routes',routesT:'Deliveries, next 7 days',leaves:'leaves',stops:'stops',stop1:'stop',racks:'racks',rack1:'rack',ofCap:'of {0}',overnight:'overnight',dayN:'day {0}',noDriver:'Driver not set yet',noRoute:'No deliveries in the next 7 days.',noTimes:'Stop times are not set yet. The order of the stops can still change.',openMap:'Open in Google Maps',
-    howR:['Source: planned shipments, straight from GrowFlo. Last export: {0} (Pacific). New numbers every 30 minutes from 6:00 to 15:30.','Driver, start time and stop times appear once the route is finished in GrowFlo.','Racks = racks on the truck of all racks that fit.','Our own trucks only: no FedEx, no pick-ups, no orders without a delivery day.','Delivery notes and signatures are in the CT Delivery App.'],trucks:'Incoming trucks',trucksT:'Incoming trucks, next 7 days',today:'Today',nextCtg:'Next CTG order',noCtg:'The next CTG order is not in the ERP yet.',received:'received',ordered:'ordered',orders:'orders',order1:'order',tapVendor:'Tap a vendor to see the plants',noTruck:'No trucks in the next 7 days.',vendors:'vendors',origins:{FL:'Florida',CA:'California',HI:'Hawaii',WA:'Washington',OR:'Oregon',BC:'British Columbia',CTG:'CTG'},
-    howK:['Source: purchase orders, straight from GrowFlo. Last export: {0} (Pacific). New numbers at 7:00, 10:00, 13:00, 16:00, 20:00 and 23:00.','Units = ordered. Once an order is received, the units received. An order never shows as received before its day, even if the ERP says so.','CT Grow orders show on their day, but not as the next CTG order.','If a manager moves a truck to another day in Plan del Día, it moves here too.','A truck only shows once its purchase order has an arrival date.'],numbers:'Numbers',wastage:'Wastage',quality:'Quality ratio',wk:'Wk',noData:'No data',more13:'Show more weeks',loadingNum:'Loading the numbers. The first time can take up to 20 seconds.',retry:'Try again',
+    howR:['Source: planned shipments, straight from GrowFlo. Last export: {0} (Pacific). New numbers every 30 minutes from 6:00 to 15:30.','Driver, start time and stop times appear once the route is finished in GrowFlo.','Racks = racks on the truck of all racks that fit.','Our own trucks only: no FedEx, no pick-ups, no orders without a delivery day.','Delivery notes and signatures are in the CT Delivery App.'],trucks:'Incoming trucks',trucksT:'Incoming trucks, next 7 days',today:'Today',received:'received',ordered:'ordered',orders:'orders',order1:'order',tapVendor:'Tap a vendor to see the plants',noTruck:'No trucks in the next 7 days.',vendors:'vendors',origins:{FL:'Florida',CA:'California',HI:'Hawaii',WA:'Washington',OR:'Oregon',BC:'British Columbia',CTG:'CTG'},
+    howK:['Source: purchase orders, straight from GrowFlo. Last export: {0} (Pacific). New numbers at 7:00, 10:00, 13:00, 16:00, 20:00 and 23:00.','Units = ordered. Once an order is received, the units received. An order never shows as received before its day, even if the ERP says so.','If a manager moves a truck to another day in Plan del Día, it moves here too.','A truck only shows once its purchase order has an arrival date.'],numbers:'Numbers',wastage:'Wastage',quality:'Quality ratio',wk:'Wk',noData:'No data',more13:'Show more weeks',loadingNum:'Loading the numbers. The first time can take up to 20 seconds.',retry:'Try again',
     avgT:'Average per week, last 4 weeks',more_:'{0} more than the 4 weeks before ({1})',less_:'{0} less than the 4 weeks before ({1})',moreY:'{0} more than last year ({1})',lessY:'{0} less than last year ({1})',same_:'Same as the 4 weeks before',sameY:'Same as last year',arrows:'Arrows: compared with the 4 weeks before. Red = more errors.',units:'units',perK:'Errors per 1,000 units, last 4 weeks',total:'Total',fedex:'FedEx',regular:'Regular',week:'Week',tapWk:'Tap a week to see the items',tapNum:'Tap a number to see the items',
     allR:'All',noReason:'No reason',none0:'No items.',prevW:'Previous week',nextW:'Next week',errorsW:'errors',shipped:'units shipped',est:'estimate',
     stockT:'Stock today',nostock:'Never-out items out of stock',slow:'Items with 4+ weeks of stock',ofN:'of {0}',items:'items',onHand:'on hand',missing:'{0} short',nextTruck:'Next: {0} units on {1}',noNext:'Nothing on order',weeksOf:'{0} weeks of stock',soldWk:'sells {0} per week',sold0:'sells less than 1 per week',freeU:'available',nothingOut:'All never-out items are in stock.',
@@ -344,7 +348,7 @@ const T = {
     howQ:['Errors ÷ units shipped × 1,000. Lower is better.','Errors = credited units for quality (QI001), short delivered (SHD01), transport damage (TPI01) and disease (Di2). Source: ERP (Credits).','Units shipped = delivery and pick-up, without walk-ins and stickers. They are saved every Saturday night and are about 4% lower than in CT KPI, so the ratio here is slightly higher than in CT Leadership.','FedEx and Regular (≈) are estimates: there is no exact count of FedEx units for past weeks. A single week can be up to 22% off, the long trend is good.','FedEx = customers whose delivery region is FedEx today.','Red = FedEx is at least twice as high as Regular.'],
     navHome:'Home',more:'More',mine:'My shortcuts',onlyYou:'Only you see these.',add:'Add my shortcut',addAll:'Add shortcut for everyone',name:'Name (optional)',url:'Paste the link',who:'Who sees it?',me:'Only me',everyone:'Everyone: main page',onPage:'Everyone: {0}',added:'Added.',cancel:'Cancel',sure:'Remove for everyone?',search:'Search',searchPh:'Search apps, links and pages',noHit:'Nothing found.',page:'Page',save:'Save',
     depts:'Departments',short:'Shortcuts',none:'No shortcuts yet.',back:'All departments',loading:'Loading…',all:'For everyone',remove:'Remove',
-    NOT_ALLOWED:'This Google account is not allowed to use the app. Ask your manager to add it.',BAD_LINK:'This is not a full link. Copy it from the address bar, it starts with https://',
+    NOT_ALLOWED:'This Google account is not allowed to use the app. Ask your manager to add it.',GONE:'This shortcut is not there anymore. Please reload the page.',EXISTS:'This link is already on that page.',editS:'Edit',saved:'Saved:',BAD_LINK:'This is not a full link. Copy it from the address bar, it starts with https://',
     TOO_MANY:'You have reached 30 shortcuts.',ERR:'No connection. Try again.'},
   es:{why:'Por qué creamos esta app: acceso rápido a todas las apps y los datos.',msgs:'Mensajes a personas',msgsInfo:'Solo las personas que elijas ven el mensaje, en su página de inicio. Desaparece cuando tocan Entendido o cuando pasa la fecha final.',to:'Para',msg:'Mensaje',sent:'Mensajes enviados',from:'Mensaje de',gotIt:'Entendido',readBy:'Leído por',nobody:'nadie todavía',sentTo:'Para',msgSent:'Enviado.',del:'Borrar',sureDel:'¿Borrar para todos?',BAD_MESSAGE:'Elige al menos una persona y escribe un mensaje (hasta 1,000 caracteres).',menu:'Menú',lang:'Idioma',admin:'Administración',heads:'Titulares',headsInfo:'Un titular por página. Se muestra hasta el final de la fecha indicada (hora del Pacífico). Sin fecha, se queda hasta que lo cambies.',
     text:'Titular',until:'Mostrar hasta (opcional)',clear:'Borrar',saved:'Guardado.',cleared:'Borrado.',on:'Visible ahora',onUntil:'Visible hasta el',ended:'Terminó el',off:'Sin titular',by:'Último cambio:',home:'Página principal',
@@ -359,7 +363,7 @@ const T = {
     lpClose:'Antes de completarlo',lpCloseInfo:'Contesta estas preguntas y después mueve el proyecto a Proyectos completados.',lpClosed:'Preguntas de cierre',lpFold:'¿Está terminado el proyecto? Contesta unas preguntas de cierre y muévelo a Proyectos completados.',lpStart:'Terminar este proyecto',lpYes:'Sí',lpNo:'No',
     lpCQ:{results:'¿El proyecto dio los resultados esperados?',resultsNote:'Explica por qué no',present:'¿Se va a compartir el proyecto en una presentación?',presentDate:'Fecha de la presentación',docs:'¿Se creó o actualizó la documentación de este cambio en Notion?',docsLink:'Enlace a la documentación en Notion',told:'¿Se informó directamente a todas las personas afectadas por este cambio?',keeper:'¿Quién se encargará de mantener este proceso?'},
     lpSaveA:'Guardar respuestas',lpFinish:'Mover a Proyectos completados',lpOkDone:'¡Bien hecho! El proyecto está completado.',lpAddDate:'Agregar otra fecha',lpAdd:'Agregar',MUST_YES:'Estas respuestas deben ser Sí para poder completar el proyecto.',lpMust:'Debe ser Sí para completar el proyecto.',lpLink:'Agrega el enlace. Empieza con https://',NOTE:'Escribe una nota para que el responsable sepa qué cambiar.',CHANGED:'Otra persona cambió este proyecto después de que lo abriste. Esta es la versión más reciente; revísala e inténtalo de nuevo.',lpClash:'Otra persona cambió este proyecto después de que lo abriste. Copia tu texto si lo necesitas y toca Descartar mis cambios para ver la versión más reciente.',MANAGER_ONLY:'Solo los gerentes pueden hacer esto.',TOO_MANY_MILES:'Este proyecto ya tiene 50 etapas.',PAST:'Esta fecha ya pasó.',BAD_PROJECT:'Este proyecto se movió o se eliminó. Vuelve a cargar la página.',
-    lpPropose:'Proponer proyecto',lpCurrent:'Proyectos actuales',lpPending:'Proyectos pendientes',lpFuture:'Proyectos futuros',lpCompleted:'Proyectos completados',lpNone:'No hay proyectos aquí.',lpWaiting:'Esperando aprobación',lpChanges:'Se pidieron cambios',lpOwner:'Responsable',lpManager:'Gerente',lpMiles:'{0} de {1} etapas',lpNoMiles:'Todavía sin etapas',lpDue:'Fecha: {0}',lpLate:'Atrasado: {0}',lpDone:'Completado: {0}',lpGoBack:'Proyecto',lpDuePast:'La fecha de finalización ya pasó. Toca Editar propuesta y elige primero una fecha nueva.',lpIncomplete:'Faltan datos en la propuesta. Toca primero Editar propuesta.',lpGone:'No se encontró este proyecto. Es posible que se haya eliminado.',
+    lpPropose:'Proponer proyecto',lpCurrent:'Proyectos actuales',lpPending:'Proyectos pendientes',lpFuture:'Proyectos futuros',lpCompleted:'Proyectos completados',lpNone:'No hay proyectos aquí.',lpWaiting:'Esperando aprobación',lpChanges:'Se pidieron cambios',lpOwner:'Responsable',lpManager:'Gerente',lpMiles:'{0} de {1} etapas',lpNoMiles:'Todavía sin etapas',lpDue:'Fecha: {0}',lpLate:'Atrasado: {0}',lpDone:'Completado: {0}',lpGoBack:'Proyecto',lpMail:{sent:'{0} recibe un correo.',none:'No se envió ningún correo porque {0} todavía no tiene un correo en la app. Avísale tú.',failed:'No se pudo enviar el correo a {0}. Avísale tú.'},lpDuePast:'La fecha de finalización ya pasó. Toca Editar propuesta y elige primero una fecha nueva.',lpIncomplete:'Faltan datos en la propuesta. Toca primero Editar propuesta.',lpGone:'No se encontró este proyecto. Es posible que se haya eliminado.',
     lpF:{process:'Proceso',driver:'Motivo principal',why:'Qué y por qué',result:'Resultado LEAN',people:'Quién participa',ownerTime:'Tiempo del responsable',otherTime:'Tiempo de los demás',due:'Fecha de finalización',needs:'Requiere'},lpProposal:'Propuesta',lpMilestones:'Etapas',lpNotes:'Notas sobre el estado',
     whoT:'Quién ve qué',users:'Usuarios',whoInfo:'Toca lo que cada persona puede ver. Se guarda al momento.',whoAdmins:'Los administradores ven todo:',whoBroken:'No se puede leer la pestaña Department Access de la hoja CT App. ¿Se cambió el nombre o una columna? Hasta que se arregle, los usuarios normales solo ven la página de inicio.',whoNone:'Todavía no hay usuarios normales, solo administradores.',whoAdd:'Añadir o quitar personas',whoAddInfo:'Abre la hoja de Google. Marca CT App para la persona.',onlyHome:'solo ve la página de inicio',money:'$ Ventas y margen',moneyInfo:'Los números de $ todavía no están en la app.',noDept:'Todavía no tienes departamentos. Pide acceso a un administrador.',noPage:'No tienes acceso a esta página. Pídelo a un administrador.',BAD_ACCESS:'Esta persona ya no está en la lista. Recarga la página.',NO_ACCESS:'No tienes acceso a esta página. Pídelo a un administrador.',
     pickT:'Toca sobre qué es tu comentario',pickAll:'Toda la página',pickShot:'Tomando captura de pantalla…',pickAgain:'Elegir otra cosa',cancelP:'Cancelar',menuP:'Menú',
@@ -368,8 +372,8 @@ const T = {
     low:'Muy en desacuerdo',high:'Muy de acuerdo',photo:'Añadir foto o captura de pantalla',hint:'También puedes pegar o soltar aquí una captura de pantalla.',named:'Vemos tu nombre con tu respuesta.',send:'Enviar',sending:'Enviando…',thanks:'¡Gracias!',
     EMPTY:'Elige un número, escribe algo o añade una foto.',MAX3:'Máximo 3 fotos.',BADPIC:'No se pudo leer esta imagen.',FULL:'Demasiadas respuestas este mes. Díselo directamente a tu gerente.',removePic:'Quitar foto',signin:'Entra con tu cuenta de Google.',hi:'Hola',
     routes:'Rutas de entrega',routesT:'Entregas, próximos 7 días',leaves:'sale',stops:'paradas',stop1:'parada',racks:'racks',rack1:'rack',ofCap:'de {0}',overnight:'con noche fuera',dayN:'día {0}',noDriver:'Chofer sin asignar',noRoute:'Sin entregas en los próximos 7 días.',noTimes:'Las paradas todavía no tienen hora. El orden puede cambiar.',openMap:'Abrir en Google Maps',
-    howR:['Fuente: envíos planeados, directo de GrowFlo. Última exportación: {0} (hora del Pacífico). Números nuevos cada 30 minutos de 6:00 a 15:30.','El chofer, la hora de salida y las horas de las paradas aparecen cuando la ruta está terminada en GrowFlo.','Racks = racks en el camión de todos los que caben.','Solo nuestros camiones: sin FedEx, sin recogidas y sin pedidos sin día de entrega.','Las notas de entrega y las firmas están en CT Delivery App.'],trucks:'Camiones que llegan',trucksT:'Camiones que llegan, próximos 7 días',today:'Hoy',nextCtg:'Próximo pedido de CTG',noCtg:'El próximo pedido de CTG todavía no está en el ERP.',received:'recibido',ordered:'pedidas',orders:'pedidos',order1:'pedido',tapVendor:'Toca un proveedor para ver las plantas',noTruck:'Sin camiones en los próximos 7 días.',vendors:'proveedores',origins:{FL:'Florida',CA:'California',HI:'Hawái',WA:'Washington',OR:'Oregón',BC:'Columbia Británica',CTG:'CTG'},
-    howK:['Fuente: órdenes de compra, directo de GrowFlo. Última exportación: {0} (hora del Pacífico). Números nuevos a las 7:00, 10:00, 13:00, 16:00, 20:00 y 23:00.','Unidades = pedidas. Cuando se recibe un pedido, las unidades recibidas. Un pedido nunca aparece como recibido antes de su día, aunque el ERP lo diga.','Los pedidos de CT Grow aparecen en su día, pero no como próximo pedido de CTG.','Si un gerente mueve un camión a otro día en Plan del Día, aquí también se mueve.','Un camión aparece solo cuando su orden de compra tiene fecha de llegada.'],numbers:'Números',wastage:'Merma',quality:'Índice de calidad',wk:'Sem.',noData:'Sin datos',more13:'Ver más semanas',loadingNum:'Cargando los números. La primera vez puede tardar hasta 20 segundos.',retry:'Intentar de nuevo',
+    howR:['Fuente: envíos planeados, directo de GrowFlo. Última exportación: {0} (hora del Pacífico). Números nuevos cada 30 minutos de 6:00 a 15:30.','El chofer, la hora de salida y las horas de las paradas aparecen cuando la ruta está terminada en GrowFlo.','Racks = racks en el camión de todos los que caben.','Solo nuestros camiones: sin FedEx, sin recogidas y sin pedidos sin día de entrega.','Las notas de entrega y las firmas están en CT Delivery App.'],trucks:'Camiones que llegan',trucksT:'Camiones que llegan, próximos 7 días',today:'Hoy',received:'recibido',ordered:'pedidas',orders:'pedidos',order1:'pedido',tapVendor:'Toca un proveedor para ver las plantas',noTruck:'Sin camiones en los próximos 7 días.',vendors:'proveedores',origins:{FL:'Florida',CA:'California',HI:'Hawái',WA:'Washington',OR:'Oregón',BC:'Columbia Británica',CTG:'CTG'},
+    howK:['Fuente: órdenes de compra, directo de GrowFlo. Última exportación: {0} (hora del Pacífico). Números nuevos a las 7:00, 10:00, 13:00, 16:00, 20:00 y 23:00.','Unidades = pedidas. Cuando se recibe un pedido, las unidades recibidas. Un pedido nunca aparece como recibido antes de su día, aunque el ERP lo diga.','Si un gerente mueve un camión a otro día en Plan del Día, aquí también se mueve.','Un camión aparece solo cuando su orden de compra tiene fecha de llegada.'],numbers:'Números',wastage:'Merma',quality:'Índice de calidad',wk:'Sem.',noData:'Sin datos',more13:'Ver más semanas',loadingNum:'Cargando los números. La primera vez puede tardar hasta 20 segundos.',retry:'Intentar de nuevo',
     avgT:'Promedio por semana, últimas 4 semanas',more_:'{0} más que las 4 semanas anteriores ({1})',less_:'{0} menos que las 4 semanas anteriores ({1})',moreY:'{0} más que el año pasado ({1})',lessY:'{0} menos que el año pasado ({1})',same_:'Igual que las 4 semanas anteriores',sameY:'Igual que el año pasado',arrows:'Flechas: comparado con las 4 semanas anteriores. Rojo = más errores.',units:'unidades',perK:'Errores por cada 1,000 unidades, últimas 4 semanas',total:'Total',fedex:'FedEx',regular:'Regular',week:'Semana',tapWk:'Toca una semana para ver las plantas',tapNum:'Toca un número para ver las plantas',
     allR:'Todo',noReason:'Sin motivo',none0:'No hay plantas.',prevW:'Semana anterior',nextW:'Semana siguiente',errorsW:'errores',shipped:'unidades enviadas',est:'estimado',
     stockT:'Inventario hoy',nostock:'Plantas never-out agotadas',slow:'Plantas con 4+ semanas de inventario',ofN:'de {0}',items:'plantas',onHand:'en existencia',missing:'faltan {0}',nextTruck:'Próxima llegada: {0} unidades el {1}',noNext:'Sin pedido',weeksOf:'{0} semanas de inventario',soldWk:'se venden {0} por semana',sold0:'se vende menos de 1 por semana',freeU:'disponibles',nothingOut:'Todas las plantas never-out están disponibles.',
@@ -381,7 +385,7 @@ const T = {
     howQ:['Errores ÷ unidades enviadas × 1,000. Más bajo es mejor.','Errores = unidades acreditadas por calidad (QI001), entrega incompleta (SHD01), daño de transporte (TPI01) y enfermedad (Di2). Fuente: ERP (Credits).','Unidades enviadas = entregas y recogidas, sin ventas directas ni etiquetas. Se guardan cada sábado por la noche y son cerca de 4% menos que en CT KPI; por eso el índice aquí es un poco más alto que en CT Leadership.','FedEx y Regular (≈) son estimados: no hay un conteo exacto de unidades FedEx para semanas pasadas. Una sola semana puede variar hasta 22%; la tendencia larga es confiable.','FedEx = clientes cuya región de entrega hoy es FedEx.','Rojo = FedEx es al menos el doble que Regular.'],
     navHome:'Inicio',more:'Más',mine:'Mis accesos',onlyYou:'Solo tú los ves.',add:'Añadir un acceso',addAll:'Añadir un acceso para todos',name:'Nombre (opcional)',url:'Pega el enlace',who:'¿Quién lo ve?',me:'Solo yo',everyone:'Todos: página principal',onPage:'Todos: {0}',added:'Añadido.',cancel:'Cancelar',sure:'¿Quitar para todos?',search:'Buscar',searchPh:'Busca apps, enlaces y páginas',noHit:'No se encontró nada.',page:'Página',save:'Guardar',
     depts:'Departamentos',short:'Accesos',none:'Todavía no hay accesos.',back:'Todos los departamentos',loading:'Cargando…',all:'Para todos',remove:'Quitar',
-    NOT_ALLOWED:'Esta cuenta de Google no tiene permiso para usar la app. Pide a tu gerente que la añada.',BAD_LINK:'El enlace no está completo. Cópialo de la barra de direcciones; empieza con https://',
+    NOT_ALLOWED:'Esta cuenta de Google no tiene permiso para usar la app. Pide a tu gerente que la añada.',GONE:'Este acceso ya no existe. Vuelve a cargar la página.',EXISTS:'Este enlace ya está en esa página.',editS:'Editar',saved:'Guardado:',BAD_LINK:'El enlace no está completo. Cópialo de la barra de direcciones; empieza con https://',
     TOO_MANY:'Llegaste a 30 accesos.',ERR:'Sin conexión. Inténtalo de nuevo.'}
 };
 
@@ -477,13 +481,17 @@ function addBox(place){
   if (adding !== place) return el('div',{class:'foot'},el('button',{class:'btn ghost',type:'button',onclick:() => {
     adding = place; draft = {url:'',name:'',where:place}; message = good = ''; render(); const u = $('addUrl'); if (u) u.focus();
   }},'+ '+t(place === 'me' ? 'add' : 'addAll')));
+  return el('div',{class:'foot'},linkForm());
+}
+/** old = the shortcut being changed: {id} for an own one, {where,url} for a shared one. */
+function linkForm(old){
   const field = (k,more) => { const n = el('input',{autocomplete:'off',oninput:() => { draft[k] = n.value; },...more}); n.value = draft[k]; return n; };
   const url = field('url',{id:'addUrl',type:'text',inputmode:'url',autocapitalize:'off',spellcheck:'false',maxlength:'500',required:'',placeholder:'https://…'});
   const name = field('name',{maxlength:'40'});
-  const who = data.role === 'admin' && el('select',{onchange:() => { draft.where = who.value; }},['me','All',...DEPTS.map(d => d[0])].map(p => el('option',{value:p},seenBy(p))));
+  const who = data.role === 'admin' && !(old && old.id) && el('select',{onchange:() => { draft.where = who.value; }},[...(old ? [] : ['me']),'All',...DEPTS.map(d => d[0])].map(p => el('option',{value:p},seenBy(p))));
   if (who) who.value = draft.where;
   const save = el('button',{class:'btn',type:'submit'},t('save'));
-  return el('div',{class:'foot'},el('form',{class:'add',onsubmit:async e => {
+  return el('form',{class:'add',onsubmit:async e => {
     e.preventDefault();
     let link = draft.url.trim(), host = '';
     if (link && !/^[a-z][a-z0-9+.-]*:/i.test(link)) link = 'https://'+link;
@@ -491,16 +499,20 @@ function addBox(place){
     if (!/^https:\/\//i.test(link) || !host.includes('.')) { message = t('BAD_LINK'); render(); return scrollTo(0,0); }
     save.disabled = true;
     const where = draft.where, body = {name:draft.name.trim() || host.slice(0,40),url:link};
-    const r = await call(where === 'me' ? {action:'addLink',...body} : {action:'addShared',where,...body});
-    if (!r) return scrollTo(0,0);
+    const r = await call(old ? (old.id ? {action:'editLink',id:old.id,...body} : {action:'editShared',from:old,where,...body}) : where === 'me' ? {action:'addLink',...body} : {action:'addShared',where,...body});
+    if (!r) return scrollTo(0,0);   // the message is on top, the form keeps the text
     if (r.links) data.links = r.links; else data.shortcuts = r.shortcuts;
-    adding = ''; good = t('added')+' '+body.name+' ('+seenBy(where)+')'; render(); scrollTo(0,0);
+    adding = ''; good = t(old ? 'saved' : 'added')+' '+body.name+' ('+seenBy(where)+')'; render(); if (!old) scrollTo(0,0); else { const n = document.querySelector('.note.good'); if (n) n.scrollIntoView({block:'center'}); }
   }},el('label',{},t('url'),url),el('label',{},t('name'),name),who && el('label',{},t('who'),who),
-    el('div',{class:'row'},save,el('button',{class:'btn plain',type:'button',onclick:() => { adding = message = ''; render(); }},t('cancel')))));
+    el('div',{class:'row'},save,el('button',{class:'btn plain',type:'button',onclick:() => { adding = message = ''; render(); }},t('cancel'))));
 }
+/** The pencil next to a shortcut. The form opens in its place. */
+const penFor = (key,s,where) => el('button',{class:'x pen',type:'button','aria-label':t('editS')+' '+s.name,onclick:() => {
+  adding = key; asking = message = good = ''; draft = {url:s.url,name:s.name,where}; const y = scrollY; render(); scrollTo(0,y); const n = document.querySelector('.line>form.add input[maxlength="40"]'); if (n) n.focus({preventScroll:true});
+}},icon('pen'));
 
 function myLinks(){
-  const list = data.links.map(l => el('div',{class:'line'},tile(l),
+  const list = data.links.map(l => adding === 'edit '+l.id ? el('div',{class:'line'},linkForm({id:l.id})) : el('div',{class:'line'},tile(l),penFor('edit '+l.id,l,'me'),
     el('button',{class:'x',type:'button','aria-label':t('remove')+' '+l.name,onclick:async () => {
       const r = await call({action:'removeLink',id:l.id});
       if (r) { data.links = r.links; render(); }
@@ -511,7 +523,7 @@ function myLinks(){
 /** Shortcuts for everyone in one place. Admins can add and remove; removing asks once more. */
 function shared(place,title){
   const list = inPlace(place), can = data.role === 'admin';
-  return sect(title,...(list.length ? list.map(s => { const key = place+' '+s.url; return el('div',{class:'line'},tile(s),
+  return sect(title,...(list.length ? list.map(s => { const key = place+' '+s.url; if (can && adding === 'edit '+key) return el('div',{class:'line'},linkForm({where:place,url:s.url})); return el('div',{class:'line'},tile(s),can && asking !== key && penFor('edit '+key,s,place),
     can && (asking === key
       ? el('button',{class:'sure',type:'button',onclick:async () => {
           asking = ''; const r = await call({action:'removeShared',where:place,url:s.url});
@@ -630,7 +642,7 @@ function waiting(body){
   if (s.error) return el('div',{},el('p',{class:'note',role:'alert'},t('ERR')),el('button',{class:'btn',type:'button',onclick:() => { delete stats[body.action+(body.week || '')]; render(); }},t('retry')));
   return null;
 }
-const back = (href,text) => el('a',{class:'back',href},icon('back'),text);
+const back = (href,text) => el('div',{class:'backbar'},el('a',{class:'back',href},icon('back'),text));   // stays under the green bar while scrolling
 const card = (big,small,cls,more) => el('div',{class:'stat'},el('b',{class:cls || ''},big),el('small',{},small),more);
 const how = list => el('details',{class:'sect how'},el('summary',{},t('howT')),...list.map(x => el('p',{},x)));
 const moreWeeks = n => n > showWeeks && el('div',{class:'foot'},el('button',{class:'btn ghost',type:'button',onclick:() => { showWeeks += 13; const y = scrollY; render(); scrollTo(0,y); }},t('more13')));
@@ -670,11 +682,10 @@ const origin = o => t('origins')[o] || o;
 function trucksBlock(){
   const wait = waiting({action:'trucks'}), box = (...kids) => { const s = sect(t('trucksT'),...kids); s.id = 'trucks'; return s; };
   if (wait) return box(el('div',{style:'padding:14px'},wait));
-  const k = stat({action:'trucks'}), days = k.days.filter(d => d.units), c = k.ctg.find(x => !x.done);   // next = not received yet
+  const k = stat({action:'trucks'}), days = k.days.filter(d => d.units);
   const units = x => el('span',{},qty(x.units),x.done && el('small',{},t('received')));
   const name = d => el('span',{},el('b',{},d === k.today ? t('today') : dayText(d,{weekday:'short'})),el('small',{},dayText(d,{month:'short',day:'numeric'})));
   return box(
-    c ? el('div',{class:'line ctg'},el('a',{class:'wk two2',href:'#Ops/trucks/'+c.key},el('span',{},el('small',{},t('nextCtg')),el('b',{},(c.key === k.today ? t('today')+', ' : '')+dayText(c.key,{weekday:'long',month:'short',day:'numeric'}))),units(c))) : el('div',{class:'line ctg'},el('p',{style:'padding:12px 14px'},t('noCtg'))),
     ...(days.length ? days.map(d => el('div',{class:'line'},el('a',{class:'wk',href:'#Ops/trucks/'+d.day},name(d.day),
       el('span',{class:'from'},d.from.map(f => el('span',{},f.key === 'CTG' ? 'CTG' : f.vendor || origin(f.key),el('small',{},[f.key === 'CTG' ? f.grow && 'CT Grow' : f.vendor ? origin(f.key) : f.vendors+' '+t('vendors'),d.from.length > 1 && fmt(f.units)+' '+t('units')].filter(Boolean).join(' · '))))),
       units({units:d.units,done:d.from.every(f => f.done)})))) : [el('p',{class:'empty'},t('noTruck'))]));
@@ -683,7 +694,7 @@ function trucksView(day){
   if (!day) return [back('#Ops',lang === 'es' ? 'Operaciones' : 'Ops'),el('h1',{},t('trucks')),trucksBlock(),stat({action:'trucks'}).days && how(t('howK').map(x => x.replace('{0}',stat({action:'trucks'}).exported)))];
   const top = [back('#Ops/trucks',t('trucks'))], wait = waiting({action:'trucks'}) || waiting({action:'truckItems',week:day});
   if (wait) return [...top,wait];
-  const k = stat({action:'trucks'}), days = [...new Set([...k.days.filter(d => d.units).map(d => d.day),...k.ctg.map(c => c.key)])].sort();
+  const k = stat({action:'trucks'}), days = k.days.filter(d => d.units).map(d => d.day);
   const go = (d,name) => d ? el('a',{href:'#Ops/trucks/'+d,'aria-label':dayText(d,{weekday:'long',month:'long',day:'numeric'})},icon(name)) : el('span',{},icon(name));
   let list = stat({action:'truckItems',week:day}).orders;
   const froms = [...new Set(list.map(x => x.from))]; if (froms.includes(chip)) list = list.filter(x => x.from === chip);
@@ -730,6 +741,7 @@ function leanBlock(){
   }));
 }
 const linkOr = v => /^https:\/\/\S+$/i.test(v) ? el('a',{href:v,target:'_blank',rel:'noopener'},v) : v;
+const lpMailed = r => r.mail ? ' '+t('lpMail')[r.mail.state].replaceAll('{0}',r.mail.to) : '';
 let notes_ = {};   // what a manager is typing under Notes on status, per project
 /** Sends one change of a project. Buttons are off meanwhile, a problem shows in place and nothing typed is lost. */
 async function lpSend(body,area,warn){
@@ -775,7 +787,7 @@ async function lpGo(p,to,note,area,warn){
   const r = await lpSend({action:'leanMove',id:p.id,seen:p.changed,to,note},area,warn);
   if (!r) return;
   if (r.missing) { warn.textContent = t(r.error === 'PAST' ? 'lpDuePast' : 'lpIncomplete'); warn.hidden = false; return; }
-  delete notes_[p.id]; message = ''; good = t({current:'lpOkCurrent',future:'lpOkFuture',changes:'lpOkChanges',pending:'lpOkPending'}[to]); render(); scrollTo(0,0);
+  delete notes_[p.id]; message = ''; good = t({current:'lpOkCurrent',future:'lpOkFuture',changes:'lpOkChanges',pending:'lpOkPending'}[to])+lpMailed(r); render(); scrollTo(0,0);
 }
 /** Managers: notes and the three buttons. A project saved for later can be approved straight away. */
 function lpDecision(p){
@@ -930,7 +942,7 @@ function proposeView(id,edit){
     me.busy = true; let r = null; try { r = await api(edit ? {action:'leanEdit',id:me.id,seen:me.seen,fields:v,submit} : {action:'leanSubmit',id:me.id,fields:v}); } catch (x) {} me.busy = false;
     if (r && r.error === 'SESSION_EXPIRED') return signOut();
     if (!r || !r.ok) { (r && r.missing || []).forEach(f => me.miss[f] = r.error === 'PAST' ? 'lpPast' : 'lpMiss'); return stop(r ? (r.error === 'CHANGED' ? 'lpClash' : r.error) : 'ERR'); }
-    clearTimeout(me.timer); me.gone = true; keep(me.key); stats.lean = {...r,at:Date.now()}; pf = null; history.replaceState(null,'',edit ? '#Lean/project/'+id : '#Lean'); good = t(submit ? 'lpSent' : 'lpSavedOk'); render(); scrollTo(0,0);
+    clearTimeout(me.timer); me.gone = true; keep(me.key); stats.lean = {...r,at:Date.now()}; pf = null; history.replaceState(null,'',edit ? '#Lean/project/'+id : '#Lean'); good = t(submit ? 'lpSent' : 'lpSavedOk')+lpMailed(r); render(); scrollTo(0,0);
   }},...PF.map(field),warn,el('div',{class:'savebar'},info,only,send));
   rows.waste.hidden = v.driver !== DRIVERS[4]; me.tell(); PF.forEach(x => mark(x[0]));
   if (me.dirty && !me.busy && !edit) { clearTimeout(me.timer); me.timer = setTimeout(() => saveForm(me),1500); }   // left over from last time
