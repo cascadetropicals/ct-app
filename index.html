@@ -268,9 +268,9 @@ dialog .ghost{margin-top:12px}
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v16
+// CT App v17
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v16';
+const VERSION = 'v17';
 const NUMBER_PAGES = ['wastage','quality'];   // under Ops
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
@@ -384,8 +384,14 @@ const inPlace = w => data.shortcuts.filter(s => s.where === w);
 
 
 async function api(body){
-  const res = await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,token})});
-  return res.json();
+  // Google sometimes never answers. Reading and draft saving are safe to repeat, so they get a second try; the rest fails with a message.
+  const quick = /^(load|lean|leanSave)$/.test(body.action), again = quick || /^(wastage|quality|truck|route|stock)/.test(body.action);
+  const ask = async ms => {
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(),ms);
+    try { return await (await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,token}),signal:stop.signal})).json(); } finally { clearTimeout(timer); }
+  };
+  if (!again) return ask(90000);
+  try { return await ask(quick ? 12000 : 45000); } catch (e) { if (e.name !== 'AbortError') throw e; return ask(45000); }
 }
 
 function signOut(){ if (pf) { clearTimeout(pf.timer); pf.gone = true; pf = null; } token = null; data = null; drafts = {}; letter_ = {to:[],text:'',until:''}; Object.keys(stats).forEach(k => delete stats[k]); store.set('token',null); render(); }
