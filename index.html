@@ -238,6 +238,25 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .savebar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);border-radius:0 0 14px 14px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
 .savebar small{color:var(--muted);font-size:14px}
 @media (max-width:899px){.savebar{bottom:calc(64px + env(safe-area-inset-bottom))}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--line-2)}
+.acts .btn{flex:1 1 auto;width:auto}
+@media (min-width:900px){.acts .btn{flex:0 1 auto}}
+.savebar .btn{width:auto}
+.savebar:has(.btn+.btn) small{flex-basis:100%}
+.savebar .btn+.btn{flex:1}
+.sect>h2+.acts{border-top:0}
+.pform .chips{margin:8px 0 0}
+.pform .two{display:grid;gap:0 12px;grid-template-columns:1fr 1fr}
+.pform .two .f{padding:0;border:0}
+.ms{display:flex;gap:4px;align-items:flex-start;padding:6px 14px 6px 6px;border-top:1px solid var(--line-2)}
+.ms>label{display:flex;gap:6px;flex:1;min-width:0;min-height:44px;padding-top:8px;overflow-wrap:anywhere}
+.ms>label.can{cursor:pointer}
+.ms input{width:24px;height:24px;min-height:0;margin:0 6px;flex:none;accent-color:var(--brand)}
+.ms b{display:block}
+.ms small{display:block;color:var(--muted);font-size:14px}
+.ms small.bad{color:#c2372a;font-weight:700}
+.ms.done b{color:var(--muted);text-decoration:line-through}
+.ms .chip{padding:0 12px}
 .facts{margin:0;padding:4px 14px 10px}
 .facts dt{font-size:14px;color:var(--muted);margin-top:10px}
 .facts dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
@@ -268,9 +287,9 @@ dialog .ghost{margin-top:12px}
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v17
+// CT App v18
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v17';
+const VERSION = 'v18';
 const NUMBER_PAGES = ['wastage','quality'];   // under Ops
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
@@ -297,7 +316,13 @@ const T = {
     lpQ:{name:['Project name'],owner:['Project owner'],manager:['Project manager','Needed for approval.'],process:['Process','Include link of process from Notion here. If no process/documentation exists, describe it in 1 sentence.'],driver:['Primary driver','What is the primary improvement driving this change?'],waste:['Which LEAN waste?'],why:['What & why?','Describe the change & what is driving it.'],result:['What will be the LEAN result of the change?','Ex. Reduce time taken on task by 15 minutes.'],people:['Who will need to be involved to get this project to completion?','You can write in any names.'],ownerTime:['Owner time','How much time do you estimate it will take you? Ex. 6 hours'],otherTime:['Contributor time','Everyone else together. Write 0 if nobody else.'],due:['Completion date','When do you expect to complete this project?'],needs:['Will this project require any of the following?','Check all that apply.']},
     lpDrv:['Automation','Reduce steps/Simplify a process','Reduce time/Increase efficiency of a process','Increase customer value of what is offered by Cascade','Reducing another LEAN waste'],lpNeeds:['Recurring Claude automation','New app','New Google Sheet','Development support from Mika','Updates to GrowFlo'],
     lpChoose:'Choose…',lpSubmit:'Submit for approval',lpSaving:'Saving…',lpSaved:'Saved {0}',lpNotSaved:'Not saved yet. Trying again.',lpAuto:'Saves as you type.',lpDelete:'Delete this proposal',lpSent:'Submitted. It is now in Pending Projects.',FILL_IN:'Please fill in the fields marked in red.',lpMiss:'Please fill this in.',lpPast:'This date is in the past.',NOT_YOURS:'Only the owner can change this proposal.',ALREADY_SENT:'This proposal was already submitted.',TOO_MANY_DRAFTS:'You have 20 unfinished proposals. Please finish or delete one first.',
-    lpPropose:'Propose Project',lpCurrent:'Current Projects',lpPending:'Pending Projects',lpFuture:'Future Projects',lpCompleted:'Completed Projects',lpNone:'No projects here.',lpWaiting:'Waiting for approval',lpChanges:'Changes requested',lpOwner:'Owner',lpManager:'Manager',lpMiles:'{0} of {1} milestones',lpNoMiles:'No milestones yet',lpDue:'Due {0}',lpLate:'Past due {0}',lpDone:'Completed {0}',lpGone:'This project was not found. It may have been removed.',
+    lpEdit:'Edit proposal',lpEditT:'Edit proposal',lpSave:'Save changes',lpKept:'Not saved yet. Your text is kept on this device.',lpDiscard:'Discard my changes',lpSavedOk:'Saved.',lpResubmit:'Re-submit for approval',lpDecide:'Decision of the manager',lpNote:'Notes on status',lpNoteHelp:'Needed for Request changes. Optional for the others.',lpNoteOpt:'Optional.',
+    lpApprove:'Approve',lpToFuture:'Send to Future Projects',lpAsk:'Request changes',lpSure:'Tap again to confirm',lpOkCurrent:'Approved. It is now in Current Projects.',lpOkFuture:'It is now in Future Projects.',lpOkChanges:'Changes requested. It stays in Pending Projects.',lpOkPending:'Submitted. It is now in Pending Projects.',lpMove:'Move this project',lpMoveP:'To Pending (new approval)',lpMoveC:'Back to Current',
+    lpAddM:'Add milestone',lpMQ:{text:'Description',due:'Due date',time:'Time estimate',owner:'Owner'},lpMTime:'Ex. 2 hours',lpEditM:'Edit',lpDelM:'Delete',lpSaveM:'Save milestone',lpCancel:'Cancel',lpDoneM:'Complete',lpOpenM:'{0} milestones are still open. You can complete the project anyway.',lpOpenM1:'1 milestone is still open. You can complete the project anyway.',
+    lpClose:'Before it is completed',lpCloseInfo:'Answer these questions, then move the project to Completed Projects.',lpClosed:'Closing questions',lpFold:'Is the project finished? Answer a few closing questions and move it to Completed Projects.',lpStart:'Finish this project',lpYes:'Yes',lpNo:'No',
+    lpCQ:{results:'Did this project deliver the results that were expected?',resultsNote:'Please explain why not',present:'Will this project be shared as a presentation?',presentDate:'Presentation date',docs:'Has documentation been created or updated to reflect this change in Notion?',docsLink:'Link to the Notion documentation',told:'Has everyone who is impacted by this process been communicated to directly about the change?',keeper:'Who will own maintaining this process going forward?'},
+    lpSaveA:'Save answers',lpFinish:'Move to Completed Projects',lpOkDone:'Well done! The project is completed.',lpAddDate:'Add another date',lpAdd:'Add',MUST_YES:'These answers must be Yes before the project can be completed.',lpMust:'This must be Yes to complete the project.',lpLink:'Please add the link. It starts with https://',NOTE:'Please write a note, so the owner knows what to change.',CHANGED:'Someone else changed this project after you opened it. Here is the newest version, please check it and try again.',lpClash:'Someone else changed this project after you opened it. Copy your text if you need it, then tap Discard my changes to see the newest version.',MANAGER_ONLY:'Only managers can do this.',TOO_MANY_MILES:'This project has 50 milestones already.',PAST:'This date is in the past.',BAD_PROJECT:'This project was moved or removed. Please reload the page.',
+    lpPropose:'Propose Project',lpCurrent:'Current Projects',lpPending:'Pending Projects',lpFuture:'Future Projects',lpCompleted:'Completed Projects',lpNone:'No projects here.',lpWaiting:'Waiting for approval',lpChanges:'Changes requested',lpOwner:'Owner',lpManager:'Manager',lpMiles:'{0} of {1} milestones',lpNoMiles:'No milestones yet',lpDue:'Due {0}',lpLate:'Past due {0}',lpDone:'Completed {0}',lpGoBack:'Project',lpDuePast:'The completion date is in the past. Please tap Edit proposal and choose a new date first.',lpIncomplete:'Some fields of the proposal are empty. Please tap Edit proposal first.',lpGone:'This project was not found. It may have been removed.',
     lpF:{process:'Process',driver:'Primary driver',why:'What & why',result:'LEAN result',people:'Who is involved',ownerTime:'Owner time',otherTime:'Contributor time',due:'Completion date',needs:'Requires'},lpProposal:'Proposal',lpMilestones:'Milestones',lpNotes:'Notes on status',
     whoT:'Who sees what',users:'Users',whoInfo:'Tap what each person may see. It is saved at once.',whoAdmins:'Admins see everything:',whoBroken:'The tab Department Access in the CT App sheet cannot be read. Was it renamed or a column changed? Until it is fixed, normal users see only the Home page.',whoNone:'There are no normal users yet, only admins.',whoAdd:'Add or remove people',whoAddInfo:'Opens the Google Sheet. Tick CT App for the person.',onlyHome:'sees only the Home page',money:'$ Sales and margin',moneyInfo:'$ numbers are not in the app yet.',noDept:'You have no departments yet. Ask an admin for access.',noPage:'You do not have access to this page. Ask an admin.',BAD_ACCESS:'This person is not in the list any more. Reload the page.',NO_ACCESS:'You do not have access to this page. Ask an admin.',
     pickT:'Tap what your feedback is about',pickAll:'Whole page',pickShot:'Taking a screenshot…',pickAgain:'Choose something else',cancelP:'Cancel',menuP:'Menu',
@@ -328,7 +353,13 @@ const T = {
     lpQ:{name:['Nombre del proyecto'],owner:['Responsable del proyecto'],manager:['Gerente del proyecto','Necesario para la aprobación.'],process:['Proceso','Pega el enlace de Notion. ¿Todavía no hay documentación? Describe el proceso en 1 frase.'],driver:['Motivo principal','¿Cuál es la mejora principal de este cambio?'],waste:['¿Qué desperdicio LEAN?'],why:['¿Qué y por qué?','Describe el cambio y el motivo.'],result:['¿Cuál será el resultado LEAN?','Ejemplo: 15 minutos menos para esta tarea.'],people:['¿Quién tiene que participar?','Escribe los nombres que quieras, con comas.'],ownerTime:['Tiempo del responsable','Tu estimación, por ejemplo 6 horas.'],otherTime:['Tiempo de los demás','Todos los demás juntos. Escribe 0 si no hay nadie.'],due:['Fecha de finalización','¿Cuándo esperas terminar?'],needs:['¿El proyecto necesita algo de esto?','Marca todo lo que corresponda.']},
     lpDrv:['Automatización','Reducir pasos / simplificar un proceso','Reducir tiempo / hacer un proceso más eficiente','Aumentar el valor para el cliente de lo que ofrece Cascade','Reducir otro desperdicio LEAN'],lpNeeds:['Automatización periódica con Claude','App nueva','Hoja de Google nueva','Apoyo de desarrollo de Mika','Cambios en GrowFlo'],
     lpChoose:'Elegir…',lpSubmit:'Enviar para aprobación',lpSaving:'Guardando…',lpSaved:'Guardado {0}',lpNotSaved:'Todavía sin guardar. Se intenta de nuevo.',lpAuto:'Se guarda mientras escribes.',lpDelete:'Eliminar esta propuesta',lpSent:'Enviado. Ahora está en Proyectos pendientes.',FILL_IN:'Completa los campos marcados en rojo.',lpMiss:'Completa este campo.',lpPast:'Esta fecha ya pasó.',NOT_YOURS:'Solo el responsable puede cambiar esta propuesta.',ALREADY_SENT:'Esta propuesta ya se envió.',TOO_MANY_DRAFTS:'Tienes 20 propuestas sin terminar. Termina o elimina una primero.',
-    lpPropose:'Proponer proyecto',lpCurrent:'Proyectos actuales',lpPending:'Proyectos pendientes',lpFuture:'Proyectos futuros',lpCompleted:'Proyectos completados',lpNone:'No hay proyectos aquí.',lpWaiting:'Esperando aprobación',lpChanges:'Se pidieron cambios',lpOwner:'Responsable',lpManager:'Gerente',lpMiles:'{0} de {1} etapas',lpNoMiles:'Todavía sin etapas',lpDue:'Fecha: {0}',lpLate:'Atrasado: {0}',lpDone:'Completado: {0}',lpGone:'No se encontró este proyecto. Es posible que se haya eliminado.',
+    lpEdit:'Editar propuesta',lpEditT:'Editar propuesta',lpSave:'Guardar cambios',lpKept:'Todavía sin guardar. Tu texto se conserva en este dispositivo.',lpDiscard:'Descartar mis cambios',lpSavedOk:'Guardado.',lpResubmit:'Volver a enviar para aprobación',lpDecide:'Decisión del gerente',lpNote:'Notas sobre el estado',lpNoteHelp:'Necesario para pedir cambios. Opcional para lo demás.',lpNoteOpt:'Opcional.',
+    lpApprove:'Aprobar',lpToFuture:'Enviar a proyectos futuros',lpAsk:'Pedir cambios',lpSure:'Toca otra vez para confirmar',lpOkCurrent:'Aprobado. Ahora está en Proyectos actuales.',lpOkFuture:'Ahora está en Proyectos futuros.',lpOkChanges:'Se pidieron cambios. Sigue en Proyectos pendientes.',lpOkPending:'Enviado. Ahora está en Proyectos pendientes.',lpMove:'Mover este proyecto',lpMoveP:'A pendientes (nueva aprobación)',lpMoveC:'Volver a actuales',
+    lpAddM:'Agregar etapa',lpMQ:{text:'Descripción',due:'Fecha límite',time:'Tiempo estimado',owner:'Responsable'},lpMTime:'Ej. 2 horas',lpEditM:'Editar',lpDelM:'Eliminar',lpSaveM:'Guardar etapa',lpCancel:'Cancelar',lpDoneM:'Completada',lpOpenM:'Todavía hay {0} etapas abiertas. Puedes completar el proyecto de todos modos.',lpOpenM1:'Todavía hay 1 etapa abierta. Puedes completar el proyecto de todos modos.',
+    lpClose:'Antes de completarlo',lpCloseInfo:'Contesta estas preguntas y después mueve el proyecto a Proyectos completados.',lpClosed:'Preguntas de cierre',lpFold:'¿Está terminado el proyecto? Contesta unas preguntas de cierre y muévelo a Proyectos completados.',lpStart:'Terminar este proyecto',lpYes:'Sí',lpNo:'No',
+    lpCQ:{results:'¿El proyecto dio los resultados esperados?',resultsNote:'Explica por qué no',present:'¿Se va a compartir el proyecto en una presentación?',presentDate:'Fecha de la presentación',docs:'¿Se creó o actualizó la documentación de este cambio en Notion?',docsLink:'Enlace a la documentación en Notion',told:'¿Se informó directamente a todas las personas afectadas por este cambio?',keeper:'¿Quién se encargará de mantener este proceso?'},
+    lpSaveA:'Guardar respuestas',lpFinish:'Mover a Proyectos completados',lpOkDone:'¡Bien hecho! El proyecto está completado.',lpAddDate:'Agregar otra fecha',lpAdd:'Agregar',MUST_YES:'Estas respuestas deben ser Sí para poder completar el proyecto.',lpMust:'Debe ser Sí para completar el proyecto.',lpLink:'Agrega el enlace. Empieza con https://',NOTE:'Escribe una nota para que el responsable sepa qué cambiar.',CHANGED:'Otra persona cambió este proyecto después de que lo abriste. Esta es la versión más reciente; revísala e inténtalo de nuevo.',lpClash:'Otra persona cambió este proyecto después de que lo abriste. Copia tu texto si lo necesitas y toca Descartar mis cambios para ver la versión más reciente.',MANAGER_ONLY:'Solo los gerentes pueden hacer esto.',TOO_MANY_MILES:'Este proyecto ya tiene 50 etapas.',PAST:'Esta fecha ya pasó.',BAD_PROJECT:'Este proyecto se movió o se eliminó. Vuelve a cargar la página.',
+    lpPropose:'Proponer proyecto',lpCurrent:'Proyectos actuales',lpPending:'Proyectos pendientes',lpFuture:'Proyectos futuros',lpCompleted:'Proyectos completados',lpNone:'No hay proyectos aquí.',lpWaiting:'Esperando aprobación',lpChanges:'Se pidieron cambios',lpOwner:'Responsable',lpManager:'Gerente',lpMiles:'{0} de {1} etapas',lpNoMiles:'Todavía sin etapas',lpDue:'Fecha: {0}',lpLate:'Atrasado: {0}',lpDone:'Completado: {0}',lpGoBack:'Proyecto',lpDuePast:'La fecha de finalización ya pasó. Toca Editar propuesta y elige primero una fecha nueva.',lpIncomplete:'Faltan datos en la propuesta. Toca primero Editar propuesta.',lpGone:'No se encontró este proyecto. Es posible que se haya eliminado.',
     lpF:{process:'Proceso',driver:'Motivo principal',why:'Qué y por qué',result:'Resultado LEAN',people:'Quién participa',ownerTime:'Tiempo del responsable',otherTime:'Tiempo de los demás',due:'Fecha de finalización',needs:'Requiere'},lpProposal:'Propuesta',lpMilestones:'Etapas',lpNotes:'Notas sobre el estado',
     whoT:'Quién ve qué',users:'Usuarios',whoInfo:'Toca lo que cada persona puede ver. Se guarda al momento.',whoAdmins:'Los administradores ven todo:',whoBroken:'No se puede leer la pestaña Department Access de la hoja CT App. ¿Se cambió el nombre o una columna? Hasta que se arregle, los usuarios normales solo ven la página de inicio.',whoNone:'Todavía no hay usuarios normales, solo administradores.',whoAdd:'Añadir o quitar personas',whoAddInfo:'Abre la hoja de Google. Marca CT App para la persona.',onlyHome:'solo ve la página de inicio',money:'$ Ventas y margen',moneyInfo:'Los números de $ todavía no están en la app.',noDept:'Todavía no tienes departamentos. Pide acceso a un administrador.',noPage:'No tienes acceso a esta página. Pídelo a un administrador.',BAD_ACCESS:'Esta persona ya no está en la lista. Recarga la página.',NO_ACCESS:'No tienes acceso a esta página. Pídelo a un administrador.',
     pickT:'Toca sobre qué es tu comentario',pickAll:'Toda la página',pickShot:'Tomando captura de pantalla…',pickAgain:'Elegir otra cosa',cancelP:'Cancelar',menuP:'Menú',
@@ -416,7 +447,7 @@ async function load(){
 // A tab left open gets fresh headlines and shortcuts when you come back to it.
 let loadedAt = 0;
 document.addEventListener('visibilitychange',async () => {
-  if (document.hidden || !data || Date.now() - loadedAt < 300000 || adding || /^#Lean\/(propose|draft)/.test(location.hash) || box.open || $('sbox').open || location.hash === '#admin') return;
+  if (document.hidden || !data || Date.now() - loadedAt < 300000 || adding || (/^#Lean\/(propose|draft|edit)/.test(location.hash) || document.querySelector('[data-typing]')) || box.open || $('sbox').open || location.hash === '#admin') return;
   try { const r = await api({action:'load'}); if (r.ok && !adding && !box.open && location.hash !== '#admin') { data = r; loadedAt = Date.now(); render(); } } catch (e) {}
 });
 
@@ -540,7 +571,7 @@ function render(){
   const headline = place => el('div',{class:'headline'},el('b',{},head(place)));
   const isAdmin = data.role === 'admin', onAdmin = isAdmin && location.hash === '#admin';
   nav(onAdmin ? 'admin' : dept && canSee(dept[0]) ? dept[0] : 'home',isAdmin);
-  const view = onAdmin ? adminView() : dept && !canSee(dept[0]) ? [back('#',t('navHome')),el('p',{class:'note'},t('noPage'))] : path[0] === 'Lean' && path[1] === 'project' ? projectView(path[2]) : path[0] === 'Lean' && (path[1] === 'propose' || path[1] === 'draft') ? proposeView(path[2]) : path[0] === 'Logistics' && path[1] === 'routes' ? routesView(path[2],path[3]) : path[0] === 'Purchasing' && ['nostock','slow'].includes(path[1]) ? stockView(path[1]) : path[0] === 'Ops' && path[1] === 'trucks' ? trucksView(path[2]) : path[0] === 'Ops' && path[1] === 'wastage' ? wastageView(path[2]) : path[0] === 'Ops' && path[1] === 'quality' ? qualityView(path[2],path[3]) : dept ? [
+  const view = onAdmin ? adminView() : dept && !canSee(dept[0]) ? [back('#',t('navHome')),el('p',{class:'note'},t('noPage'))] : path[0] === 'Lean' && path[1] === 'project' ? projectView(path[2]) : path[0] === 'Lean' && /^(propose|draft|edit)$/.test(path[1]) ? proposeView(path[2],path[1] === 'edit') : path[0] === 'Logistics' && path[1] === 'routes' ? routesView(path[2],path[3]) : path[0] === 'Purchasing' && ['nostock','slow'].includes(path[1]) ? stockView(path[1]) : path[0] === 'Ops' && path[1] === 'trucks' ? trucksView(path[2]) : path[0] === 'Ops' && path[1] === 'wastage' ? wastageView(path[2]) : path[0] === 'Ops' && path[1] === 'quality' ? qualityView(path[2],path[3]) : dept ? [
     el('h1',{class:'dept'},el('span',{class:'badge'},icon(dept[0])),label(dept)),
     head(dept[0]) && headline(dept[0]),
     dept[0] === 'Ops' && trucksBlock(),
@@ -683,7 +714,7 @@ function freshLean(){
   const k = stats.lean;
   if (!k || k.busy || k.error || k.asked || Date.now() - k.at < 60000) return;
   k.asked = true;
-  api({action:'lean'}).then(r => { if (!r.ok || !data || stats.lean !== k) return; stats.lean = {...r,at:Date.now()}; if (/^#Lean(\/project\/|$)/.test(location.hash)) render(); }).catch(() => { k.asked = false; });
+  api({action:'lean'}).then(r => { if (!r.ok || !data || stats.lean !== k) return; stats.lean = {...r,at:Date.now()}; if (/^#Lean(\/project\/|$)/.test(location.hash) && !document.querySelector('[data-typing]')) render(); }).catch(() => { k.asked = false; });
 }
 function leanBlock(){
   freshLean();
@@ -691,7 +722,7 @@ function leanBlock(){
   if (wait) return box(sect(t('lpCurrent'),el('div',{style:'padding:14px'},wait)));
   const k = stat({action:'lean'});
   const mine = k.projects.filter(p => p.section === 'draft'), pre = keepKey('');   // plus what is only on this device so far
-  Object.entries(kept()).forEach(([key,f]) => { const id = key.slice(pre.length); if (key.startsWith(pre) && !k.projects.some(p => p.id === id)) mine.push({...f,id}); });
+  Object.entries(kept()).forEach(([key,f]) => { const id = key.slice(pre.length); if (key.startsWith(pre) && /^[a-z0-9]{12}$/.test(id) && !k.projects.some(p => p.id === id)) mine.push({...f,id}); });
   return box(mine.length > 0 && sect(t('lpDrafts'),...mine.map(p => el('div',{class:'line'},el('a',{class:'tile pj',href:'#Lean/draft/'+p.id},el('span',{class:'hit',style:'flex:1'},p.name || t('lpUntitled'),el('small',{},t('lpGoOn'))),icon('go','go')))),el('p',{class:'empty'},t('lpDraftsInfo'))),...LP.map(([section,title]) => {
     const list = k.projects.filter(p => p.section === section);
     return sect([t(title),el('small',{},fmt(list.length))],...(list.length ? list.map(p => el('div',{class:'line'},el('a',{class:'tile pj',href:'#Lean/project/'+p.id},
@@ -699,18 +730,138 @@ function leanBlock(){
   }));
 }
 const linkOr = v => /^https:\/\/\S+$/i.test(v) ? el('a',{href:v,target:'_blank',rel:'noopener'},v) : v;
+let notes_ = {};   // what a manager is typing under Notes on status, per project
+/** Sends one change of a project. Buttons are off meanwhile, a problem shows in place and nothing typed is lost. */
+async function lpSend(body,area,warn){
+  const say = m => { warn.textContent = m; warn.hidden = !m; }, off = [...area.querySelectorAll('button,input,select,textarea')].filter(x => !x.disabled);
+  say(''); off.forEach(x => x.disabled = true);
+  let r = null; try { r = await api(body); } catch (e) {}
+  off.forEach(x => x.disabled = false);
+  if (r && r.error === 'SESSION_EXPIRED') { signOut(); return null; }
+  if (r && r.ok) { stats.lean = {...r,at:Date.now()}; return r; }
+  if (r && r.error === 'CHANGED') { delete stats.lean; good = ''; message = t('CHANGED'); render(); scrollTo(0,0); return null; }
+  if (!r || !r.missing) say(t(r ? r.error : 'ERR'));
+  return r && r.missing ? r : null;
+}
+const lpWarn = () => el('p',{class:'note',role:'alert',hidden:'',style:'margin:0 14px 12px'});
+const twice = (b,go) => { if (b.dataset.sure === '1') return go(); b.dataset.sure = '1'; b.dataset.old = b.textContent; b.textContent = t('lpSure'); setTimeout(() => { if (b.isConnected && b.dataset.sure === '1' && !b.disabled) { b.dataset.sure = ''; b.textContent = b.dataset.old; } },5000); };
+
 function projectView(id){
   const top = [back('#Lean',deptName('Lean'))], wait = waiting({action:'lean'});
   if (wait) return [...top,wait];
+  freshLean();
   const k = stat({action:'lean'}), p = k.projects.find(x => x.id === id);
   if (!p || p.section === 'draft') return [...top,el('p',{class:'note'},t('lpGone'))];
   const f = t('lpF'), show = {...p,due:p.due && lpDay(p.due),needs:p.needs.map(x => t('lpNeeds')[NEEDS.indexOf(x)] || x).join(', '),driver:p.waste ? t('lpDrv')[4]+': '+p.waste : t('lpDrv')[DRIVERS.indexOf(p.driver)] || p.driver};
   return [...top,el('h1',{},p.name),
-    sect([t(LP.find(x => x[0] === p.section)[1])],el('div',{class:'line'},el('div',{class:'it pj'},el('span',{},el('small',{},t('lpOwner')),el('b',{},p.owner),el('small',{style:'margin-top:8px'},t('lpManager')),el('b',{},p.manager)),el('span',{},lpState(p,k.today)))),
-      p.note && el('dl',{class:'facts'},el('dt',{},t('lpNotes')),el('dd',{},p.note))),
-    sect(t('lpProposal'),el('dl',{class:'facts'},Object.keys(f).filter(x => show[x]).map(x => [el('dt',{},f[x]),el('dd',{},linkOr(show[x]))]).flat())),
-    sect(t('lpMilestones'),...(p.milestones.length ? p.milestones.map(m => el('div',{class:'line'},el('div',{class:'it'},el('span',{},el('b',{},(m.done ? '✓ ' : '')+m.text),el('small',{},[m.owner,m.time].filter(Boolean).join(' · '))),
-      el('span',{},m.due && el('small',{class:!m.done && m.due < k.today ? 'bad' : ''},lpDay(m.due)))))) : [el('p',{class:'empty'},t('lpNoMiles'))]))];
+    lpHead(p,k),
+    sect(t('lpProposal'),el('dl',{class:'facts'},Object.keys(f).filter(x => show[x]).map(x => [el('dt',{},f[x]),el('dd',{},linkOr(show[x]))]).flat()),
+      p.edit && el('div',{class:'acts'},el('a',{class:'btn ghost',href:'#Lean/edit/'+id},t('lpEdit')))),
+    lpMiles(p,k),
+    p.edit && p.section === 'current' && lpClosing(p,k),
+    p.section === 'completed' && sect(t('lpClosed'),el('dl',{class:'facts'},CQ.filter(x => p[x]).map(x => [el('dt',{},t('lpCQ')[x]),el('dd',{},/Yes|No/.test(p[x]) && p[x].length < 4 ? t('lp'+p[x]) : x === 'presentDate' ? lpDay(p[x]) : linkOr(p[x]))]).flat())),
+    k.me.manager && (p.section === 'pending' || p.section === 'future') && lpDecision(p),
+    p.edit && lpMoves(p,k)].filter(Boolean);
+}
+function lpHead(p,k){
+  const warn = lpWarn(), again = p.edit && (p.section === 'future' || p.status === 'changes');
+  const s = sect([t(LP.find(x => x[0] === p.section)[1])],el('div',{class:'line'},el('div',{class:'it pj'},el('span',{},el('small',{},t('lpOwner')),el('b',{},p.owner),el('small',{style:'margin-top:8px'},t('lpManager')),el('b',{},p.manager)),el('span',{},lpState(p,k.today)))),
+    p.note && el('dl',{class:'facts'},el('dt',{},t('lpNotes')),el('dd',{},p.note)),
+    again && el('div',{class:'acts'},el('button',{class:'btn',type:'button',onclick:() => lpGo(p,'pending','',s,warn)},t('lpResubmit'))),warn);
+  s.id = 'lphead'; return s;
+}
+/** Moves the project and shows the result on top. */
+async function lpGo(p,to,note,area,warn){
+  const r = await lpSend({action:'leanMove',id:p.id,seen:p.changed,to,note},area,warn);
+  if (!r) return;
+  if (r.missing) { warn.textContent = t(r.error === 'PAST' ? 'lpDuePast' : 'lpIncomplete'); warn.hidden = false; return; }
+  delete notes_[p.id]; message = ''; good = t({current:'lpOkCurrent',future:'lpOkFuture',changes:'lpOkChanges',pending:'lpOkPending'}[to]); render(); scrollTo(0,0);
+}
+/** Managers: notes and the three buttons. A project saved for later can be approved straight away. */
+function lpDecision(p){
+  const wait = p.section === 'pending', warn = lpWarn(), text = el('textarea',{id:'lpnote',rows:3,maxlength:1000,oninput:() => { notes_[p.id] = text.value; warn.hidden = true; if (text.value) s.dataset.typing = 1; else delete s.dataset.typing; }});
+  text.value = notes_[p.id] || '';
+  const go = to => { if (to === 'changes' && !text.value.trim()) { warn.textContent = t('NOTE'); warn.hidden = false; text.focus(); return; } lpGo(p,to,text.value,s,warn); };
+  const s = sect(t('lpDecide'),el('div',{class:'pform'},el('div',{class:'f'},el('label',{class:'q',for:'lpnote'},t('lpNote')),el('small',{},t(wait ? 'lpNoteHelp' : 'lpNoteOpt')),text)),warn,
+    el('div',{class:'acts'},el('button',{class:'btn',type:'button',onclick:() => go('current')},t('lpApprove')),
+      wait && el('button',{class:'btn ghost',type:'button',onclick:() => go('future')},t('lpToFuture')),wait && el('button',{class:'btn ghost',type:'button',onclick:() => go('changes')},t('lpAsk'))));
+  if (text.value) s.dataset.typing = 1;
+  return s;
+}
+/** The other ways to move a project; each needs a second tap. */
+function lpMoves(p,k){
+  const to = {pending:k.me.manager ? [] : ['future'],future:[],current:['future','pending'],completed:[...(k.me.manager ? ['current'] : []),'future','pending']}[p.section], warn = lpWarn();
+  if (!to.length) return null;
+  const s = sect(t('lpMove'),el('div',{class:'acts'},to.map(x => el('button',{class:'btn ghost',type:'button',onclick:e => { const b = e.currentTarget; twice(b,() => lpGo(p,x,'',s,warn)); }},t({future:'lpToFuture',pending:'lpMoveP',current:'lpMoveC'}[x])))),warn);
+  return s;
+}
+
+/* Milestones: tick, add and change in place. The owner of a milestone may tick it and change its date and time. */
+function lpMiles(p,k){
+  const warn = lpWarn(), redraw = () => { const np = stats.lean.projects.find(x => x.id === p.id); if (!np || !s.isConnected) return; $('lphead').replaceWith(lpHead(np,stats.lean)); s.replaceWith(lpMiles(np,stats.lean)); };
+  const form = m => {
+    const all = p.edit, bad = {}, v = {text:'',due:'',time:'',owner:p.owner,...m}, mid = m ? m.id : newId(), w = lpWarn(), q = t('lpMQ'), n = {
+      text:el('textarea',{rows:2,maxlength:300}),due:el('input',{type:'date'}),time:el('input',{type:'text',maxlength:60,autocomplete:'off',placeholder:t('lpMTime')}),
+      owner:el('select',{},el('option',{value:''},t('lpChoose')),...k.people.map(x => el('option',{value:x.name},x.name)))};
+    const fields = all ? ['text','due','time','owner'] : ['due','time'], cell = f => { n[f].id = 'm_'+f+mid; n[f].value = v[f]; n[f].addEventListener('input',() => { bad[f].textContent = ''; box.classList.remove('x'); cells[f].classList.remove('miss'); }); return cells[f] = el('div',{class:'f'},el('label',{class:'q',for:n[f].id},q[f]),n[f],bad[f] = el('small',{class:'bad'})); }, cells = {};
+    const miss = (list,why) => { list.forEach(f => { cells[f].classList.add('miss'); bad[f].textContent = t(why); }); n[list[0]].focus(); };
+    const close = () => { box.replaceWith(m ? row(m) : adder()); };
+    const box = el('form',{class:'pform','data-typing':'1',novalidate:'',style:'border-top:1px solid var(--line-2)',onsubmit:async e => {
+      e.preventDefault(); const out = Object.fromEntries(fields.map(f => [f,n[f].value.trim()])), need = fields.filter(f => !out[f]);
+      if (need.length) return miss(need,'lpMiss');
+      const r = await lpSend({action:'leanMile',id:p.id,mid,fields:out},box,w); if (!r) return;
+      if (r.missing) return miss(r.missing.filter(f => cells[f]),r.error === 'PAST' ? 'lpPast' : 'lpMiss');
+      redraw();
+    }},all && cell('text'),el('div',{class:'f',style:'border:0;padding-top:0'},el('div',{class:'two'},cell('due'),cell('time'))),all && cell('owner'),w,
+      el('div',{class:'acts'},el('button',{class:'btn',type:'submit'},t('lpSaveM')),el('button',{class:'btn ghost',type:'button',onclick:close},t('lpCancel')),
+        all && m && el('button',{class:'btn ghost',type:'button',onclick:e => { const b = e.currentTarget; twice(b,async () => { if (await lpSend({action:'leanMileDelete',id:p.id,mid},box,w)) redraw(); }); }},t('lpDelM'))));
+    if (all) box.firstChild.style.borderTop = 0; else box.firstChild.style.paddingTop = '14px';
+    return box;
+  };
+  const row = m => {
+    const can = p.edit || (k.me.name && m.owner === k.me.name), late = !m.done && m.due < k.today, c = el('input',{type:'checkbox','aria-label':t('lpDoneM')+': '+m.text,onchange:async () => {
+      const r = await lpSend({action:'leanMile',id:p.id,mid:m.id,fields:{done:c.checked}},line,warn);
+      if (!r) { c.checked = m.done; return; }
+      m.done = c.checked; line.classList.toggle('done',m.done); if (!s.querySelector('form')) redraw();
+    }}); c.checked = m.done; c.disabled = !can;
+    const line = el('div',{class:'ms'+(m.done ? ' done' : '')},el('label',{class:can ? 'can' : ''},c,el('span',{},el('b',{},m.text),el('small',{},[m.owner,m.time].filter(Boolean).join(' · ')),el('small',{class:late ? 'bad' : ''},t(late ? 'lpLate' : 'lpDue').replace('{0}',lpDay(m.due))))),
+      can && el('button',{class:'chip',type:'button','aria-label':t('lpEditM')+': '+m.text,onclick:() => { const x = form(m); line.replaceWith(x); x.querySelector('textarea,input').focus(); }},t('lpEditM')));
+    return line;
+  };
+  const adder = () => el('div',{class:'acts'},el('button',{class:'btn ghost',type:'button',onclick:e => { const x = form(); e.currentTarget.parentNode.replaceWith(x); x.querySelector('textarea').focus(); }},'+ '+t('lpAddM')));
+  const s = sect(t('lpMilestones'),...(p.milestones.length ? p.milestones.map(row) : [el('p',{class:'empty'},t('lpNoMiles'))]),warn,p.edit && adder());
+  s.id = 'lpmiles'; return s;
+}
+
+/* Closing questions. Answers are kept on this device while typing, saved with a button, and checked before the project is completed. */
+const CQ = ['results','resultsNote','present','presentDate','docs','docsLink','told','keeper'];
+function lpClosing(p,k,open_){
+  const key = p.id+':close', left = kept()[keepKey(key)];
+  if (!open_ && !left && !CQ.some(f => p[f])) { const s = sect(t('lpClose'),el('p',{class:'empty'},t('lpFold')),el('div',{class:'acts'},el('button',{class:'btn ghost',type:'button',onclick:() => { const n = lpClosing(p,k,true); s.replaceWith(n); n.querySelector('.chip').focus(); }},t('lpStart')))); s.id = 'lpclose'; return s; }
+  const v = Object.fromEntries(CQ.map(f => [f,(left || p)[f] || ''])), q = t('lpCQ'), rows = {}, bad = {}, warn = lpWarn(), open = p.milestones.filter(m => !m.done).length;
+  const touch = f => { keep(key,v); s.dataset.typing = 1; rows[f].classList.remove('miss'); bad[f].textContent = ''; warn.hidden = true; vis(); };
+  const vis = () => { rows.resultsNote.hidden = v.results !== 'No'; rows.presentDate.hidden = v.present !== 'Yes'; };
+  const yesNo = f => { const b = x => el('button',{class:'chip',type:'button','aria-pressed':String(v[f] === x),onclick:() => { v[f] = x; rows[f].querySelectorAll('.chip').forEach((c,i) => c.setAttribute('aria-pressed',String((i ? 'No' : 'Yes') === x))); touch(f); }},t('lp'+x));
+    return rows[f] = el('div',{class:'f',role:'group','aria-label':q[f]},el('span',{class:'q'},q[f]),el('div',{class:'chips'},b('Yes'),b('No')),bad[f] = el('small',{class:'bad'})); };
+  const field = (f,n,more) => { n.id = 'c_'+f; n.value = v[f]; n.addEventListener(n.tagName === 'SELECT' ? 'change' : 'input',() => { v[f] = n.value; touch(f); }); return rows[f] = el('div',{class:'f'},el('label',{class:'q',for:n.id},q[f]),n,bad[f] = el('small',{class:'bad'}),more); };
+  const dates = [...new Set([...k.dates.filter(d => d >= k.today),v.presentDate].filter(Boolean))].sort(), day = d => el('option',{value:d},dayText(d,{month:'long',day:'numeric',year:'numeric'}));
+  const nd = el('input',{type:'date',min:k.today,'aria-label':t('lpAddDate')}), addDate = k.me.manager && el('details',{style:'margin-top:8px'},el('summary',{style:'min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--brand);cursor:pointer'},'+ '+t('lpAddDate')),
+    el('div',{style:'display:flex;gap:8px;align-items:center'},nd,el('button',{class:'btn ghost',type:'button',style:'margin-top:8px',onclick:async () => { if (!nd.value) return nd.focus(); const d = nd.value; if (await lpSend({action:'leanDate',date:d},s,warn)) { v.presentDate = d; keep(key,v); s.replaceWith(lpClosing(p,stats.lean,true)); } }},t('lpAdd'))));
+  const save = async finish => {
+    CQ.forEach(f => { rows[f].classList.remove('miss'); bad[f].textContent = ''; });
+    const r = await lpSend({action:'leanClose',id:p.id,seen:p.changed,answers:v,finish},s,warn); if (!r) return;
+    if (r.missing) {
+      r.missing.forEach(f => { rows[f].classList.add('miss'); bad[f].textContent = t(r.error === 'MUST_YES' ? 'lpMust' : f === 'docsLink' ? 'lpLink' : 'lpMiss'); });
+      warn.textContent = t(r.error); warn.hidden = false; const f = CQ.find(x => r.missing.includes(x)); rows[f].scrollIntoView({block:'center'}); return;
+    }
+    keep(key); message = ''; good = t(finish ? 'lpOkDone' : 'lpSavedOk'); render(); scrollTo(0,0);
+  };
+  const pick = list => el('select',{},el('option',{value:''},t('lpChoose')),...list);
+  const s = sect(t('lpClose'),el('p',{class:'empty'},t('lpCloseInfo')),el('div',{class:'pform',style:'border-top:1px solid var(--line-2)'},
+    yesNo('results'),field('resultsNote',el('textarea',{rows:3,maxlength:1000})),yesNo('present'),field('presentDate',pick(dates.map(day)),addDate),yesNo('docs'),field('docsLink',el('input',{type:'url',maxlength:600,placeholder:'https://',autocomplete:'off'})),yesNo('told'),field('keeper',pick(k.people.map(x => el('option',{value:x.name},x.name))))),
+    open > 0 && el('p',{class:'empty'},open === 1 ? t('lpOpenM1') : t('lpOpenM').replace('{0}',fmt(open))),warn,
+    el('div',{class:'acts'},el('button',{class:'btn',type:'button',onclick:() => save(true)},t('lpFinish')),el('button',{class:'btn ghost',type:'button',onclick:() => save(false)},t('lpSaveA'))));
+  s.id = 'lpclose'; vis(); return s;
 }
 
 /* The proposal form. Every change is kept on this device at once and saved in the sheet 1.5 seconds after the last key. */
@@ -721,24 +872,27 @@ let pf = null;   // the open form: {id, fields, dirty, busy, timer, miss, state}
 const kept = () => { try { return JSON.parse(store.get('leanKept')) || {}; } catch (e) { return {}; } }, keepKey = id => (data.email || '')+' '+id;
 function keep(id,fields){ const all = kept(); if (fields) all[keepKey(id)] = fields; else delete all[keepKey(id)]; store.set('leanKept',Object.keys(all).length ? JSON.stringify(all) : null); }
 
-function openForm(id){
-  const k = stat({action:'lean'}), p = id && k.projects.find(x => x.id === id && x.section === 'draft'), left = id && kept()[keepKey(id)];
-  if (id && !p && !left) return null;
+const newId = () => [...crypto.getRandomValues(new Uint8Array(12))].map(n => (n%36).toString(36)).join('');
+function openForm(id,edit){
+  const k = stat({action:'lean'}), p = id && k.projects.find(x => x.id === id && (edit ? x.section !== 'draft' && x.edit : x.section === 'draft')), key = edit ? id+':edit' : id, left = id && kept()[keepKey(key)];
+  if (id && !p && (edit || !left)) return null;
   const fields = {}; PF.forEach(([f]) => fields[f] = (left || p || {})[f] || (f === 'needs' ? [] : ''));
   if (!id) fields.owner = k.me.name;
-  return {id:id || [...crypto.getRandomValues(new Uint8Array(12))].map(n => (n%36).toString(36)).join(''),fields,dirty:!!left,busy:false,timer:0,miss:{},state:''};
+  const own = id || newId();
+  return {id:own,key:key || own,edit:!!edit,seen:left && left.seen || p && p.changed,fields,dirty:!!left,busy:false,timer:0,miss:{},state:''};
 }
-function proposeView(id){
-  const top = [back('#Lean',deptName('Lean')),el('h1',{},t('lpPropose'))], wait = waiting({action:'lean'});
+function proposeView(id,edit){
+  const top = [edit ? back('#Lean/project/'+id,t('lpGoBack')) : back('#Lean',deptName('Lean')),el('h1',{},t(edit ? 'lpEditT' : 'lpPropose'))], wait = waiting({action:'lean'});
   if (wait) return [...top,wait];
-  if (!pf || pf.gone || pf.id !== id) pf = openForm(id);
+  if (!pf || pf.gone || pf.id !== id || pf.edit !== !!edit) pf = openForm(id,edit);
   if (!pf) return [...top,el('p',{class:'note'},t('lpGone'))];
-  const me = pf, v = me.fields, k = stat({action:'lean'}), rows = {};
+  const me = pf, v = me.fields, k = stat({action:'lean'}), rows = {}, old = edit && k.projects.find(x => x.id === id), again = old && (old.section === 'future' || old.status === 'changes');
   const info = el('small',{role:'status'}), warn = el('p',{class:'note',role:'alert',hidden:'',style:'margin:12px 14px'});
-  me.tell = () => { info.textContent = me.state === 'saved' ? t('lpSaved').replace('{0}',new Date(me.at).toLocaleTimeString(lang === 'es' ? 'es-US' : 'en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles'})) : t({saving:'lpSaving',failed:'lpNotSaved'}[me.state] || 'lpAuto'); };
+  me.tell = () => { info.textContent = edit ? (me.dirty ? t('lpKept') : '') : me.state === 'saved' ? t('lpSaved').replace('{0}',new Date(me.at).toLocaleTimeString(lang === 'es' ? 'es-US' : 'en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles'})) : t({saving:'lpSaving',failed:'lpNotSaved'}[me.state] || 'lpAuto'); };
   me.warn = m => { warn.textContent = m; warn.hidden = !m; };
   const touched = f => {
-    me.dirty = true; keep(me.id,v); if (me.miss[f]) { delete me.miss[f]; mark(f); if (!Object.keys(me.miss).length) me.warn(''); }
+    me.dirty = true; keep(me.key,edit ? {...v,seen:me.seen} : v); if (me.miss[f]) { delete me.miss[f]; mark(f); if (!Object.keys(me.miss).length) me.warn(''); }
+    if (edit) return me.tell();
     if (location.hash !== '#Lean/draft/'+me.id) history.replaceState(null,'','#Lean/draft/'+me.id);   // a reload comes back to this form
     clearTimeout(me.timer); me.timer = setTimeout(() => saveForm(me),1500);
   };
@@ -751,38 +905,40 @@ function proposeView(id){
     if (f === 'owner' || f === 'manager' || f === 'driver') {
       const list = f === 'driver' ? DRIVERS.map((x,i) => [x,t('lpDrv')[i]]) : k.people.filter(p => f === 'owner' || p.manager).map(p => [p.name,p.name]);
       n = el('select',{},el('option',{value:''},t('lpChoose')),...list.map(x => el('option',{value:x[0]},x[1])));
-    } else n = ['process','why','result'].includes(f) ? el('textarea',{maxlength:max,rows:f === 'why' ? 4 : 2}) : f === 'due' ? el('input',{type:'date',min:k.today}) : el('input',{type:'text',maxlength:max,autocomplete:'off'});
+    } else n = ['process','why','result'].includes(f) ? el('textarea',{maxlength:max,rows:f === 'why' ? 4 : 2}) : f === 'due' ? el('input',{type:'date',min:edit ? '' : k.today}) : el('input',{type:'text',maxlength:max,autocomplete:'off'});
     n.id = id_; n.value = v[f]; n.setAttribute('aria-describedby','e_'+f);
     n.addEventListener(n.tagName === 'SELECT' ? 'change' : 'input',() => { v[f] = n.value; if (f === 'driver') { rows.waste.hidden = n.value !== DRIVERS[4]; } touched(f); });
     return rows[f] = el('div',{class:'f'},el('label',{class:'q',for:id_},title),help && el('small',{},help),n,bad);
   };
-  const send = el('button',{class:'btn',type:'submit'},t('lpSubmit')), del = el('button',{class:'btn ghost',type:'button',onclick:async () => {
-    if (del.dataset.sure !== '1') { del.dataset.sure = '1'; del.textContent = t('sureDel'); return; }
+  const label = t(edit ? (again ? 'lpResubmit' : 'lpSave') : 'lpSubmit'), send = el('button',{class:'btn',type:'submit'},label), only = again && el('button',{class:'btn ghost',type:'submit','data-only':'1'},t('lpSave')), del = el('button',{class:'btn ghost',type:'button',onclick:async () => {
+    if (edit) { keep(me.key); pf = null; delete stats.lean; location.hash = 'Lean/project/'+id; return; }
+    if (del.dataset.sure !== '1') { del.dataset.sure = '1'; del.textContent = t('lpSure'); return; }
     clearTimeout(me.timer); me.gone = true; del.disabled = true; while (me.busy) await new Promise(r => setTimeout(r,200));
     let r = null; try { r = await api({action:'leanDelete',id:me.id}); } catch (e) {}
     if (r && r.error === 'SESSION_EXPIRED') return signOut();
     if (!r || !r.ok) { me.gone = del.disabled = false; return me.warn(t(r ? r.error : 'ERR')); }
     keep(me.id); stats.lean = {...r,at:Date.now()}; pf = null; location.hash = 'Lean';
-  }},t('lpDelete'));
+  }},t(edit ? 'lpDiscard' : 'lpDelete'));
   const form = el('form',{class:'sect pform',novalidate:'',onsubmit:async e => {
     e.preventDefault(); me.warn('');
+    const submit = !edit || again && !(e.submitter && e.submitter.dataset.only);
     const need = PF.map(x => x[0]).filter(f => f !== 'needs' && (f !== 'waste' || v.driver === DRIVERS[4]) && !v[f].trim());
-    me.miss = Object.fromEntries(need.map(f => [f,'lpMiss'])); if (v.due && v.due < k.today) me.miss.due = 'lpPast';
-    const stop = m => { PF.forEach(x => mark(x[0])); me.warn(t(m)); send.disabled = false; send.textContent = t('lpSubmit'); const f = PF.find(x => me.miss[x[0]]); if (f) { const n = $('f_'+f[0]); n.focus({preventScroll:true}); rows[f[0]].scrollIntoView({block:'center'}); } };
+    me.miss = Object.fromEntries(need.map(f => [f,'lpMiss'])); if (v.due && v.due < k.today && (submit || v.due !== old.due)) me.miss.due = 'lpPast';
+    const stop = m => { PF.forEach(x => mark(x[0])); me.warn(t(m)); send.disabled = false; if (only) only.disabled = false; send.textContent = label; const f = PF.find(x => me.miss[x[0]]); if (f) { const n = $('f_'+f[0]); n.focus({preventScroll:true}); rows[f[0]].scrollIntoView({block:'center'}); } };
     if (Object.keys(me.miss).length) return stop(need.length ? 'FILL_IN' : 'PAST');
-    clearTimeout(me.timer); send.disabled = true; send.textContent = t('sending'); while (me.busy) await new Promise(r => setTimeout(r,200));
-    me.busy = true; let r = null; try { r = await api({action:'leanSubmit',id:me.id,fields:v}); } catch (x) {} me.busy = false;
+    clearTimeout(me.timer); send.disabled = true; if (only) only.disabled = true; send.textContent = t('sending'); while (me.busy) await new Promise(r => setTimeout(r,200));
+    me.busy = true; let r = null; try { r = await api(edit ? {action:'leanEdit',id:me.id,seen:me.seen,fields:v,submit} : {action:'leanSubmit',id:me.id,fields:v}); } catch (x) {} me.busy = false;
     if (r && r.error === 'SESSION_EXPIRED') return signOut();
-    if (!r || !r.ok) { (r && r.missing || []).forEach(f => me.miss[f] = r.error === 'PAST' ? 'lpPast' : 'lpMiss'); return stop(r ? r.error : 'ERR'); }
-    clearTimeout(me.timer); me.gone = true; keep(me.id); stats.lean = {...r,at:Date.now()}; pf = null; history.replaceState(null,'','#Lean'); good = t('lpSent'); render(); scrollTo(0,0);
-  }},...PF.map(field),warn,el('div',{class:'savebar'},info,send));
+    if (!r || !r.ok) { (r && r.missing || []).forEach(f => me.miss[f] = r.error === 'PAST' ? 'lpPast' : 'lpMiss'); return stop(r ? (r.error === 'CHANGED' ? 'lpClash' : r.error) : 'ERR'); }
+    clearTimeout(me.timer); me.gone = true; keep(me.key); stats.lean = {...r,at:Date.now()}; pf = null; history.replaceState(null,'',edit ? '#Lean/project/'+id : '#Lean'); good = t(submit ? 'lpSent' : 'lpSavedOk'); render(); scrollTo(0,0);
+  }},...PF.map(field),warn,el('div',{class:'savebar'},info,only,send));
   rows.waste.hidden = v.driver !== DRIVERS[4]; me.tell(); PF.forEach(x => mark(x[0]));
-  if (me.dirty && !me.busy) { clearTimeout(me.timer); me.timer = setTimeout(() => saveForm(me),1500); }   // left over from last time
+  if (me.dirty && !me.busy && !edit) { clearTimeout(me.timer); me.timer = setTimeout(() => saveForm(me),1500); }   // left over from last time
   return [...top,form,el('div',{style:'text-align:center;margin-bottom:14px'},del)];
 }
 /** One save at a time. What was typed meanwhile is saved right after. Failed: again after 8 seconds. */
 async function saveForm(me){
-  if (me.busy || me.gone || !me.dirty) return;
+  if (me.busy || me.gone || !me.dirty || me.edit) return;
   me.busy = true; me.dirty = false; me.state = 'saving'; me.tell();
   const sent = JSON.stringify(me.fields); let r = null;
   try { r = await api({action:'leanSave',id:me.id,fields:JSON.parse(sent)}); } catch (e) {}
