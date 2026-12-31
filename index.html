@@ -214,6 +214,33 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .pickbar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pickbox{position:fixed;z-index:59;pointer-events:none;border:3px solid #d9730d;background:#d9730d26;border-radius:8px}
 .picking,.picking *{cursor:pointer!important}
+.propose{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px}
+.propose .icon{width:20px;height:20px}
+.pj small{display:block}
+.pj .st{font-weight:700;color:var(--ink)}
+.pj .st.wait{color:#8a5300}
+.pj .st.redo,.pj .num small.bad,.pj small.bad{color:#c2372a}
+.facts a{color:var(--brand);font-weight:700}
+.pj .bar{display:block;width:84px;height:6px;border-radius:3px;background:var(--line-2);margin:4px 0 2px auto;overflow:hidden}
+.pj .bar i{display:block;height:100%;background:var(--c,var(--brand))}
+.pj .go{margin-left:0}
+.pform{display:block;overflow:visible}
+.pform .f{display:block;padding:14px;border-top:1px solid var(--line-2)}
+.pform .f:first-of-type{border-top:0}
+.pform .q{display:block;font-weight:700}
+.pform .q+small,.pform .f>small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.pform input,.pform select,.pform textarea{margin-top:8px}
+.pform .f>.bad{color:#c2372a;font-weight:700}
+.pform .miss input,.pform .miss select,.pform .miss textarea{border-color:#c2372a}
+.pform fieldset{border:0;margin:0;min-width:0}
+.pform .ck{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.pform .ck input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--brand)}
+.savebar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);border-radius:0 0 14px 14px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
+.savebar small{color:var(--muted);font-size:14px}
+@media (max-width:899px){.savebar{bottom:calc(64px + env(safe-area-inset-bottom))}}
+.facts{margin:0;padding:4px 14px 10px}
+.facts dt{font-size:14px;color:var(--muted);margin-top:10px}
+.facts dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
 .about{background:var(--paper);border-radius:12px;padding:10px 12px;margin-top:10px;overflow-wrap:anywhere}
 .about small{display:block;color:var(--muted);font-size:14px}
 .about button{display:block;min-height:44px;border:0;background:none;padding:0;color:var(--brand);font:700 15px var(--font);text-decoration:underline;cursor:pointer}
@@ -241,9 +268,9 @@ dialog .ghost{margin-top:12px}
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v15
+// CT App v16
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v15';
+const VERSION = 'v16';
 const NUMBER_PAGES = ['wastage','quality'];   // under Ops
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
@@ -255,7 +282,7 @@ const COLORS = {Ops:['#145c47','#dfeee8'],Purchasing:['#8a5300','#fbeed3'],Logis
   Lean:['#6241a8','#ebe5f8'],'Facility maintenance':['#0f6b78','#dcf0f2'],CTG:['#4c6a22','#e9f1dc']};
 const paint = (n,where) => { const c = COLORS[where]; if (c) { n.style.setProperty('--c',c[0]); n.style.setProperty('--ct',c[1]); } return n; };
 const ICONS = {
-  home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',Lean:'M4 18l6-6 4 4 6-8M15 8h5v5',Sales:'M4 4h2l2.4 11h9.8L20 7H7M9 20h.01M17 20h.01',
+  plus:'M12 5v14M5 12h14',home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',Lean:'M4 18l6-6 4 4 6-8M15 8h5v5',Sales:'M4 4h2l2.4 11h9.8L20 7H7M9 20h.01M17 20h.01',
   Ops:'M9 4h6v3H9zM9 5H5v16h14V5h-4M8.5 13l2.5 2.5 4.5-4.5',Purchasing:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',
   Logistics:'M2 6h12v10H2zM14 10h4l4 3v3h-8zM6.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM17.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z',
   'Facility maintenance':'M14.5 6.5a4 4 0 015-1.2L17 7.8 18 9l2.6-2.4a4 4 0 01-5.4 5L8 19a2 2 0 01-3-3l7.3-7a4 4 0 012.2-2.5z',
@@ -266,6 +293,12 @@ const T = {
   en:{why:'Why we built this app: quick access to all apps and data.',msgs:'Messages to people',msgsInfo:'Only the people you choose see the message, on their Home page. It goes away when they tap Got it or when the end date is over.',to:'To',msg:'Message',sent:'Sent messages',from:'Message from',gotIt:'Got it',readBy:'Read by',nobody:'nobody yet',sentTo:'To',msgSent:'Sent.',del:'Delete',sureDel:'Delete for everyone?',BAD_MESSAGE:'Choose at least one person and write a message (up to 1,000 characters).',menu:'Menu',lang:'Language',admin:'Admin',heads:'Headlines',headsInfo:'One headline per page. It shows through the end date (Pacific time). No end date = it stays until you change it.',
     text:'Headline',until:'Show until (optional)',clear:'Clear',saved:'Saved.',cleared:'Cleared.',on:'Showing now',onUntil:'Showing until',ended:'Ended on',off:'No headline',by:'Last change:',home:'Main page',
     ADMINS_ONLY:'Only admins can do this.',BAD_HEADLINE:'Use up to 200 characters and a valid date.',PAST:'The end date is in the past. Choose today or later.',CHANGED:'Someone else just changed this headline. This is the new one.',fb:'Give feedback',out:'Log out',close:'Close',q1:'The app is easy to use.',q2:'The app helps me do my work.',q3:'What should we improve? (optional)',
+    lpDrafts:'Your unfinished proposals',lpDraftsInfo:'Only you and the owner see these.',lpUntitled:'No name yet',lpGoOn:'Continue',
+    lpQ:{name:['Project name'],owner:['Project owner'],manager:['Project manager','Needed for approval.'],process:['Process','Include link of process from Notion here. If no process/documentation exists, describe it in 1 sentence.'],driver:['Primary driver','What is the primary improvement driving this change?'],waste:['Which LEAN waste?'],why:['What & why?','Describe the change & what is driving it.'],result:['What will be the LEAN result of the change?','Ex. Reduce time taken on task by 15 minutes.'],people:['Who will need to be involved to get this project to completion?','You can write in any names.'],ownerTime:['Owner time','How much time do you estimate it will take you? Ex. 6 hours'],otherTime:['Contributor time','Everyone else together. Write 0 if nobody else.'],due:['Completion date','When do you expect to complete this project?'],needs:['Will this project require any of the following?','Check all that apply.']},
+    lpDrv:['Automation','Reduce steps/Simplify a process','Reduce time/Increase efficiency of a process','Increase customer value of what is offered by Cascade','Reducing another LEAN waste'],lpNeeds:['Recurring Claude automation','New app','New Google Sheet','Development support from Mika','Updates to GrowFlo'],
+    lpChoose:'Choose…',lpSubmit:'Submit for approval',lpSaving:'Saving…',lpSaved:'Saved {0}',lpNotSaved:'Not saved yet. Trying again.',lpAuto:'Saves as you type.',lpDelete:'Delete this proposal',lpSent:'Submitted. It is now in Pending Projects.',FILL_IN:'Please fill in the fields marked in red.',lpMiss:'Please fill this in.',lpPast:'This date is in the past.',NOT_YOURS:'Only the owner can change this proposal.',ALREADY_SENT:'This proposal was already submitted.',TOO_MANY_DRAFTS:'You have 20 unfinished proposals. Please finish or delete one first.',
+    lpPropose:'Propose Project',lpCurrent:'Current Projects',lpPending:'Pending Projects',lpFuture:'Future Projects',lpCompleted:'Completed Projects',lpNone:'No projects here.',lpWaiting:'Waiting for approval',lpChanges:'Changes requested',lpOwner:'Owner',lpManager:'Manager',lpMiles:'{0} of {1} milestones',lpNoMiles:'No milestones yet',lpDue:'Due {0}',lpLate:'Past due {0}',lpDone:'Completed {0}',lpGone:'This project was not found. It may have been removed.',
+    lpF:{process:'Process',driver:'Primary driver',why:'What & why',result:'LEAN result',people:'Who is involved',ownerTime:'Owner time',otherTime:'Contributor time',due:'Completion date',needs:'Requires'},lpProposal:'Proposal',lpMilestones:'Milestones',lpNotes:'Notes on status',
     whoT:'Who sees what',users:'Users',whoInfo:'Tap what each person may see. It is saved at once.',whoAdmins:'Admins see everything:',whoBroken:'The tab Department Access in the CT App sheet cannot be read. Was it renamed or a column changed? Until it is fixed, normal users see only the Home page.',whoNone:'There are no normal users yet, only admins.',whoAdd:'Add or remove people',whoAddInfo:'Opens the Google Sheet. Tick CT App for the person.',onlyHome:'sees only the Home page',money:'$ Sales and margin',moneyInfo:'$ numbers are not in the app yet.',noDept:'You have no departments yet. Ask an admin for access.',noPage:'You do not have access to this page. Ask an admin.',BAD_ACCESS:'This person is not in the list any more. Reload the page.',NO_ACCESS:'You do not have access to this page. Ask an admin.',
     pickT:'Tap what your feedback is about',pickAll:'Whole page',pickShot:'Taking a screenshot…',pickAgain:'Choose something else',cancelP:'Cancel',menuP:'Menu',
     kindQ:'What is it?',problem:'Problem',idea:'Idea',confusing:'Confusing',ph_problem:'What went wrong?',ph_idea:'What would make this better?',ph_confusing:'What was unclear?',ph_:'What happened, or what would you like?',
@@ -291,6 +324,12 @@ const T = {
   es:{why:'Por qué creamos esta app: acceso rápido a todas las apps y los datos.',msgs:'Mensajes a personas',msgsInfo:'Solo las personas que elijas ven el mensaje, en su página de inicio. Desaparece cuando tocan Entendido o cuando pasa la fecha final.',to:'Para',msg:'Mensaje',sent:'Mensajes enviados',from:'Mensaje de',gotIt:'Entendido',readBy:'Leído por',nobody:'nadie todavía',sentTo:'Para',msgSent:'Enviado.',del:'Borrar',sureDel:'¿Borrar para todos?',BAD_MESSAGE:'Elige al menos una persona y escribe un mensaje (hasta 1,000 caracteres).',menu:'Menú',lang:'Idioma',admin:'Administración',heads:'Titulares',headsInfo:'Un titular por página. Se muestra hasta el final de la fecha indicada (hora del Pacífico). Sin fecha, se queda hasta que lo cambies.',
     text:'Titular',until:'Mostrar hasta (opcional)',clear:'Borrar',saved:'Guardado.',cleared:'Borrado.',on:'Visible ahora',onUntil:'Visible hasta el',ended:'Terminó el',off:'Sin titular',by:'Último cambio:',home:'Página principal',
     ADMINS_ONLY:'Solo los administradores pueden cambiar los titulares.',BAD_HEADLINE:'Usa hasta 200 caracteres y una fecha válida.',PAST:'La fecha final ya pasó. Elige hoy o una fecha posterior.',CHANGED:'Otra persona acaba de cambiar este titular. Este es el nuevo.',fb:'Enviar comentarios',out:'Cerrar sesión',close:'Cerrar',q1:'La app es fácil de usar.',q2:'La app me ayuda a hacer mi trabajo.',q3:'¿Qué deberíamos mejorar? (opcional)',
+    lpDrafts:'Tus propuestas sin terminar',lpDraftsInfo:'Solo tú y el responsable las ven.',lpUntitled:'Todavía sin nombre',lpGoOn:'Continuar',
+    lpQ:{name:['Nombre del proyecto'],owner:['Responsable del proyecto'],manager:['Gerente del proyecto','Necesario para la aprobación.'],process:['Proceso','Pega el enlace de Notion. ¿Todavía no hay documentación? Describe el proceso en 1 frase.'],driver:['Motivo principal','¿Cuál es la mejora principal de este cambio?'],waste:['¿Qué desperdicio LEAN?'],why:['¿Qué y por qué?','Describe el cambio y el motivo.'],result:['¿Cuál será el resultado LEAN?','Ejemplo: 15 minutos menos para esta tarea.'],people:['¿Quién tiene que participar?','Escribe los nombres que quieras, con comas.'],ownerTime:['Tiempo del responsable','Tu estimación, por ejemplo 6 horas.'],otherTime:['Tiempo de los demás','Todos los demás juntos. Escribe 0 si no hay nadie.'],due:['Fecha de finalización','¿Cuándo esperas terminar?'],needs:['¿El proyecto necesita algo de esto?','Marca todo lo que corresponda.']},
+    lpDrv:['Automatización','Reducir pasos / simplificar un proceso','Reducir tiempo / hacer un proceso más eficiente','Aumentar el valor para el cliente de lo que ofrece Cascade','Reducir otro desperdicio LEAN'],lpNeeds:['Automatización periódica con Claude','App nueva','Hoja de Google nueva','Apoyo de desarrollo de Mika','Cambios en GrowFlo'],
+    lpChoose:'Elegir…',lpSubmit:'Enviar para aprobación',lpSaving:'Guardando…',lpSaved:'Guardado {0}',lpNotSaved:'Todavía sin guardar. Se intenta de nuevo.',lpAuto:'Se guarda mientras escribes.',lpDelete:'Eliminar esta propuesta',lpSent:'Enviado. Ahora está en Proyectos pendientes.',FILL_IN:'Completa los campos marcados en rojo.',lpMiss:'Completa este campo.',lpPast:'Esta fecha ya pasó.',NOT_YOURS:'Solo el responsable puede cambiar esta propuesta.',ALREADY_SENT:'Esta propuesta ya se envió.',TOO_MANY_DRAFTS:'Tienes 20 propuestas sin terminar. Termina o elimina una primero.',
+    lpPropose:'Proponer proyecto',lpCurrent:'Proyectos actuales',lpPending:'Proyectos pendientes',lpFuture:'Proyectos futuros',lpCompleted:'Proyectos completados',lpNone:'No hay proyectos aquí.',lpWaiting:'Esperando aprobación',lpChanges:'Se pidieron cambios',lpOwner:'Responsable',lpManager:'Gerente',lpMiles:'{0} de {1} etapas',lpNoMiles:'Todavía sin etapas',lpDue:'Fecha: {0}',lpLate:'Atrasado: {0}',lpDone:'Completado: {0}',lpGone:'No se encontró este proyecto. Es posible que se haya eliminado.',
+    lpF:{process:'Proceso',driver:'Motivo principal',why:'Qué y por qué',result:'Resultado LEAN',people:'Quién participa',ownerTime:'Tiempo del responsable',otherTime:'Tiempo de los demás',due:'Fecha de finalización',needs:'Requiere'},lpProposal:'Propuesta',lpMilestones:'Etapas',lpNotes:'Notas sobre el estado',
     whoT:'Quién ve qué',users:'Usuarios',whoInfo:'Toca lo que cada persona puede ver. Se guarda al momento.',whoAdmins:'Los administradores ven todo:',whoBroken:'No se puede leer la pestaña Department Access de la hoja CT App. ¿Se cambió el nombre o una columna? Hasta que se arregle, los usuarios normales solo ven la página de inicio.',whoNone:'Todavía no hay usuarios normales, solo administradores.',whoAdd:'Añadir o quitar personas',whoAddInfo:'Abre la hoja de Google. Marca CT App para la persona.',onlyHome:'solo ve la página de inicio',money:'$ Ventas y margen',moneyInfo:'Los números de $ todavía no están en la app.',noDept:'Todavía no tienes departamentos. Pide acceso a un administrador.',noPage:'No tienes acceso a esta página. Pídelo a un administrador.',BAD_ACCESS:'Esta persona ya no está en la lista. Recarga la página.',NO_ACCESS:'No tienes acceso a esta página. Pídelo a un administrador.',
     pickT:'Toca sobre qué es tu comentario',pickAll:'Toda la página',pickShot:'Tomando captura de pantalla…',pickAgain:'Elegir otra cosa',cancelP:'Cancelar',menuP:'Menú',
     kindQ:'¿Qué es?',problem:'Problema',idea:'Idea',confusing:'Confuso',ph_problem:'¿Qué salió mal?',ph_idea:'¿Cómo sería mejor?',ph_confusing:'¿Qué no quedó claro?',ph_:'¿Qué pasó o qué te gustaría?',
@@ -349,7 +388,7 @@ async function api(body){
   return res.json();
 }
 
-function signOut(){ token = null; data = null; drafts = {}; letter_ = {to:[],text:'',until:''}; Object.keys(stats).forEach(k => delete stats[k]); store.set('token',null); render(); }
+function signOut(){ if (pf) { clearTimeout(pf.timer); pf.gone = true; pf = null; } token = null; data = null; drafts = {}; letter_ = {to:[],text:'',until:''}; Object.keys(stats).forEach(k => delete stats[k]); store.set('token',null); render(); }
 
 async function call(body){
   message = good = '';
@@ -371,7 +410,7 @@ async function load(){
 // A tab left open gets fresh headlines and shortcuts when you come back to it.
 let loadedAt = 0;
 document.addEventListener('visibilitychange',async () => {
-  if (document.hidden || !data || Date.now() - loadedAt < 300000 || adding || box.open || $('sbox').open || location.hash === '#admin') return;
+  if (document.hidden || !data || Date.now() - loadedAt < 300000 || adding || /^#Lean\/(propose|draft)/.test(location.hash) || box.open || $('sbox').open || location.hash === '#admin') return;
   try { const r = await api({action:'load'}); if (r.ok && !adding && !box.open && location.hash !== '#admin') { data = r; loadedAt = Date.now(); render(); } } catch (e) {}
 });
 
@@ -495,12 +534,13 @@ function render(){
   const headline = place => el('div',{class:'headline'},el('b',{},head(place)));
   const isAdmin = data.role === 'admin', onAdmin = isAdmin && location.hash === '#admin';
   nav(onAdmin ? 'admin' : dept && canSee(dept[0]) ? dept[0] : 'home',isAdmin);
-  const view = onAdmin ? adminView() : dept && !canSee(dept[0]) ? [back('#',t('navHome')),el('p',{class:'note'},t('noPage'))] : path[0] === 'Logistics' && path[1] === 'routes' ? routesView(path[2],path[3]) : path[0] === 'Purchasing' && ['nostock','slow'].includes(path[1]) ? stockView(path[1]) : path[0] === 'Ops' && path[1] === 'trucks' ? trucksView(path[2]) : path[0] === 'Ops' && path[1] === 'wastage' ? wastageView(path[2]) : path[0] === 'Ops' && path[1] === 'quality' ? qualityView(path[2],path[3]) : dept ? [
+  const view = onAdmin ? adminView() : dept && !canSee(dept[0]) ? [back('#',t('navHome')),el('p',{class:'note'},t('noPage'))] : path[0] === 'Lean' && path[1] === 'project' ? projectView(path[2]) : path[0] === 'Lean' && (path[1] === 'propose' || path[1] === 'draft') ? proposeView(path[2]) : path[0] === 'Logistics' && path[1] === 'routes' ? routesView(path[2],path[3]) : path[0] === 'Purchasing' && ['nostock','slow'].includes(path[1]) ? stockView(path[1]) : path[0] === 'Ops' && path[1] === 'trucks' ? trucksView(path[2]) : path[0] === 'Ops' && path[1] === 'wastage' ? wastageView(path[2]) : path[0] === 'Ops' && path[1] === 'quality' ? qualityView(path[2],path[3]) : dept ? [
     el('h1',{class:'dept'},el('span',{class:'badge'},icon(dept[0])),label(dept)),
     head(dept[0]) && headline(dept[0]),
     dept[0] === 'Ops' && trucksBlock(),
     dept[0] === 'Logistics' && routesBlock(),
     dept[0] === 'Purchasing' && stockBlock(),
+    dept[0] === 'Lean' && leanBlock(),
     dept[0] === 'Ops' && sect(t('numbers'),...NUMBER_PAGES.map(n => numberTile('Ops',n))),
     shared(dept[0],t('short'))
   ] : [
@@ -541,8 +581,8 @@ function stat(body){
     stats[key] = r.ok ? {...r,at:Date.now()} : {error:true,at:Date.now()};
   },() => { stats[key] = {error:true,at:Date.now()}; }).then(() => {
     if (!data) return;
-    const blocks = {trucks:trucksBlock,routes:routesBlock,stock:stockBlock}, id = Object.keys(blocks).find($);   // only this block, so an open form keeps its focus
-    if (id && !/\//.test(location.hash)) $(id).replaceWith(blocks[id]()); else if (/^#(Ops|Logistics|Purchasing)\//.test(location.hash)) render();
+    const blocks = {trucks:trucksBlock,routes:routesBlock,stock:stockBlock,lean:leanBlock}, id = Object.keys(blocks).find($);   // only this block, so an open form keeps its focus
+    if (id && !/\//.test(location.hash)) $(id).replaceWith(blocks[id]()); else if (/^#(Ops|Logistics|Purchasing|Lean)\//.test(location.hash)) render();
   });
   return stats[key];
 }
@@ -617,6 +657,141 @@ function trucksView(day){
     list.length ? sect([fmt(list.reduce((a,x) => a+x.units,0))+' '+t('units'),el('small',{},list.length+' '+t(list.length === 1 ? 'order1' : 'orders'))],el('p',{class:'empty',style:'padding:10px 14px'},t('tapVendor')),...list.map(x =>
       el('details',{class:'po',...(list.length === 1 ? {open:''} : {})},el('summary',{class:'it'},el('span',{},el('b',{},x.vendor.replace(/^(CT Greenhouses) v$/,'$1')),el('small',{},[origin(x.from),x.grow && 'CT Grow',x.po && 'PO '+x.po].filter(Boolean).join(' · '))),el('span',{},qty(x.units),x.done && el('small',{},t('received')))),
         ...x.items.map(i => el('div',{class:'line'},el('div',{class:'it'},el('span',{},el('b',{},i.name),el('small',{},i.size)),el('span',{},qty(i.qty),i.qty !== i.ordered && el('small',{},fmt(i.ordered)+' '+t('ordered'))))))))) : el('p',{class:'empty'},t('noTruck'))];
+}
+
+/* LEAN projects: the button and four lists on the Lean page, one page per project (#Lean/project/id, also the link in the emails). */
+const LP = [['current','lpCurrent'],['pending','lpPending'],['future','lpFuture'],['completed','lpCompleted']];
+const lpDay = d => dayText(d,{month:'short',day:'numeric',...(d.slice(0,4) === String(new Date().getFullYear()) ? {} : {year:'numeric'})});
+/** What the right side of a project shows: the state of a pending one, the progress of a running one, the day a finished one was done. */
+function lpState(p,today){
+  if (p.section === 'pending') return p.status === 'changes' ? el('small',{class:'st redo'},t('lpChanges')) : el('small',{class:'st wait'},t('lpWaiting'));
+  if (p.section === 'completed') return p.completed && el('small',{},t('lpDone').replace('{0}',lpDay(p.completed)));
+  if (p.section === 'future') return null;
+  const all = p.milestones.length, done = p.milestones.filter(m => m.done).length, late = p.due && p.due < today;
+  return [el('small',{},all ? t('lpMiles').replace('{0}',done).replace('{1}',all) : t('lpNoMiles')),
+    all > 0 && el('span',{class:'bar'},el('i',{style:'width:'+Math.round(done/all*100)+'%'})),
+    p.due && el('small',{class:late ? 'bad' : ''},t(late ? 'lpLate' : 'lpDue').replace('{0}',lpDay(p.due)))];
+}
+/** The list is shared, so an old one (1 minute) is fetched again in the background. */
+function freshLean(){
+  const k = stats.lean;
+  if (!k || k.busy || k.error || k.asked || Date.now() - k.at < 60000) return;
+  k.asked = true;
+  api({action:'lean'}).then(r => { if (!r.ok || !data || stats.lean !== k) return; stats.lean = {...r,at:Date.now()}; if (/^#Lean(\/project\/|$)/.test(location.hash)) render(); }).catch(() => { k.asked = false; });
+}
+function leanBlock(){
+  freshLean();
+  const wait = waiting({action:'lean'}), box = (...kids) => el('div',{id:'lean'},el('a',{class:'btn propose',href:'#Lean/propose'},icon('plus'),t('lpPropose')),...kids);
+  if (wait) return box(sect(t('lpCurrent'),el('div',{style:'padding:14px'},wait)));
+  const k = stat({action:'lean'});
+  const mine = k.projects.filter(p => p.section === 'draft'), pre = keepKey('');   // plus what is only on this device so far
+  Object.entries(kept()).forEach(([key,f]) => { const id = key.slice(pre.length); if (key.startsWith(pre) && !k.projects.some(p => p.id === id)) mine.push({...f,id}); });
+  return box(mine.length > 0 && sect(t('lpDrafts'),...mine.map(p => el('div',{class:'line'},el('a',{class:'tile pj',href:'#Lean/draft/'+p.id},el('span',{class:'hit',style:'flex:1'},p.name || t('lpUntitled'),el('small',{},t('lpGoOn'))),icon('go','go')))),el('p',{class:'empty'},t('lpDraftsInfo'))),...LP.map(([section,title]) => {
+    const list = k.projects.filter(p => p.section === section);
+    return sect([t(title),el('small',{},fmt(list.length))],...(list.length ? list.map(p => el('div',{class:'line'},el('a',{class:'tile pj',href:'#Lean/project/'+p.id},
+      el('span',{class:'hit'},p.name,el('small',{},p.owner+' · '+t('lpManager')+': '+p.manager)),el('span',{class:'num'},lpState(p,k.today)),icon('go','go')))) : [el('p',{class:'empty'},t('lpNone'))]));
+  }));
+}
+const linkOr = v => /^https:\/\/\S+$/i.test(v) ? el('a',{href:v,target:'_blank',rel:'noopener'},v) : v;
+function projectView(id){
+  const top = [back('#Lean',deptName('Lean'))], wait = waiting({action:'lean'});
+  if (wait) return [...top,wait];
+  const k = stat({action:'lean'}), p = k.projects.find(x => x.id === id);
+  if (!p || p.section === 'draft') return [...top,el('p',{class:'note'},t('lpGone'))];
+  const f = t('lpF'), show = {...p,due:p.due && lpDay(p.due),needs:p.needs.map(x => t('lpNeeds')[NEEDS.indexOf(x)] || x).join(', '),driver:p.waste ? t('lpDrv')[4]+': '+p.waste : t('lpDrv')[DRIVERS.indexOf(p.driver)] || p.driver};
+  return [...top,el('h1',{},p.name),
+    sect([t(LP.find(x => x[0] === p.section)[1])],el('div',{class:'line'},el('div',{class:'it pj'},el('span',{},el('small',{},t('lpOwner')),el('b',{},p.owner),el('small',{style:'margin-top:8px'},t('lpManager')),el('b',{},p.manager)),el('span',{},lpState(p,k.today)))),
+      p.note && el('dl',{class:'facts'},el('dt',{},t('lpNotes')),el('dd',{},p.note))),
+    sect(t('lpProposal'),el('dl',{class:'facts'},Object.keys(f).filter(x => show[x]).map(x => [el('dt',{},f[x]),el('dd',{},linkOr(show[x]))]).flat())),
+    sect(t('lpMilestones'),...(p.milestones.length ? p.milestones.map(m => el('div',{class:'line'},el('div',{class:'it'},el('span',{},el('b',{},(m.done ? '✓ ' : '')+m.text),el('small',{},[m.owner,m.time].filter(Boolean).join(' · '))),
+      el('span',{},m.due && el('small',{class:!m.done && m.due < k.today ? 'bad' : ''},lpDay(m.due)))))) : [el('p',{class:'empty'},t('lpNoMiles'))]))];
+}
+
+/* The proposal form. Every change is kept on this device at once and saved in the sheet 1.5 seconds after the last key. */
+const DRIVERS = ['Automation','Reduce steps/Simplify a process','Reduce time/Increase efficiency of a process','Increase customer value of what is offered by Cascade','Reducing another LEAN waste'];
+const NEEDS = ['Recurring Claude automation','New app','New Google Sheet','Development support from Mika','Updates to GrowFlo'];
+const PF = [['name',100],['owner'],['manager'],['process',600],['driver'],['waste',150],['why',2000],['result',1000],['people',500],['ownerTime',60],['otherTime',60],['due'],['needs']];
+let pf = null;   // the open form: {id, fields, dirty, busy, timer, miss, state}
+const kept = () => { try { return JSON.parse(store.get('leanKept')) || {}; } catch (e) { return {}; } }, keepKey = id => (data.email || '')+' '+id;
+function keep(id,fields){ const all = kept(); if (fields) all[keepKey(id)] = fields; else delete all[keepKey(id)]; store.set('leanKept',Object.keys(all).length ? JSON.stringify(all) : null); }
+
+function openForm(id){
+  const k = stat({action:'lean'}), p = id && k.projects.find(x => x.id === id && x.section === 'draft'), left = id && kept()[keepKey(id)];
+  if (id && !p && !left) return null;
+  const fields = {}; PF.forEach(([f]) => fields[f] = (left || p || {})[f] || (f === 'needs' ? [] : ''));
+  if (!id) fields.owner = k.me.name;
+  return {id:id || [...crypto.getRandomValues(new Uint8Array(12))].map(n => (n%36).toString(36)).join(''),fields,dirty:!!left,busy:false,timer:0,miss:{},state:''};
+}
+function proposeView(id){
+  const top = [back('#Lean',deptName('Lean')),el('h1',{},t('lpPropose'))], wait = waiting({action:'lean'});
+  if (wait) return [...top,wait];
+  if (!pf || pf.gone || pf.id !== id) pf = openForm(id);
+  if (!pf) return [...top,el('p',{class:'note'},t('lpGone'))];
+  const me = pf, v = me.fields, k = stat({action:'lean'}), rows = {};
+  const info = el('small',{role:'status'}), warn = el('p',{class:'note',role:'alert',hidden:'',style:'margin:12px 14px'});
+  me.tell = () => { info.textContent = me.state === 'saved' ? t('lpSaved').replace('{0}',new Date(me.at).toLocaleTimeString(lang === 'es' ? 'es-US' : 'en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles'})) : t({saving:'lpSaving',failed:'lpNotSaved'}[me.state] || 'lpAuto'); };
+  me.warn = m => { warn.textContent = m; warn.hidden = !m; };
+  const touched = f => {
+    me.dirty = true; keep(me.id,v); if (me.miss[f]) { delete me.miss[f]; mark(f); if (!Object.keys(me.miss).length) me.warn(''); }
+    if (location.hash !== '#Lean/draft/'+me.id) history.replaceState(null,'','#Lean/draft/'+me.id);   // a reload comes back to this form
+    clearTimeout(me.timer); me.timer = setTimeout(() => saveForm(me),1500);
+  };
+  const mark = f => { const m = me.miss[f], r = rows[f]; r.classList.toggle('miss',!!m); r.querySelector('.bad').textContent = m ? t(m) : ''; };
+  const field = ([f,max]) => {
+    const [title,help] = t('lpQ')[f], bad = el('small',{class:'bad',id:'e_'+f}), id_ = 'f_'+f;
+    let n;
+    if (f === 'needs') return rows[f] = el('fieldset',{class:'f'},el('legend',{class:'q',style:'float:left;width:100%'},title),el('small',{style:'clear:both'},help),
+      NEEDS.map((x,i) => { const c = el('input',{type:'checkbox',onchange:() => { v.needs = NEEDS.filter(y => y === x ? c.checked : v.needs.includes(y)); touched(f); }}); c.checked = v.needs.includes(x); return el('label',{class:'ck'},c,t('lpNeeds')[i]); }),bad);
+    if (f === 'owner' || f === 'manager' || f === 'driver') {
+      const list = f === 'driver' ? DRIVERS.map((x,i) => [x,t('lpDrv')[i]]) : k.people.filter(p => f === 'owner' || p.manager).map(p => [p.name,p.name]);
+      n = el('select',{},el('option',{value:''},t('lpChoose')),...list.map(x => el('option',{value:x[0]},x[1])));
+    } else n = ['process','why','result'].includes(f) ? el('textarea',{maxlength:max,rows:f === 'why' ? 4 : 2}) : f === 'due' ? el('input',{type:'date',min:k.today}) : el('input',{type:'text',maxlength:max,autocomplete:'off'});
+    n.id = id_; n.value = v[f]; n.setAttribute('aria-describedby','e_'+f);
+    n.addEventListener(n.tagName === 'SELECT' ? 'change' : 'input',() => { v[f] = n.value; if (f === 'driver') { rows.waste.hidden = n.value !== DRIVERS[4]; } touched(f); });
+    return rows[f] = el('div',{class:'f'},el('label',{class:'q',for:id_},title),help && el('small',{},help),n,bad);
+  };
+  const send = el('button',{class:'btn',type:'submit'},t('lpSubmit')), del = el('button',{class:'btn ghost',type:'button',onclick:async () => {
+    if (del.dataset.sure !== '1') { del.dataset.sure = '1'; del.textContent = t('sureDel'); return; }
+    clearTimeout(me.timer); me.gone = true; del.disabled = true; while (me.busy) await new Promise(r => setTimeout(r,200));
+    let r = null; try { r = await api({action:'leanDelete',id:me.id}); } catch (e) {}
+    if (r && r.error === 'SESSION_EXPIRED') return signOut();
+    if (!r || !r.ok) { me.gone = del.disabled = false; return me.warn(t(r ? r.error : 'ERR')); }
+    keep(me.id); stats.lean = {...r,at:Date.now()}; pf = null; location.hash = 'Lean';
+  }},t('lpDelete'));
+  const form = el('form',{class:'sect pform',novalidate:'',onsubmit:async e => {
+    e.preventDefault(); me.warn('');
+    const need = PF.map(x => x[0]).filter(f => f !== 'needs' && (f !== 'waste' || v.driver === DRIVERS[4]) && !v[f].trim());
+    me.miss = Object.fromEntries(need.map(f => [f,'lpMiss'])); if (v.due && v.due < k.today) me.miss.due = 'lpPast';
+    const stop = m => { PF.forEach(x => mark(x[0])); me.warn(t(m)); send.disabled = false; send.textContent = t('lpSubmit'); const f = PF.find(x => me.miss[x[0]]); if (f) { const n = $('f_'+f[0]); n.focus({preventScroll:true}); rows[f[0]].scrollIntoView({block:'center'}); } };
+    if (Object.keys(me.miss).length) return stop(need.length ? 'FILL_IN' : 'PAST');
+    clearTimeout(me.timer); send.disabled = true; send.textContent = t('sending'); while (me.busy) await new Promise(r => setTimeout(r,200));
+    me.busy = true; let r = null; try { r = await api({action:'leanSubmit',id:me.id,fields:v}); } catch (x) {} me.busy = false;
+    if (r && r.error === 'SESSION_EXPIRED') return signOut();
+    if (!r || !r.ok) { (r && r.missing || []).forEach(f => me.miss[f] = r.error === 'PAST' ? 'lpPast' : 'lpMiss'); return stop(r ? r.error : 'ERR'); }
+    clearTimeout(me.timer); me.gone = true; keep(me.id); stats.lean = {...r,at:Date.now()}; pf = null; history.replaceState(null,'','#Lean'); good = t('lpSent'); render(); scrollTo(0,0);
+  }},...PF.map(field),warn,el('div',{class:'savebar'},info,send));
+  rows.waste.hidden = v.driver !== DRIVERS[4]; me.tell(); PF.forEach(x => mark(x[0]));
+  if (me.dirty && !me.busy) { clearTimeout(me.timer); me.timer = setTimeout(() => saveForm(me),1500); }   // left over from last time
+  return [...top,form,el('div',{style:'text-align:center;margin-bottom:14px'},del)];
+}
+/** One save at a time. What was typed meanwhile is saved right after. Failed: again after 8 seconds. */
+async function saveForm(me){
+  if (me.busy || me.gone || !me.dirty) return;
+  me.busy = true; me.dirty = false; me.state = 'saving'; me.tell();
+  const sent = JSON.stringify(me.fields); let r = null;
+  try { r = await api({action:'leanSave',id:me.id,fields:JSON.parse(sent)}); } catch (e) {}
+  me.busy = false; if (me.gone) return;
+  if (r && r.error === 'SESSION_EXPIRED') return signOut();
+  if (r && r.ok) {
+    me.state = 'saved'; me.at = Date.now(); if (JSON.stringify(me.fields) === sent) keep(me.id);
+    const k = stats.lean; if (k && k.projects) { const p = k.projects.find(x => x.id === me.id), now = JSON.parse(sent); if (p) Object.assign(p,now); else k.projects.push({id:me.id,section:'draft',status:'',note:'',milestones:[],edit:true,...now}); }
+    if (me.dirty) me.timer = setTimeout(() => saveForm(me),300);
+    if (location.hash === '#Lean') render();   // left the form while it was saving
+  } else {
+    me.dirty = true; me.state = 'failed';
+    if (!r || r.error === 'SERVER') me.timer = setTimeout(() => saveForm(me),8000); else { me.warn(t(r.error)); if (r.error === 'ALREADY_SENT') keep(me.id); }
+  }
+  me.tell();
 }
 
 /* Stock on the Purchasing page: two numbers of today, each with its list of plants. */
@@ -1016,7 +1191,7 @@ setInterval(() => {
   shown = true; openFeedback();
 },1000);
 
-addEventListener('hashchange',() => { message = good = adding = asking = ''; if (!/^#Ops\/(wastage|trucks)\/./.test(location.hash)) chip = ''; render(); scrollTo(0,0); });
+addEventListener('hashchange',() => { if (pf && pf.dirty) { clearTimeout(pf.timer); saveForm(pf); } message = good = adding = asking = ''; if (!/^#Ops\/(wastage|trucks)\/./.test(location.hash)) chip = ''; render(); scrollTo(0,0); });
 if (API_URL) { const g = document.createElement('script'); g.src = 'https://accounts.google.com/gsi/client'; document.head.append(g); }
 !API_URL || token ? load() : render();
 </script>
