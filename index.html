@@ -24,6 +24,18 @@ header{position:sticky;top:0;z-index:4;background:var(--brand);color:#fff;paddin
 .logo img{height:48px;width:auto;display:block}
 .menu{position:relative}
 .dots{width:44px;height:44px;background:#ffffff1f;color:#fff;border:1px solid #ffffff59;border-radius:999px;display:grid;place-items:center;cursor:pointer}
+.dots{position:relative}
+.wn{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#c3dc3f;color:#12392d;font-size:13px;font-weight:800;line-height:1}
+.dots .wn{position:absolute;top:-6px;right:-6px;border:2px solid var(--brand);box-sizing:content-box;min-width:10px;height:20px;padding:0 5px}
+#news{display:flex;align-items:center;justify-content:space-between}
+#news[hidden]{display:none}
+.nw{display:flex;gap:10px;padding:13px 0;line-height:1.4}
+.nw+.nw{border-top:1px solid var(--line-2)}
+.nw i{flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%}
+.nw.new i{background:#5f8f1f}
+.nw.new span{font-weight:700}
+.nw span{flex:1;min-width:0}
+.nw time{flex:none;color:var(--muted);font-size:14px;line-height:22px}
 .panel{position:absolute;right:0;top:52px;z-index:5;width:256px;background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 8px 28px #0004;overflow:hidden}
 .lang{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line)}
 .seg{display:flex;padding:2px;background:var(--brand);border-radius:12px}
@@ -268,6 +280,9 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .about small{display:block;color:var(--muted);font-size:14px}
 .about button{display:block;min-height:44px;border:0;background:none;padding:0;color:var(--brand);font:700 15px var(--font);text-decoration:underline;cursor:pointer}
 dialog .ghost{margin-top:12px}
+@media (max-width:380px){.depts .tile{font-size:14.5px;gap:8px;padding-left:8px;padding-right:6px}}
+@media (max-width:430px){:lang(es) .depts .tile{font-size:14px;gap:7px;padding-left:7px;padding-right:4px}}
+@media (max-width:380px){:lang(es) .depts .tile{font-size:13px}:lang(es) .depts .badge{width:34px;height:34px;flex-basis:34px}}
 </style>
 </head>
 <body>
@@ -278,6 +293,7 @@ dialog .ghost{margin-top:12px}
     <button class="dots" id="dots" type="button" aria-expanded="false" aria-controls="panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
     <div class="panel" id="panel" hidden>
       <div class="lang"><span id="langLabel"></span><div class="seg" role="group" aria-labelledby="langLabel"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div></div>
+      <button class="item" id="news" type="button"></button>
       <button class="item" id="adm" type="button" hidden></button>
       <button class="item" id="fb" type="button"></button>
       <button class="item" id="out" type="button"></button>
@@ -291,9 +307,9 @@ dialog .ghost{margin-top:12px}
 <input id="fbfile" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
-// CT App v23
+// CT App v24
 const API_URL = 'https://script.google.com/macros/s/AKfycbyQ8uerNhVWChY_fAryl6idi4LAKnsaf_Xm9nAd_DC8zMwQpfXHDoL6hG25IJ1CoA6b3w/exec';
-const VERSION = 'v23';
+const VERSION = 'v24';
 const NUMBER_PAGES = ['wastage','quality'];   // under Ops
 const CLIENT_ID = '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com';
 
@@ -317,6 +333,7 @@ const T = {
   en:{why:'Why we built this app: quick access to all apps and data.',msgs:'Messages to people',msgsInfo:'Only the people you choose see the message, on their Home page. It goes away when they tap Got it or when the end date is over.',to:'To',msg:'Message',sent:'Sent messages',from:'Message from',gotIt:'Got it',readBy:'Read by',nobody:'nobody yet',sentTo:'To',msgSent:'Sent.',del:'Delete',sureDel:'Delete for everyone?',BAD_MESSAGE:'Choose at least one person and write a message (up to 1,000 characters).',menu:'Menu',lang:'Language',admin:'Admin',heads:'Headlines',headsInfo:'One headline per page. It shows through the end date (Pacific time). No end date = it stays until you change it.',
     text:'Headline',until:'Show until (optional)',clear:'Clear',saved:'Saved.',cleared:'Cleared.',on:'Showing now',onUntil:'Showing until',ended:'Ended on',off:'No headline',by:'Last change:',home:'Main page',
     ADMINS_ONLY:'Only admins can do this.',BAD_HEADLINE:'Use up to 200 characters and a valid date.',PAST:'The end date is in the past. Choose today or later.',CHANGED:'Someone else just changed this headline. This is the new one.',fb:'Give feedback',out:'Log out',close:'Close',q1:'The app is easy to use.',q2:'The app helps me do my work.',q3:'What should we improve? (optional)',
+    news:"What's new",news1:'1 update',newsN:'{0} updates',
     lpDrafts:'Your unfinished proposals',lpDraftsInfo:'Only you and the owner see these.',lpUntitled:'No name yet',lpGoOn:'Continue',
     lpQ:{name:['Project name'],owner:['Project owner'],manager:['Project manager','Needed for approval.'],process:['Process','Include link of process from Notion here. If no process/documentation exists, describe it in 1 sentence.'],driver:['Primary driver','What is the primary improvement driving this change?'],waste:['Which LEAN waste?'],why:['What & why?','Describe the change & what is driving it.'],result:['What will be the LEAN result of the change?','Ex. Reduce time taken on task by 15 minutes.'],people:['Who will need to be involved to get this project to completion?','You can write in any names.'],ownerTime:['Owner time','How much time do you estimate it will take you? Ex. 6 hours'],otherTime:['Contributor time','Everyone else together. Write 0 if nobody else.'],due:['Completion date','When do you expect to complete this project?'],needs:['Will this project require any of the following?','Check all that apply.']},
     lpDrv:['Automation','Reduce steps/Simplify a process','Reduce time/Increase efficiency of a process','Increase customer value of what is offered by Cascade','Reducing another LEAN waste'],lpNeeds:['Recurring Claude automation','New app','New Google Sheet','Development support from Mika','Updates to GrowFlo'],
@@ -354,6 +371,7 @@ const T = {
   es:{why:'Por qué creamos esta app: acceso rápido a todas las apps y los datos.',msgs:'Mensajes a personas',msgsInfo:'Solo las personas que elijas ven el mensaje, en su página de inicio. Desaparece cuando tocan Entendido o cuando pasa la fecha final.',to:'Para',msg:'Mensaje',sent:'Mensajes enviados',from:'Mensaje de',gotIt:'Entendido',readBy:'Leído por',nobody:'nadie todavía',sentTo:'Para',msgSent:'Enviado.',del:'Borrar',sureDel:'¿Borrar para todos?',BAD_MESSAGE:'Elige al menos una persona y escribe un mensaje (hasta 1,000 caracteres).',menu:'Menú',lang:'Idioma',admin:'Administración',heads:'Titulares',headsInfo:'Un titular por página. Se muestra hasta el final de la fecha indicada (hora del Pacífico). Sin fecha, se queda hasta que lo cambies.',
     text:'Titular',until:'Mostrar hasta (opcional)',clear:'Borrar',saved:'Guardado.',cleared:'Borrado.',on:'Visible ahora',onUntil:'Visible hasta el',ended:'Terminó el',off:'Sin titular',by:'Último cambio:',home:'Página principal',
     ADMINS_ONLY:'Solo los administradores pueden cambiar los titulares.',BAD_HEADLINE:'Usa hasta 200 caracteres y una fecha válida.',PAST:'La fecha final ya pasó. Elige hoy o una fecha posterior.',CHANGED:'Otra persona acaba de cambiar este titular. Este es el nuevo.',fb:'Enviar comentarios',out:'Cerrar sesión',close:'Cerrar',q1:'La app es fácil de usar.',q2:'La app me ayuda a hacer mi trabajo.',q3:'¿Qué deberíamos mejorar? (opcional)',
+    news:'Novedades',news1:'1 novedad',newsN:'{0} novedades',
     lpDrafts:'Tus propuestas sin terminar',lpDraftsInfo:'Solo tú y el responsable las ven.',lpUntitled:'Todavía sin nombre',lpGoOn:'Continuar',
     lpQ:{name:['Nombre del proyecto'],owner:['Responsable del proyecto'],manager:['Gerente del proyecto','Necesario para la aprobación.'],process:['Proceso','Pega el enlace de Notion. ¿Todavía no hay documentación? Describe el proceso en 1 frase.'],driver:['Motivo principal','¿Cuál es la mejora principal de este cambio?'],waste:['¿Qué desperdicio LEAN?'],why:['¿Qué y por qué?','Describe el cambio y el motivo.'],result:['¿Cuál será el resultado LEAN?','Ejemplo: 15 minutos menos para esta tarea.'],people:['¿Quién tiene que participar?','Escribe los nombres que quieras, con comas.'],ownerTime:['Tiempo del responsable','Tu estimación, por ejemplo 6 horas.'],otherTime:['Tiempo de los demás','Todos los demás juntos. Escribe 0 si no hay nadie.'],due:['Fecha de finalización','¿Cuándo esperas terminar?'],needs:['¿El proyecto necesita algo de esto?','Marca todo lo que corresponda.']},
     lpDrv:['Automatización','Reducir pasos / simplificar un proceso','Reducir tiempo / hacer un proceso más eficiente','Aumentar el valor para el cliente de lo que ofrece Cascade','Reducir otro desperdicio LEAN'],lpNeeds:['Automatización periódica con Claude','App nueva','Hoja de Google nueva','Apoyo de desarrollo de Mika','Cambios en GrowFlo'],
@@ -373,7 +391,7 @@ const T = {
     low:'Muy en desacuerdo',high:'Muy de acuerdo',photo:'Añadir foto o captura de pantalla',hint:'También puedes pegar o soltar aquí una captura de pantalla.',named:'Vemos tu nombre con tu respuesta.',send:'Enviar',sending:'Enviando…',thanks:'¡Gracias!',
     EMPTY:'Elige un número, escribe algo o añade una foto.',MAX3:'Máximo 3 fotos.',BADPIC:'No se pudo leer esta imagen.',FULL:'Demasiadas respuestas este mes. Díselo directamente a tu gerente.',removePic:'Quitar foto',signin:'Entra con tu cuenta de Google.',hi:'Hola',
     routes:'Rutas de entrega',routesT:'Entregas, próximos 7 días',leaves:'sale',stops:'paradas',stop1:'parada',racks:'racks',rack1:'rack',ofCap:'de {0}',overnight:'con noche fuera',dayN:'día {0}',noDriver:'Chofer sin asignar',noRoute:'Sin entregas en los próximos 7 días.',noTimes:'Las paradas todavía no tienen hora. El orden puede cambiar.',openMap:'Abrir en Google Maps',
-    howR:['Fuente: envíos planeados, directo de GrowFlo. Última exportación: {0} (hora del Pacífico). Números nuevos cada 30 minutos de 6:00 a 15:30.','El chofer, la hora de salida y las horas de las paradas aparecen cuando la ruta está terminada en GrowFlo.','Racks = racks en el camión de todos los que caben.','Solo nuestros camiones: sin FedEx, sin recogidas y sin pedidos sin día de entrega.','Las notas de entrega y las firmas están en CT Delivery App.'],trucks:'Camiones que llegan',trucksT:'Camiones que llegan, próximos 7 días',today:'Hoy',received:'recibido',ordered:'pedidas',orders:'pedidos',order1:'pedido',tapVendor:'Toca un proveedor para ver las plantas',noTruck:'Sin camiones en los próximos 7 días.',vendors:'proveedores',origins:{FL:'Florida',CA:'California',HI:'Hawái',WA:'Washington',OR:'Oregón',BC:'Columbia Británica',CTG:'CTG'},
+    howR:['Fuente: envíos planeados, directo de GrowFlo. Última exportación: {0} (hora del Pacífico). Números nuevos cada 30 minutos de 6:00 a 15:30.','El chofer, la hora de salida y las horas de las paradas aparecen cuando la ruta está terminada en GrowFlo.','Racks = racks en el camión de todos los que caben.','Solo nuestros camiones: sin FedEx, sin recogidas y sin pedidos sin día de entrega.','Las notas de entrega y las firmas están en CT Delivery App.'],trucks:'Camiones Incoming',trucksT:'Camiones Incoming, próximos 7 días',today:'Hoy',received:'recibido',ordered:'pedidas',orders:'pedidos',order1:'pedido',tapVendor:'Toca un proveedor para ver las plantas',noTruck:'Sin camiones en los próximos 7 días.',vendors:'proveedores',origins:{FL:'Florida',CA:'California',HI:'Hawái',WA:'Washington',OR:'Oregón',BC:'Columbia Británica',CTG:'CTG'},
     howK:['Fuente: órdenes de compra, directo de GrowFlo. Última exportación: {0} (hora del Pacífico). Números nuevos a las 7:00, 10:00, 13:00, 16:00, 20:00 y 23:00.','Unidades = pedidas. Cuando se recibe un pedido, las unidades recibidas. Un pedido nunca aparece como recibido antes de su día, aunque el ERP lo diga.','Si un gerente mueve un camión a otro día en Plan del Día, aquí también se mueve.','Un camión aparece solo cuando su orden de compra tiene fecha de llegada.'],numbers:'Números',wastage:'Merma',quality:'Índice de calidad',wk:'Sem.',noData:'Sin datos',more13:'Ver más semanas',loadingNum:'Cargando los números. La primera vez puede tardar hasta 20 segundos.',retry:'Intentar de nuevo',
     avgT:'Promedio por semana, últimas 4 semanas',more_:'{0} más que las 4 semanas anteriores ({1})',less_:'{0} menos que las 4 semanas anteriores ({1})',moreY:'{0} más que el año pasado ({1})',lessY:'{0} menos que el año pasado ({1})',same_:'Igual que las 4 semanas anteriores',sameY:'Igual que el año pasado',arrows:'Flechas: comparado con las 4 semanas anteriores. Rojo = más errores.',units:'unidades',perK:'Errores por cada 1,000 unidades, últimas 4 semanas',total:'Total',fedex:'FedEx',regular:'Regular',week:'Semana',tapWk:'Toca una semana para ver las plantas',tapNum:'Toca un número para ver las plantas',
     allR:'Todo',noReason:'Sin motivo',none0:'No hay plantas.',prevW:'Semana anterior',nextW:'Semana siguiente',errorsW:'errores',shipped:'unidades enviadas',est:'estimado',
@@ -536,6 +554,33 @@ function shared(place,title){
 
 /* ---------- search ---------- */
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+/* What's new. At EVERY deploy: one short line on top per change people notice (n = highest n + 1, never reuse an n, keep 12).
+   in = only people who see that department get the line. */
+const WHATS_NEW = [
+  {n:7,d:'2026-12-31',in:'Lean',en:'Propose LEAN projects and follow them to the end',es:'Propón proyectos LEAN y síguelos hasta el final'},
+  {n:6,d:'2026-12-31',en:'Change your own shortcuts with the pencil',es:'Cambia tus propios accesos directos con el lápiz'},
+  {n:5,d:'2026-12-31',en:'Go back from anywhere in a long list',es:'Vuelve atrás desde cualquier punto de una lista larga'},
+  {n:4,d:'2026-12-30',en:'Tap anything to give feedback, with a screenshot',es:'Toca cualquier cosa para comentar, con captura de pantalla'},
+  {n:3,d:'2026-12-29',in:'Purchasing',en:'See which never-out items are out of stock',es:'Mira qué artículos never-out están agotados'},
+  {n:2,d:'2026-12-28',in:'Logistics',en:'See our delivery routes for the next 7 days',es:'Mira nuestras rutas de entrega de los próximos 7 días'},
+  {n:1,d:'2026-12-28',in:'Ops',en:'See the Incoming trucks of the next 7 days',es:'Mira los camiones Incoming de los próximos 7 días'}
+];
+const newsList = () => WHATS_NEW.filter(u => !u.in || canSee(u.in));
+/** The highest line this device has seen. First start: only the newest 3 count as new. */
+const newsSeen = () => { const v = store.get('whatsNew'); return v === null ? (newsList()[3] || {n:0}).n : Number(v) || 0; };
+function newsBadges(){
+  const n = data && !(API_URL && !token) ? newsList().filter(u => u.n > newsSeen()).length : 0, b = () => el('span',{class:'wn','aria-hidden':'true'},String(n));
+  $('dots').querySelectorAll('.wn').forEach(x => x.remove()); if (n) $('dots').append(b());
+  $('dots').setAttribute('aria-label',t('menu')+(n ? ', '+(n === 1 ? t('news1') : t('newsN').replace('{0}',n)) : ''));
+  $('news').hidden = !data || (!!API_URL && !token); $('news').replaceChildren(t('news'),...(n ? [b()] : []));
+}
+$('news').addEventListener('click',() => {
+  const seen = newsSeen(); store.set('whatsNew',String(Math.max(...WHATS_NEW.map(u => u.n))));
+  $('sbox').replaceChildren(el('div',{class:'fbtop'},el('h1',{},t('news')),el('button',{class:'x',style:'height:44px',type:'button','aria-label':t('close'),onclick:() => $('sbox').close()},'×')),
+    ...newsList().map(u => el('div',{class:'nw'+(u.n > seen ? ' new' : '')},el('i'),el('span',{},u[lang] || u.en),el('time',{datetime:u.d},dayText(u.d,{month:'short',day:'numeric'})))));
+  menu(false); $('sbox').showModal(); newsBadges();
+});
+
 function openSearch(){
   const page = (name,href,key) => ({name,href,key,small:t('page')});
   const all = [...myDepts().map(d => page(deptName(d[0]),'#'+encodeURIComponent(d[0]),d[0])),
@@ -563,7 +608,7 @@ $('sbox').addEventListener('click',e => { if (e.target === $('sbox')) $('sbox').
 
 function render(){
   document.documentElement.lang = lang;
-  $('dots').setAttribute('aria-label',t('menu'));
+  newsBadges();
   $('langLabel').textContent = t('lang');
   $('adm').textContent = t('admin');
   $('adm').hidden = !(data && data.role === 'admin') || (!!API_URL && !token);
